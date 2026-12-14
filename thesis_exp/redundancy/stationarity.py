@@ -78,23 +78,48 @@ def main():
     gate = torch.ones(s.size, device=dev, requires_grad=True)
     model.net.g2v.edge_gate = gate
     for prm in model.net.parameters():
-        prm.requires_grad_(False)  # only gate gradients are needed
-    batches = core.fixed_batches(model, adatas, graph, sc["K"], seed=sc["batch_seed"])
-    model.net.eval()
-    Gf = np.empty((len(batches), nonself.sum()), dtype=np.float64)
+        prm.requires_grad_(False)  # only gate (and optionally vrepr) gradients are needed
+    vrepr = model.net.g2v.vrepr
+    r_grad = bool(sc.get("r_grad", False))
+    vrepr.requires_grad_(r_grad)
+    mode = sc.get("mode", "eval")  # "eval": no dropout, BN running stats; "train": training objective
+    model.net.train(mode == "train")
+    K = sc["K"]
+    Gf = np.empty((K, nonself.sum()), dtype=np.float64)
     Gd = np.empty_like(Gf)
-    for i, b in enumerate(batches):
+    S1 = torch.zeros_like(vrepr, dtype=torch.float64)
+    S2 = torch.zeros_like(S1)
+    n = 0
+    for i, b in enumerate(core.iter_batches(model, adatas, graph, K, seed=sc["batch_seed"])):
         torch.manual_seed(sc["noise_seed"] + i)
         L = tr.compute_losses(tr.format_data(b), epoch=1)
         data_only = tr.lam_data * sum(tr.modality_weight[k] * L[f"x_{k}_nll"] for k in model.net.keys)
-        gf, = torch.autograd.grad(L["vae_loss"], gate, retain_graph=True)
+        if r_grad:
+            gf, gr = torch.autograd.grad(L["vae_loss"], [gate, vrepr], retain_graph=True)
+            S1 += gr.double()
+            S2 += gr.double() ** 2
+        else:
+            gf, = torch.autograd.grad(L["vae_loss"], gate, retain_graph=True)
         gd, = torch.autograd.grad(data_only, gate)
         Gf[i] = gf.double().cpu().numpy()[nonself]
         Gd[i] = gd.double().cpu().numpy()[nonself]
-        if i % 20 == 0:
+        n += 1
+        if i % 100 == 0:
             print(f"draw {i}", flush=True)
-    np.savez_compressed(out / "gate_gradients.npz", full=Gf.astype(np.float32),
-                        data=Gd.astype(np.float32), eidx=trip["eidx"][:, nonself])
+    Gf, Gd = Gf[:n], Gd[:n]
+    if K <= 500:
+        np.savez_compressed(out / "gate_gradients.npz", full=Gf.astype(np.float32),
+                            data=Gd.astype(np.float32), eidx=trip["eidx"][:, nonself])
+    r_stats = None
+    if r_grad:
+        mean = (S1 / n).cpu().numpy()
+        sd = np.sqrt(np.maximum((S2 / n).cpu().numpy() - mean ** 2, 0) * n / (n - 1))
+        with np.errstate(divide="ignore", invalid="ignore"):
+            snr = np.abs(mean) / (sd / np.sqrt(n))
+        r_stats = dict(median_snr=float(np.nanmedian(snr)), frac_snr_gt3=float(np.nanmean(snr > 3)),
+                       mean_norm_over_draw_sd_norm=float(np.linalg.norm(mean) / np.linalg.norm(sd)),
+                       mean_norm=float(np.linalg.norm(mean)), note="elementwise over vrepr (vertices x dims), full objective")
+        print("R-gradient", r_stats, flush=True)
 
     rid = core.relationship_ids(trip)[nonself]
     n_rel = rid.max() + 1
@@ -109,7 +134,9 @@ def main():
     pair_rel = np.zeros(n_rel, dtype=bool)
     pair_rel[rid[sizes[lab[s[nonself]]] == 2]] = True
     pair_dir = pair_rel[rid]
-    summary = {"n_isolated_pair_relationships": int(pair_rel.sum())}
+    summary = {"n_isolated_pair_relationships": int(pair_rel.sum()), "mode": mode, "K_used": n}
+    if r_stats is not None:
+        summary["vrepr_gradient_full"] = r_stats
     stats = {}
     for name, G in (("full", Gf), ("data_only", Gd)):
         summary[f"{name}/directed"], stats[(name, "directed")] = summarize(G, sc["n_null"], 0)
@@ -141,7 +168,7 @@ def main():
     pd.DataFrame({f"{n}_{lvl}": np.nanquantile(stats[(n, lvl)].snr, q)
                   for n in ("full", "data_only") for lvl in ("directed", "rel")},
                  index=q).to_csv(out / "snr_quantiles.csv", index_label="q")
-    core.write_receipt(out, cfg, start, K=len(batches), summary=summary, device=str(dev),
+    core.write_receipt(out, cfg, start, K=n, summary=summary, device=str(dev),
                        checkpoint=cfg["checkpoint"],
                        artifacts=dict(gradients=str(out / "gate_gradients.npz"),
                                       tension=str(out / "tension_score.parquet"),
