@@ -57,10 +57,21 @@ DATASETS = {
                     split={"train": 26107, "validation": 2901, "test": 3223}),
     ),
     "pbmc": dict(
-        rna="/project/6001426/paa40/GlUE_Exp/GLUE/data/dataset/10x-Multiome-Pbmc10k-RNA.h5ad",
-        atac="/project/6001426/paa40/GlUE_Exp/GLUE/data/dataset/10x-Multiome-Pbmc10k-ATAC.h5ad",
-        graph="/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/results_gcn_h100/raw/10x-Multiome-Pbmc10k/"
-              "original/gene_region:combined-extend_range:0-corrupt_rate:0.0-corrupt_seed:0/sub.graphml.gz",
+        # Canonical thesis files (canonical-configuration note, section 1)
+        rna="/project/6001426/paa40/GLUE/GLUE/data/dataset/10x-Multiome-Pbmc10k-RNA-glue-ready.h5ad",
+        atac="/project/6001426/paa40/GLUE/GLUE/data/dataset/10x-Multiome-Pbmc10k-ATAC-glue-ready.h5ad",
+        graph="/project/6001426/paa40/GLUE/GLUE/data/dataset/10x-Multiome-Pbmc10k-guidance.graphml.gz",
+        # The canonical file is the full prior (136,289 vertices). The modelled graph is its subgraph
+        # induced on the 2,000 HVGs + their linked peaks (no rebuilding); it must equal the thesis
+        # pipeline's sub.graphml.gz edge-for-edge.
+        restrict_to_hvg=True,
+        reference_subgraph="/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/results_gcn_h100/raw/"
+                           "10x-Multiome-Pbmc10k/original/gene_region:combined-extend_range:0-corrupt_rate:0.0-"
+                           "corrupt_seed:0/sub.graphml.gz",
+        # Same cells/counts as the thesis config.yaml inputs; verified equal in prepare
+        counts_reference=dict(
+            rna="/project/6001426/paa40/GlUE_Exp/GLUE/data/dataset/10x-Multiome-Pbmc10k-RNA.h5ad",
+            atac="/project/6001426/paa40/GlUE_Exp/GLUE/data/dataset/10x-Multiome-Pbmc10k-ATAC.h5ad"),
         split=None,
         label="cell_type",
         expect=dict(cells=9631, hvg=2000, peaks=13205, vertices=15205, pairs=13493,
@@ -246,6 +257,28 @@ def main():
     rna = ad.read_h5ad(cfg["rna"])
     atac = ad.read_h5ad(cfg["atac"])
     graph = nx.read_graphml(cfg["graph"])
+    receipt["canonical_graph"] = dict(path=cfg["graph"], sha256=receipt["sources"]["graph"]["sha256"],
+                                      **graph_stats(graph))
+    if cfg.get("restrict_to_hvg"):
+        hvg = set(rna.var_names[rna.var["highly_variable"]])
+        rna_names = set(rna.var_names)
+        linked = {v for g_ in hvg for v in graph.successors(g_) if v not in rna_names}
+        graph = graph.subgraph(hvg | linked).copy()
+        ref = nx.read_graphml(cfg["reference_subgraph"])
+        check(set(graph.edges()) == set(ref.edges()) and set(graph.nodes) == set(ref.nodes),
+              "HVG-restricted canonical graph differs from the thesis sub.graphml.gz")
+        receipt["derived_graph"] = dict(rule="subgraph induced on HVG genes + peaks linked to them",
+                                        equals_reference=dict(path=cfg["reference_subgraph"],
+                                                              sha256=sha256(cfg["reference_subgraph"])))
+    for mod, a in (("rna", rna), ("atac", atac)):
+        if cfg.get("counts_reference"):
+            r = ad.read_h5ad(cfg["counts_reference"][mod])
+            check((r.obs_names == a.obs_names).all() and (r.var_names == a.var_names).all(),
+                  f"{mod}: glue-ready names differ from reference")
+            d = (sp.csr_matrix(r.X) != sp.csr_matrix(a.X)).nnz
+            check(d == 0, f"{mod}: glue-ready X differs from raw counts reference ({d} entries)")
+            receipt.setdefault("counts_reference_identical", {})[mod] = cfg["counts_reference"][mod]
+            del r
     check(rna.n_obs == atac.n_obs == exp["cells"], "Cell count differs from thesis")
     check((rna.obs_names == atac.obs_names).all(), "RNA/ATAC cell order differs")
     check(int(rna.var["highly_variable"].sum()) == exp["hvg"], "HVG count differs")
@@ -326,7 +359,15 @@ def main():
     receipt["n_label_levels"] = int(obs.cell_type.nunique())
 
     print("[4] graphs", flush=True)
-    shutil.copyfile(cfg["graph"], out / "graph_original.graphml.gz")
+    if cfg.get("restrict_to_hvg"):
+        nx.write_graphml(graph, out / "graph_original.graphml.gz")
+    else:
+        shutil.copyfile(cfg["graph"], out / "graph_original.graphml.gz")
+    w = np.array([d["weight"] for _, _, d in graph.edges(data=True)], dtype=float)
+    sg = [int(d["sign"]) for _, _, d in graph.edges(data=True)]
+    receipt["graph_attributes"] = dict(weight_min=float(w.min()), weight_median=float(np.median(w)),
+                                       weight_max=float(w.max()),
+                                       signs={str(k): sg.count(k) for k in sorted(set(sg))})
     pairs = gene_peak_pairs(graph, genes)
     new_pairs, rw = rewire(pairs, args.graph_seed)
     check(rw["survival_fraction"] < 0.01, f"Rewired survival {rw['survival_fraction']} >= 1%")
@@ -340,6 +381,7 @@ def main():
     rw.update(path=str(rpath), sha256=sha256(rpath), stats=rgs, graph_seed=args.graph_seed,
               weights="all original non-self weights are 1.0 and signs +1; each new pair inherits "
                       "(weight, sign) of the replaced pair at its gene end (multiset preserved)")
+    rw["derived_from_canonical_sha256"] = receipt["sources"]["graph"]["sha256"]
     receipt["rewired"] = rw
 
     print("[5] probe edges", flush=True)

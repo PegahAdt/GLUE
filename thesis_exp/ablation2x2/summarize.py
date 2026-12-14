@@ -78,13 +78,15 @@ def aggregate(df):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", default="runs", choices=["runs", "smoke"])
+    ap.add_argument("--tag", default="canonical",
+                    choices=["canonical", "smoke_canonical", "runs", "smoke"])  # runs/smoke = non-canonical
     args = ap.parse_args()
     df = collect(OUT / args.tag)
     if df.empty:
         print("no runs")
         return
-    suffix = "" if args.tag == "runs" else "_smoke"
+    suffix = {"canonical": "", "smoke_canonical": "_smoke", "runs": "_noncanonical_fitSCGLUE",
+              "smoke": "_smoke_noncanonical_fitSCGLUE"}[args.tag]
     df.to_csv(HERE / f"results_summary{suffix}.csv", index=False)
     deltas(df).to_csv(HERE / f"results_deltas_vs_C1{suffix}.csv", index=False)
     aggregate(df).to_csv(HERE / f"results_aggregate{suffix}.csv", index=False)

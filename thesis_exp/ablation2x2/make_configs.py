@@ -23,8 +23,10 @@ SEEDS = [0, 1, 2]
 HYPERPARAMETERS = (  # recorded for provenance; all are upstream defaults (not passed explicitly)
     "SCGLUEModel(latent_dim=50, h_depth=2, h_dim=256, dropout=0.2, disc_norm=False); "
     "compile(lam_data=1, lam_kl=1, lam_graph=0.02, lam_align=0.05, lam_sup=0.02, dsc_steps=1, lr=2e-3, RMSprop); "
-    "fit(neg_samples=10, val_split=0.1, data_batch_size=128, graph_batch_size/align_burnin/max_epochs/"
-    "patience/reduce_lr_patience=AUTO); fit_SCGLUE balance_kws default (resolution=1, cutoff=0.5, power=4); "
+    "fit(neg_samples=10, val_split=0.1, data_batch_size=128, graph_batch_size/max_epochs/patience/"
+    "reduce_lr_patience=AUTO); run_GLUE.py two-stage: pretrain(align_burnin=inf, safe_burnin=False) -> "
+    "estimate_balancing_weight(resolution=1, cutoff=0.5, power=4) -> new model + adopt_pretrained_model -> "
+    "fine-tune(same fit args, same seed); "
     "configure_dataset prob_model=NB, use_rep X_pca/X_lsi (100 dims)"
 )
 
@@ -37,7 +39,8 @@ def config(dataset, setting, cond, seed, smoke=None):
         run_id=run_id, dataset=dataset, setting=setting, condition=cond, seed=seed,
         message_passing=mp, graph_nll_weight=w, graph=g, graph_file=GRAPH_FILE[g],
         inputs_dir=str(OUT / "inputs" / dataset),
-        output_dir=str(OUT / ("smoke" if smoke else "runs") / run_id),
+        # canonical run_GLUE.py procedure (2026-12-14); earlier fit_SCGLUE outputs live in runs/ and smoke/
+        output_dir=str(OUT / ("smoke_canonical" if smoke else "canonical") / run_id),
         smoke=smoke, hyperparameters=HYPERPARAMETERS,
     )
 

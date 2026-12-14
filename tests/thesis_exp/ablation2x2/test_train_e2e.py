@@ -94,3 +94,12 @@ def test_train_end_to_end(tmp_path, setting, cond, mp, w, graph):
     n_rna, n_atac = rec["n_train_cells"]["rna"], rec["n_train_cells"]["atac"]
     assert n_rna == n_atac == (90 if setting == "S2" else 100)
     assert rec["n_val_cells"] == 60
+    # canonical run_GLUE.py configuration
+    ra = rec["resolved_args"]
+    assert ra["trainer"]["lam_align"] == 0.05 and ra["trainer"]["lam_graph"] == 0.02
+    assert ra["trainer"]["lr"] == 2e-3 and ra["trainer"]["optim"] == "RMSprop"
+    assert ra["init_kws"]["latent_dim"] == 50 and ra["init_kws"]["dropout"] == 0.2
+    assert ra["random_seed"] == {"pretrain": 0, "finetune": 0}  # fit_SCGLUE would give 1
+    assert ra["pretrain_fit"]["align_burnin"] == "inf" and ra["pretrain_fit"]["safe_burnin"] is False
+    assert ra["dataset_config"]["rna"]["use_dsc_weight"] == "balancing_weight"
+    assert ra["trainer"]["message_passing"] is mp and ra["trainer"]["graph_nll_weight"] == w

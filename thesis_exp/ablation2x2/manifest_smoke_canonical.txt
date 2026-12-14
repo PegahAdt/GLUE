@@ -1,0 +1,3 @@
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_shareseq_S1_C1_seed0.json
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_shareseq_S2_C4_seed0.json
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_pbmc_S1_C1_seed0.json

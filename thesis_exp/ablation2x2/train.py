@@ -4,9 +4,11 @@ One ablation2x2 fit, driven by a JSON config (see ``make_configs.py``).
 
 Training is unpaired: training cells only, modality-specific obs_names
 (``<cell>_RNA`` / ``<cell>_ATAC``), no ``use_obs_names``, no labels. The model
-is fitted with upstream :func:`scglue.models.fit_SCGLUE` (pretrain -> balancing
-weights -> fine-tune) and default hyperparameters; only ``message_passing``
-(``init_kws``) and ``graph_nll_weight`` (``compile_kws``) vary.
+is fitted with the canonical thesis configuration: the explicit two-stage
+procedure of upstream ``evaluation/workflow/scripts/run_GLUE.py`` with the
+``evaluation/config/config.yaml`` values (pretrain -> balancing weights -> new
+model + adopt_pretrained_model -> fine-tune; lam_align 0.05). Only
+``message_passing`` (init) and ``graph_nll_weight`` (compile) vary.
 
 Outputs (under the config's ``output_dir``): resolved_config.json (+ .sha256),
 epochs.csv, metrics.json, latents_val.npz, feature_embedding.npy,
@@ -118,6 +120,19 @@ class RestoreCapture(logging.Handler):
             self.messages.append(msg)
 
 
+class AutoCapture(logging.Handler):
+    r"""Captures scglue's AUTO-resolved fit settings ("Setting `x` = n"), per stage."""
+
+    def __init__(self):
+        super().__init__()
+        self.settings = []
+
+    def emit(self, record):
+        m = re.search(r"Setting `(\w+)` = (\S+)", record.getMessage())
+        if m:
+            self.settings.append([m.group(1), m.group(2)])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("config", type=pathlib.Path)
@@ -174,22 +189,66 @@ def main():
     rec.install()
     cap = RestoreCapture()
     logging.getLogger("EarlyStopping").addHandler(cap)
-    init_kws = dict(random_seed=cfg["seed"], message_passing=cfg["message_passing"])
-    compile_kws = dict(graph_nll_weight=cfg["graph_nll_weight"])
-    fit_kws = dict(directory=str(out / "train"))
+    auto = AutoCapture()
+    logging.getLogger("SCGLUEModel").addHandler(auto)
+    # Canonical thesis configuration = upstream evaluation/workflow/scripts/run_GLUE.py with
+    # evaluation/config/config.yaml values (lam_align 0.05). Explicit two-stage procedure
+    # (NOT fit_SCGLUE, which adds 1 to the fine-tune random seed).
+    init_kws = dict(latent_dim=50, h_depth=2, h_dim=256, dropout=0.2, random_seed=cfg["seed"],
+                    message_passing=cfg["message_passing"])  # ablation flag
+    compile_kws = dict(lam_graph=0.02, lam_align=0.05, lr=2e-3,
+                       graph_nll_weight=cfg["graph_nll_weight"])  # ablation flag
+    # run_GLUE.py also passes edge_weight="weight", edge_sign="sign"; scglue 0.4.1's fit() has no such
+    # parameters (TypeError) and GraphDataset.graph2triplet always reads the "weight"/"sign" attributes.
+    fit_common = dict(neg_samples=10, val_split=0.1, data_batch_size=128)
     if smoke.get("max_epochs"):
-        fit_kws["max_epochs"] = smoke["max_epochs"]
+        fit_common["max_epochs"] = smoke["max_epochs"]
+    balance_kws = dict(resolution=1.0, cutoff=0.5, power=4.0)
+    if cfg.get("balance_kws"):  # test-only override; real runs use the canonical values
+        balance_kws.update(cfg["balance_kws"])
+    adatas = {"rna": rna_tr, "atac": atac_tr}
+    vertices = sorted(graph.nodes)
+    pre_dir, ft_dir = out / "train" / "pretrain", out / "train" / "fine-tune"
     rec.t0 = time.time()
     t_fit = time.time()
-    extra = {}
-    if cfg.get("balance_kws"):  # test-only override; real runs use upstream defaults
-        extra["balance_kws"] = cfg["balance_kws"]
-    model = scglue.models.fit_SCGLUE(
-        {"rna": rna_tr, "atac": atac_tr}, graph,
-        init_kws=init_kws, compile_kws=compile_kws, fit_kws=fit_kws, **extra,
-    )
+
+    pretrain = scglue.models.SCGLUEModel(adatas, vertices, **init_kws)
+    pretrain.compile(**compile_kws)
+    pretrain.fit(adatas, graph, **fit_common, align_burnin=np.inf, safe_burnin=False,
+                 directory=pre_dir)
+    pretrain.save(pre_dir / "final.dill")
+
+    rna_tr.obsm["X_glue"] = pretrain.encode_data("rna", rna_tr)
+    atac_tr.obsm["X_glue"] = pretrain.encode_data("atac", atac_tr)
+    scglue.data.estimate_balancing_weight(rna_tr, atac_tr, use_rep="X_glue", **balance_kws)
+    scglue.models.configure_dataset(rna_tr, "NB", use_highly_variable=True, use_rep="X_pca",
+                                    use_dsc_weight="balancing_weight")
+    scglue.models.configure_dataset(atac_tr, "NB", use_highly_variable=True, use_rep="X_lsi",
+                                    use_dsc_weight="balancing_weight")
+
+    model = scglue.models.SCGLUEModel(adatas, vertices, **init_kws)
+    model.adopt_pretrained_model(scglue.models.load_model(pre_dir / "final.dill"))
+    model.compile(**compile_kws)
+    model.fit(adatas, graph, **fit_common, directory=ft_dir)
     fit_seconds = time.time() - t_fit
-    model.save(out / "train" / "final.dill")
+    model.save(ft_dir / "final.dill")
+    tr = model.trainer
+    receipt["resolved_args"] = dict(
+        procedure="run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        init_kws=init_kws, compile_kws=compile_kws,
+        trainer=dict(lam_data=tr.lam_data, lam_kl=tr.lam_kl, lam_graph=tr.lam_graph, lam_align=tr.lam_align,
+                     lam_sup=tr.lam_sup, dsc_steps=tr.dsc_steps, lr=tr.lr, optim=type(tr.vae_optim).__name__,
+                     graph_nll_weight=tr.graph_nll_weight, message_passing=model.net.g2v.message_passing),
+        pretrain_fit=dict(fit_common, align_burnin="inf", safe_burnin=False),
+        finetune_fit=dict(fit_common),
+        auto_resolved=auto.settings, balance_kws=balance_kws,
+        random_seed=dict(pretrain=pretrain.random_seed, finetune=model.random_seed),
+        dataset_config={k: {kk: (str(vv) if kk == "features" else vv)
+                            for kk, vv in a.uns["__scglue__"].items()
+                            if kk in ("prob_model", "use_highly_variable", "use_rep", "rep_dim",
+                                      "use_dsc_weight", "use_obs_names", "use_cell_type", "use_batch")}
+                        for k, a in adatas.items()},
+    )
     epochs = pd.DataFrame(rec.rows)
     epochs.to_csv(out / "epochs.csv", index=False)
     bw = {k: a.obs["balancing_weight"].to_numpy() for k, a in (("rna", rna_tr), ("atac", atac_tr))}
