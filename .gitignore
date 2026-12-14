@@ -58,3 +58,11 @@ temp
 tmp
 tools
 dist
+
+# thesis_exp/pairprecision: never commit data, checkpoints or embeddings
+thesis_exp/**/*.h5ad
+thesis_exp/**/*.dill
+thesis_exp/**/*.npz
+thesis_exp/**/*.pt
+thesis_exp/**/outputs/
+venv/

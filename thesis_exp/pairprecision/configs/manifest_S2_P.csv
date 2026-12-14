@@ -1,0 +1,13 @@
+run_id,config
+S2_P-leiden-0.5_s0,S2_P-leiden-0.5_s0.json
+S2_P-leiden-0.5_s1,S2_P-leiden-0.5_s1.json
+S2_P-leiden-0.5_s2,S2_P-leiden-0.5_s2.json
+S2_P-leiden-1_s0,S2_P-leiden-1_s0.json
+S2_P-leiden-1_s1,S2_P-leiden-1_s1.json
+S2_P-leiden-1_s2,S2_P-leiden-1_s2.json
+S2_P-leiden-2_s0,S2_P-leiden-2_s0.json
+S2_P-leiden-2_s1,S2_P-leiden-2_s1.json
+S2_P-leiden-2_s2,S2_P-leiden-2_s2.json
+S2_P-random_s0,S2_P-random_s0.json
+S2_P-random_s1,S2_P-random_s1.json
+S2_P-random_s2,S2_P-random_s2.json

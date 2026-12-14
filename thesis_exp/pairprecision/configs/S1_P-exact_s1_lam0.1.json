@@ -1,0 +1,9 @@
+{
+ "arm": "P-exact",
+ "lam_cross": 0.1,
+ "max_epochs": null,
+ "seed": 1,
+ "setting": "S1",
+ "smoke": false,
+ "smoke_n": null
+}

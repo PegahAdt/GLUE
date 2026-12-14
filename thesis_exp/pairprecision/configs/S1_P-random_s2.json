@@ -1,0 +1,9 @@
+{
+ "arm": "P-random",
+ "lam_cross": null,
+ "max_epochs": null,
+ "seed": 2,
+ "setting": "S1",
+ "smoke": false,
+ "smoke_n": null
+}

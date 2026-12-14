@@ -1,0 +1,9 @@
+{
+ "arm": "P-leiden-1",
+ "lam_cross": null,
+ "max_epochs": null,
+ "seed": 0,
+ "setting": "S2",
+ "smoke": false,
+ "smoke_n": null
+}

@@ -1,0 +1,18 @@
+# Alliance wheelhouse (pip install --no-index); numpy/scipy/pandas/sklearn/matplotlib come from scipy-stack/2024b,
+# python-igraph from the igraph/0.10.13 module. scglue is installed editable from this clone by build_venv.sh.
+torch==2.5.1
+anndata>=0.10.9,<0.12
+scanpy>=1.10,<1.12
+pyro-ppl
+pytorch-ignite
+tensorboardX
+statsmodels
+parse
+dill
+sparse
+pybedtools
+pynvml
+leidenalg
+muon
+pyyaml
+pytest

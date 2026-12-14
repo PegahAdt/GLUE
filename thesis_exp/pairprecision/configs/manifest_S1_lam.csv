@@ -1,0 +1,7 @@
+run_id,config
+S1_P-exact_s0_lam0.1,S1_P-exact_s0_lam0.1.json
+S1_P-exact_s1_lam0.1,S1_P-exact_s1_lam0.1.json
+S1_P-exact_s2_lam0.1,S1_P-exact_s2_lam0.1.json
+S1_P-leiden-1_s0_lam0.1,S1_P-leiden-1_s0_lam0.1.json
+S1_P-leiden-1_s1_lam0.1,S1_P-leiden-1_s1_lam0.1.json
+S1_P-leiden-1_s2_lam0.1,S1_P-leiden-1_s2_lam0.1.json

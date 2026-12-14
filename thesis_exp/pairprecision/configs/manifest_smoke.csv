@@ -1,0 +1,16 @@
+run_id,config
+S1_U_s0_smoke,S1_U_s0_smoke.json
+S1_P-exact_s0_smoke,S1_P-exact_s0_smoke.json
+S1_P-k10_s0_smoke,S1_P-k10_s0_smoke.json
+S1_P-k50_s0_smoke,S1_P-k50_s0_smoke.json
+S1_P-k200_s0_smoke,S1_P-k200_s0_smoke.json
+S1_P-type_s0_smoke,S1_P-type_s0_smoke.json
+S1_P-leiden-0.5_s0_smoke,S1_P-leiden-0.5_s0_smoke.json
+S1_P-leiden-1_s0_smoke,S1_P-leiden-1_s0_smoke.json
+S1_P-leiden-2_s0_smoke,S1_P-leiden-2_s0_smoke.json
+S1_P-random_s0_smoke,S1_P-random_s0_smoke.json
+S2_U_s0_smoke,S2_U_s0_smoke.json
+S2_P-leiden-0.5_s0_smoke,S2_P-leiden-0.5_s0_smoke.json
+S2_P-leiden-1_s0_smoke,S2_P-leiden-1_s0_smoke.json
+S2_P-leiden-2_s0_smoke,S2_P-leiden-2_s0_smoke.json
+S2_P-random_s0_smoke,S2_P-random_s0_smoke.json
