@@ -8,4 +8,6 @@ if [[ -n ${SLURM_TMPDIR:-} && -d $SLURM_TMPDIR/env ]]; then PP_VENV=$SLURM_TMPDI
 source "$PP_VENV/bin/activate"
 export PYTHONPATH="$PP_REPO${PYTHONPATH:+:$PYTHONPATH}"
 export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1} MKL_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1} OPENBLAS_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1} NUMBA_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1}
+# numba's omp layer segfaults inside LAPACK SVD under StdEnv/2023 FlexiBLAS (found by the edgecontrib agent)
+export NUMBA_THREADING_LAYER=workqueue
 export NUMBA_CACHE_DIR="${SLURM_TMPDIR:-/tmp}/numba_pp_${SLURM_JOB_ID:-local}"
