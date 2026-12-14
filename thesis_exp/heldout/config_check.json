@@ -1,0 +1,210 @@
+{
+ "canonical_spec": "Canonical GLUE configuration (integration-benchmark run_GLUE.py), received 2026-12-14",
+ "sha256": {
+  "canonical_graph": {
+   "path": "/project/6001426/paa40/GLUE/GLUE/data/dataset/10x-Multiome-Pbmc10k-guidance.graphml.gz",
+   "sha256": "aae173e4fed75e92886dbc4f83d1bc16ec349adad97b189f254c7c903711701d"
+  },
+  "canonical_rna": {
+   "path": "/project/6001426/paa40/GLUE/GLUE/data/dataset/10x-Multiome-Pbmc10k-RNA-glue-ready.h5ad",
+   "sha256": "a57235262847fa929583b455b15b3b4fa94c3e3b34e395188afefa9dee5b8793"
+  },
+  "canonical_atac": {
+   "path": "/project/6001426/paa40/GLUE/GLUE/data/dataset/10x-Multiome-Pbmc10k-ATAC-glue-ready.h5ad",
+   "sha256": "bec7404bdeffb9353edbeee9a77d7666256322da3082969d9f53afccc9c87e7f"
+  },
+  "loaded_graph": {
+   "path": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/results_gcn_h100/raw/10x-Multiome-Pbmc10k/original/gene_region:combined-extend_range:0-corrupt_rate:0.0-corrupt_seed:0/sub.graphml.gz",
+   "sha256": "7c426bca7c37f5097203686d172e5e3d2641b639ceaac658113614b24a9d7662"
+  },
+  "loaded_rna": {
+   "path": "/project/6001426/paa40/GlUE_Exp/GLUE/data/dataset/10x-Multiome-Pbmc10k-RNA.h5ad",
+   "sha256": "708a48104091e2528028ad3b80962ad17aca35fc703d3410cb73c32a68a255a0"
+  },
+  "loaded_atac": {
+   "path": "/project/6001426/paa40/GlUE_Exp/GLUE/data/dataset/10x-Multiome-Pbmc10k-ATAC.h5ad",
+   "sha256": "4d313cb3f56419a72d3143f7b1d35c3afb2c07c3631ed390a1c6ae0d3f4aac07"
+  },
+  "split_pbmc": {
+   "path": "/scratch/paa40/glue_thesis_exp/heldout/repo/thesis_exp/heldout/split_pbmc.csv",
+   "sha256": "2751383c19ba9193983c11f7c1e407614af7df5232de303b31aea60467516bd9"
+  },
+  "split_shareseq_thesis_expJ (copied, not loaded)": {
+   "path": "/scratch/paa40/glue_thesis_exp/heldout/repo/thesis_exp/heldout/split_shareseq_thesis_expJ.csv.gz",
+   "sha256": "dd35071600609a02c40306b93315e920ae13acad35f056b564f68da06e5dc24b"
+  },
+  "step4_corrupt_graph (derived)": {
+   "path": "/scratch/paa40/glue_thesis_exp/heldout/outputs/step4/corrupt.graphml.gz",
+   "sha256": "837a4b692e0e3f548b3af4f48799de6c18b5e99f56c002dbc696cc7a2f97fced"
+  }
+ },
+ "graph": {
+  "canonical_file_as_stored": {
+   "vertices": 136289,
+   "unique_pairs": 94313,
+   "directed_nonself_edges": 188626,
+   "self_loops": 136289,
+   "weight_min_median_max": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sign_counts": {
+    "1": 324915
+   }
+  },
+  "canonical_restricted_to_model_features": {
+   "vertices": 15205,
+   "unique_pairs": 13493,
+   "directed_nonself_edges": 26986,
+   "self_loops": 15205,
+   "weight_min_median_max": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sign_counts": {
+    "1": 42191
+   }
+  },
+  "loaded_and_trained_on": {
+   "vertices": 15205,
+   "unique_pairs": 13493,
+   "directed_nonself_edges": 26986,
+   "self_loops": 15205,
+   "weight_min_median_max": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sign_counts": {
+    "1": 42191
+   }
+  },
+  "expected_by_spec": {
+   "vertices": 15205,
+   "unique_pairs": 13493,
+   "directed_nonself_edges": 26986,
+   "self_loops": 15205
+  },
+  "loaded_edge_set_identical_to_canonical_restricted": true,
+  "loaded_matches_expected": true,
+  "note": "The canonical file is the full prior graph (all genes/peaks). Restricted to the model features (2,000 RNA HVGs + 13,205 ATAC peaks flagged highly_variable in the canonical ATAC file) it has exactly the expected structure, and its edge set is identical to the graph trained on (upstream benchmark evaluation/workflow/rules/methods.smk passes this HVF-restricted sub.graphml.gz to run_GLUE.py). Fold and corrupted graphs are derived from it by removing/adding edges.",
+  "recipe": "rna_anchored_prior_graph(gene_region='combined', promoter_len=2000, extend_range=0); 'distal' relationships are peaks inside gene bodies (mostly introns), not extragenic enhancers"
+ },
+ "cells": {
+  "n_cells_per_modality": 9631,
+  "obs_names_identical": true,
+  "var_names_identical": true,
+  "rna_counts_identical (canonical layers['counts'] vs loaded X)": true,
+  "atac_counts_identical (canonical X vs loaded X)": true,
+  "rna_hvg_identical": true,
+  "atac_hvf_identical_to_graph_nodes": true,
+  "label_key": "cell_type",
+  "labels_identical": true,
+  "canonical_precomputed_X_pca_X_lsi_used": false,
+  "split": {
+   "file": "split_pbmc.csv",
+   "recipe": "sorted IDs, numpy default_rng(0).permutation, floor(0.81N)/floor(0.09N)/rest",
+   "counts": {
+    "train": 7801,
+    "val": 866,
+    "test": 964
+   },
+   "test_cells_evaluated": false
+  }
+ },
+ "preprocessing": {
+  "atac_highly_variable": "peak is a node of the guidance graph",
+  "rna": "raw counts in X; representation = normalize_total -> HVG subset -> log1p -> scale(max_value=10) -> PCA(100)",
+  "atac": "LSI as scglue.data.lsi(n_components=100, use_highly_variable=False, n_iter=15)",
+  "fitted_on_training_cells_only": true,
+  "validation_cells": "projected with training-fitted normalization target, scaling mean/SD, PCA loadings, IDF and SVD",
+  "equivalence_tests": "tests/thesis_exp/heldout/test_preprocess.py (fit on all cells reproduces scanpy PCA and scglue.data.lsi)",
+  "configure_dataset": "NB, use_highly_variable=True, use_rep=X_pca / X_lsi; stage 2 adds use_dsc_weight='balancing_weight'"
+ },
+ "training_example_run": {
+  "run": "pbmc_full_seed0",
+  "commit": "3205b63912ee9141a23cf87c640fac0584dc3c32",
+  "branch": "exp/heldout-edge-scoring",
+  "dirty": false,
+  "model": {
+   "latent_dim": 50,
+   "h_depth": 2,
+   "h_dim": 256,
+   "dropout": 0.2,
+   "random_seed": 0
+  },
+  "compile": {
+   "lam_graph": 0.02,
+   "lam_align": 0.05,
+   "lr": 0.002,
+   "optimizer": "RMSprop (scglue default)"
+  },
+  "fit": {
+   "neg_samples": 10,
+   "val_split": 0.1,
+   "data_batch_size": 128,
+   "pretrain_extra": {
+    "align_burnin": "inf",
+    "safe_burnin": false
+   },
+   "max_epochs": "AUTO",
+   "edge_weight_edge_sign": "scglue 0.4.1 (= master) has no edge_weight/edge_sign keywords (passing them raises TypeError); GraphDataset reads the 'weight' and 'sign' attributes by name (scglue/models/data.py:766), which is exactly what edge_weight='weight', edge_sign='sign' selects"
+  },
+  "balancing": {
+   "resolution": 1.0,
+   "cutoff": 0.5,
+   "power": 4.0,
+   "use_rep": "X_glue"
+  },
+  "stage1_pretrain_ran": true,
+  "balancing_ran": true,
+  "stage2_finetune_ran": true,
+  "epochs_run": {
+   "pretrain": 62,
+   "finetune": 98
+  },
+  "early_stopping_epoch": {
+   "pretrain": 43,
+   "finetune": 79
+  },
+  "auto_settings_logged": [
+   [
+    "align_burnin",
+    "37"
+   ],
+   [
+    "graph_batch_size",
+    "14504"
+   ],
+   [
+    "max_epochs",
+    "219"
+   ],
+   [
+    "patience",
+    "19"
+   ],
+   [
+    "reduce_lr_patience",
+    "10"
+   ]
+  ]
+ },
+ "compliant": true,
+ "intentional_deviations_required_by_task": [
+  "Fold models: graph = canonical (HVF-restricted) minus one of 5 relationship folds (both directions); vertices and self-loops kept",
+  "Step 4: corrupted graph = canonical (HVF-restricted) with 25% of relationships replaced by distance-matched decoys from all ATAC peaks (3,026 decoy peaks become new vertices/modelled features); seed 0 only",
+  "Feature embeddings for S_heldout are encoded with the graph each model was trained on"
+ ],
+ "other_notes": [
+  "Inputs were loaded from equivalent files (sha256 above) before the canonical spec was issued; counts, HVGs, labels, cell/feature order and the trained edge set are proven identical to the canonical files, so no run is non-canonical and no rerun was needed",
+  "ATAC rows of the training object are shuffled to break row-order pairing (no effect on GLUE's unpaired objective)"
+ ],
+ "all_finished_runs": {
+  "n": 24,
+  "same_hyper_in_all": true,
+  "stage_files_present_in_all": true
+ }
+}

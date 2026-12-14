@@ -30,6 +30,23 @@ Status: **complete for PBMC (steps 0–4)**; step 5 (SHARE-seq, optional) not ru
 | 2026-12-14 | Step 4 STOP | — | logged, continued (addendum §5) | Within budget | this table |
 | 2026-12-14 | Git push | — | not pushed | No credentials in the agent environment; Pegah pushes herself | — |
 | 2026-12-14 | Seed-0 fold early stopping | identical stopping epochs across the 5 seed-0 fold models (pretrain 62/43, fine-tune 98/79) | kept | Verified from each `train.log`; metrics differ between folds, so the models differ; early stopping is dominated by the data terms (λ_graph = 0.02) | `results/integration_per_run.csv` |
+| 2026-12-14 | Canonical-configuration audit (spec received after the runs) | canonical graph `GLUE/GLUE/data/dataset/10x-Multiome-Pbmc10k-guidance.graphml.gz` (sha256 `aae173e4…`) as stored is the **full** prior graph (136,289 vertices, 94,313 pairs), not the spec's 15,205 / 13,493 | treat the canonical graph restricted to model features (2,000 HVGs + 13,205 HVF peaks of the canonical ATAC file) as the training graph | That restriction gives exactly 15,205 / 13,493 / 26,986 / 15,205 and is **edge-for-edge identical** to the graph trained on (`sub.graphml.gz`, sha256 `7c426bca…`). Upstream's benchmark passes this same sub-graph to `run_GLUE.py` (`evaluation/workflow/rules/methods.smk:204`) | `config_check.json` |
+| 2026-12-14 | Canonical cells | canonical `*-glue-ready.h5ad` vs loaded `GlUE_Exp/GLUE/data/dataset/*.h5ad` | keep finished runs; mark them canonical | Canonical RNA `layers["counts"]` and ATAC `X` are identical to the loaded matrices (checked over all entries). Cell and feature order, HVGs, HVF peaks and `cell_type` are identical too. The canonical precomputed `X_pca`/`X_lsi` (fitted on all cells) are deliberately not used | `config_check.json` |
+| 2026-12-14 | `fit(edge_weight=, edge_sign=)` | spec asks for these keywords | omitted | scglue 0.4.1 (= master) has no such keywords (`TypeError` in the first smoke run); it reads the `weight`/`sign` attributes by name (`scglue/models/data.py:766`), which is the same behaviour | `config_check.json` |
+| 2026-12-14 | Reruns | — | **none needed** | All 24 finished runs use the canonical configuration: same hyperparameters (`lam_align` 0.05), both stages and balancing ran, and preprocessing was fitted on training cells only. `compliant: true` | `config_check.json` |
+
+## Canonical GLUE configuration: compliance
+
+`thesis_exp/heldout/config_check.json` (written by `config_check.py`) reports **`"compliant": true`**. It contains:
+* the SHA-256 of every graph, `.h5ad` and split file loaded;
+* measured graph structure (weights all 1, signs all +1);
+* proof that the trained graph equals the canonical graph restricted to model features, and that the loaded counts equal the canonical glue-ready counts;
+* the resolved model, compile and fit arguments of `pbmc_full_seed0` (`lam_align` = 0.05, RMSprop, lr 2e-3), with evidence that pretrain, balancing and fine-tune all ran;
+* a check that all 24 runs share identical hyperparameters and stage outputs.
+
+Intentional deviations, all required by the task: fold-removed graphs; the step 4 corrupted graph, whose decoy peaks become new vertices; and encoding feature embeddings with each model's own training graph. Every derived graph comes from the canonical HVF-restricted graph (canonical file sha256 `aae173e4fed75e92886dbc4f83d1bc16ec349adad97b189f254c7c903711701d`; corrupted graph sha256 `837a4b69…`).
+
+**Interpretation note.** In this graph a gene links only to peaks overlapping its gene body or 2 kb promoter. "Distal" relationships (the 10–150 kb and ≥ 150 kb bins) are therefore peaks **inside long gene bodies, mostly introns**, not extragenic enhancers. All pcHi-C and eQTL results above are for intragenic relationships.
 
 ## Design
 
