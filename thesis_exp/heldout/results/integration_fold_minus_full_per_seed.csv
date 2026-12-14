@@ -1,0 +1,5 @@
+graph,seed,d_mean_average_precision,d_normalized_mutual_info,d_avg_silhouette_width,d_graph_connectivity,d_seurat_alignment_score,d_avg_silhouette_width_batch,d_neighbor_conservation,d_foscttm
+corrupted,0,-0.0032,0.0019,-0.0132,-0.0007,-0.0186,-0.0209,0.0038,0.0065
+original,0,0.0039,0.0074,0.0125,-0.0015,0.0054,0.0168,-0.0015,0.003
+original,1,-0.0,0.0087,-0.0005,-0.0063,0.0185,0.0069,-0.0037,0.0027
+original,2,-0.0015,-0.0126,0.0022,-0.0002,-0.0081,0.0006,-0.0006,0.0004
