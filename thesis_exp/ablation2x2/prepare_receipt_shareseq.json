@@ -1,0 +1,102 @@
+{
+  "dataset": "shareseq",
+  "start": "2026-12-14T11:49:11",
+  "host": "fc30562",
+  "sources": {
+    "rna": {
+      "path": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/rna_prepared.h5ad",
+      "sha256": "2e776593b63941c2316681f486c8482311d436f3c844fba47b1c0f3112d68275"
+    },
+    "atac": {
+      "path": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/atac_prepared.h5ad",
+      "sha256": "5bea1c9586a52886b775795e653e4eb01733b86a7e0056e459d200670b263c95"
+    },
+    "graph": {
+      "path": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/guidance.graphml.gz",
+      "sha256": "4eb79675fa9c2de1d62356a3cc9d92eeecfea00ba9ddcf267c3cab6127495637"
+    }
+  },
+  "verified": {
+    "graph": {
+      "vertices": 47464,
+      "loops": 47464,
+      "nonself": 91300,
+      "pairs": 45650
+    },
+    "cells": 32231,
+    "hvg": 2000,
+    "peaks": 45464
+  },
+  "split": {
+    "source": {
+      "kind": "thesis",
+      "path": "/scratch/paa40/gated_frozen_gate_training/inputs/shareseq_heldout/evaluation_only/cells.csv.gz",
+      "sha256": "dd35071600609a02c40306b93315e920ae13acad35f056b564f68da06e5dc24b"
+    },
+    "counts": {
+      "train": 26107,
+      "test": 3223,
+      "validation": 2901
+    },
+    "membership_sha256": "6387be1f82119132797b6c2b3a7cae7397e4c052c5f4b73e5a5a74f1ae875a8e",
+    "csv": "/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/split_shareseq.csv",
+    "csv_sha256": "597b907235f99564ade1a5c3f69fed3024a2656caa3ac1bac9b718d4a5e396be"
+  },
+  "s2_halves": {
+    "csv": "/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/s2_halves_shareseq.csv",
+    "sha256": "83cadeda787a0bd6944b59c24dbe40d1fca1ba2d11d3dbdd729590caead09110",
+    "counts": {
+      "B": 13054,
+      "A": 13053
+    },
+    "rng": "numpy.default_rng(0).permutation over training cell_ids in split-file order"
+  },
+  "preprocessing": {
+    "rna": {
+      "target_sum": 793.0,
+      "explained_variance_ratio_sum": 0.21772921851688645
+    },
+    "atac": {
+      "peaks_used_for_lsi": 340340,
+      "peaks_dropped_zero_in_train": 1
+    },
+    "fitted_on": "training cells only"
+  },
+  "label_key": "cell_type",
+  "n_label_levels": 22,
+  "rewired": {
+    "attempts": 457054,
+    "accepted": 456500,
+    "swaps_per_edge": 10.0,
+    "survival_fraction": 0.0014238773274917853,
+    "surviving_pairs": 65,
+    "path": "/scratch/paa40/glue_thesis_exp/ablation2x2/outputs/inputs/shareseq/graph_rewired_seed0.graphml.gz",
+    "sha256": "1d137d62d2597e15720afc8bd085d63d9958141d127d5e52be81c876278ec39d",
+    "stats": {
+      "vertices": 47464,
+      "loops": 47464,
+      "nonself": 91300,
+      "pairs": 45650
+    },
+    "graph_seed": 0,
+    "weights": "all original non-self weights are 1.0 and signs +1; each new pair inherits (weight, sign) of the replaced pair at its gene end (multiset preserved)"
+  },
+  "probe_edges": {
+    "path": "/scratch/paa40/glue_thesis_exp/ablation2x2/outputs/inputs/shareseq/probe_edges.csv",
+    "n_pos": 2000,
+    "n_neg": 20000,
+    "pos_in_rewired": 2,
+    "rng": "numpy.default_rng(0)"
+  },
+  "shapes": {
+    "rna": [
+      29008,
+      2000
+    ],
+    "atac": [
+      29008,
+      45464
+    ]
+  },
+  "end": "2026-12-14T11:55:56"
+}

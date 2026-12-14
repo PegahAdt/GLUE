@@ -67,3 +67,8 @@ dist
 *.npy
 tfevents*
 events.out.tfevents*
+# ablation2x2: small summaries/configs/splits are committed (upstream ignores *.csv / *.json)
+!thesis_exp/ablation2x2/*.csv
+!thesis_exp/ablation2x2/*.json
+!thesis_exp/ablation2x2/configs/*.json
+!docs/thesis_exp/*.csv
