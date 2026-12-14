@@ -1,5 +1,5 @@
 #!/bin/bash
-# Smoke test: build input cache, then every arm of S1 and S2 at seed 0, 2,000 training cells, 3 epochs/phase.
+# Smoke test (canonical pipeline; needs prep.sbatch output): every arm of S1 and S2 at seed 0, 2,000 training cells, 3 epochs/phase.
 #SBATCH --account=def-chauvec_gpu
 #SBATCH --gres=gpu:nvidia_h100_80gb_hbm3_1g.10gb:1
 #SBATCH --cpus-per-task=4
@@ -15,7 +15,6 @@ source "$REPO/thesis_exp/pairprecision/env.sh"
 nvidia-smi -L || true
 cd "$REPO"
 pip freeze > "$PP_OUT/pip_freeze_job.txt"; module list 2>&1 | tee "$PP_OUT/module_list_job.txt"
-python -u -c "from thesis_exp.pairprecision import data as D; import json; print(json.dumps(D.build_cache(), indent=1))" | tee "$PP_OUT/inputs_cache.json"
 python -u -m pytest -q tests/thesis_exp/pairprecision
 M=thesis_exp/pairprecision/configs/manifest_smoke.csv
 n=$(( $(wc -l < $M) - 1 ))

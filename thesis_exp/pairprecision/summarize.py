@@ -19,9 +19,9 @@ DIAG = ["n_pairs", "coverage", "frac_exact", "frac_same_type", "mean_dist_partne
         "mean_dist_rna_to_partner", "mean_dist_true_to_random_ref"]
 
 
-def collect(smoke: bool) -> pd.DataFrame:
+def collect(smoke: bool, runs: str = "runs_canonical") -> pd.DataFrame:
     rows = []
-    for rp in sorted((D.out_root() / "runs").glob("*/receipt.json")):
+    for rp in sorted((D.out_root() / runs).glob("*/receipt.json")):
         r = json.loads(rp.read_text())
         if r.get("status") != "complete" or r["run_id"].endswith("_smoke") != smoke:
             continue
@@ -109,9 +109,10 @@ def plot(df: pd.DataFrame, figdir: Path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--legacy", action="store_true", help="non-canonical runs in outputs/runs (sensitivity only)")
     a = ap.parse_args()
-    df = add_contrasts(collect(a.smoke))
-    tag = "_smoke" if a.smoke else ""
+    df = add_contrasts(collect(a.smoke, "runs" if a.legacy else "runs_canonical"))
+    tag = ("_legacy_noncanonical" if a.legacy else "") + ("_smoke" if a.smoke else "")
     if df.empty:
         print("no complete runs")
         return

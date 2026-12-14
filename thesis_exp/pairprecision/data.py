@@ -57,7 +57,7 @@ def read_split() -> pd.DataFrame:
 
 
 def build_cache(force: bool = False) -> dict:
-    """Write highly-variable-feature subsets of the held-out cohort to scratch (run once, in a job)."""
+    """LEGACY (non-canonical Experiment-J preprocessing). Write highly-variable-feature subsets of the held-out cohort to scratch (run once, in a job)."""
     cdir = cache_dir()
     cdir.mkdir(parents=True, exist_ok=True)
     record = {}
@@ -77,27 +77,33 @@ def build_cache(force: bool = False) -> dict:
     return record
 
 
-def load_cohort() -> dict:
-    """Return {'rna','atac'}: AnnData indexed by original cell_id (+ modality suffix), all partitions."""
+def load_cohort(source: str = "canonical") -> dict:
+    """Return {'rna','atac'}: AnnData of training + validation cells (no test cells), sorted by cell_id,
+    obs_names '<cell_id>_RNA' / '<cell_id>_ATAC'. source='canonical' (default; canonical_prep.py output) or
+    'legacy_heldout' (thesis Experiment-J preprocessing; only for the non-canonical sensitivity runs)."""
     split = read_split().set_index("cell_id")
     out = {}
     for mod in ("rna", "atac"):
-        adata = ad.read_h5ad(cache_dir() / f"{mod}_hv.h5ad")
-        id2cell = pd.Series(split.index.to_numpy(), index=split[f"{mod}_model_id"].to_numpy())
-        cell_id = id2cell.loc[adata.obs_names].to_numpy()
+        if source == "canonical":
+            adata = ad.read_h5ad(cache_dir() / f"{mod}_canonical.h5ad")
+            cell_id = adata.obs["cell_id"].astype(str).to_numpy()
+        else:
+            adata = ad.read_h5ad(cache_dir() / f"{mod}_hv.h5ad")
+            id2cell = pd.Series(split.index.to_numpy(), index=split[f"{mod}_model_id"].to_numpy())
+            cell_id = id2cell.loc[adata.obs_names].to_numpy()
         part = split.loc[cell_id, "partition"].to_numpy()
-        if not np.array_equal(part, adata.obs["partition"].astype(str).to_numpy()):
+        if source != "canonical" and not np.array_equal(part, adata.obs["partition"].astype(str).to_numpy()):
             raise RuntimeError("Partition drift between split CSV and h5ad")
         adata.obs = pd.DataFrame(dict(
             cell_id=cell_id, partition=part,
             cell_type=split.loc[cell_id, f"{mod}_cell_type"].to_numpy(),
             domain="RNA" if mod == "rna" else "ATAC",
         ), index=pd.Index(cell_id + SUFFIX[mod]))
-        adata = adata[np.argsort(cell_id, kind="stable")].copy()  # sort by cell_id
+        adata = adata[adata.obs.partition.to_numpy() != "test"]
+        adata = adata[np.argsort(adata.obs.cell_id.to_numpy(), kind="stable")].copy()
         out[mod] = adata
-    expect = EXPECTED
-    if out["rna"].shape != (expect["cells"], expect["rna_features"]) or \
-            out["atac"].shape != (expect["cells"], expect["atac_features"]):
+    n = EXPECTED["counts"]["train"] + EXPECTED["counts"]["validation"]
+    if out["rna"].shape != (n, EXPECTED["rna_features"]) or out["atac"].shape != (n, EXPECTED["atac_features"]):
         raise RuntimeError(f"Unexpected shapes {out['rna'].shape} {out['atac'].shape}")
     if not np.array_equal(out["rna"].obs.cell_id.to_numpy(), out["atac"].obs.cell_id.to_numpy()):
         raise RuntimeError("Modalities not aligned after sorting")
