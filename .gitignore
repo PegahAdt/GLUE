@@ -58,3 +58,11 @@ temp
 tmp
 tools
 dist
+
+# thesis_exp/redundancy: never commit data or checkpoints
+*.dill
+*.parquet
+*.h5ad
+*.npz
+*.pt
+thesis_exp/**/outputs/

@@ -28,19 +28,42 @@ class GraphEncoder(glue.GraphEncoder):
         Number of vertices
     out_features
         Output dimensionality
+    message_passing
+        Whether to apply the graph convolution (default ``True``, upstream
+        behavior). If ``False``, ``vrepr`` is used directly as the
+        propagated representation (thesis redundancy experiment).
+    edge_gate
+        Optional per-directed-edge multiplier on ``enorm`` for non-self-loop
+        edges, aligned with the ``eidx`` passed to :meth:`forward`
+        (default ``None``, upstream behavior). Not a registered parameter.
     """
 
-    def __init__(self, vnum: int, out_features: int) -> None:
+    def __init__(
+        self,
+        vnum: int,
+        out_features: int,
+        message_passing: bool = True,
+        edge_gate: Optional[torch.Tensor] = None,
+    ) -> None:
         super().__init__()
         self.vrepr = torch.nn.Parameter(torch.zeros(vnum, out_features))
         self.conv = GraphConv()
         self.loc = torch.nn.Linear(out_features, out_features)
         self.std_lin = torch.nn.Linear(out_features, out_features)
+        self.message_passing = message_passing
+        self.edge_gate = edge_gate
 
     def forward(
         self, eidx: torch.Tensor, enorm: torch.Tensor, esgn: torch.Tensor
     ) -> D.Normal:
-        ptr = self.conv(self.vrepr, eidx, enorm, esgn)
+        # getattr defaults keep checkpoints pickled before these flags loadable
+        if not getattr(self, "message_passing", True):
+            ptr = self.vrepr
+        else:
+            edge_gate = getattr(self, "edge_gate", None)
+            if edge_gate is not None:
+                enorm = torch.where(eidx[0] == eidx[1], enorm, enorm * edge_gate)
+            ptr = self.conv(self.vrepr, eidx, enorm, esgn)
         loc = self.loc(ptr)
         std = F.softplus(self.std_lin(ptr)) + EPS
         return D.Normal(loc, std)
