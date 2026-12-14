@@ -28,19 +28,30 @@ class GraphEncoder(glue.GraphEncoder):
         Number of vertices
     out_features
         Output dimensionality
+    message_passing
+        Whether to propagate the vertex table over the graph with
+        :class:`GraphConv` (upstream behavior). If ``False``, the ``loc`` and
+        ``std`` heads are applied directly to the vertex table
+        (thesis ablation flag).
     """
 
-    def __init__(self, vnum: int, out_features: int) -> None:
+    def __init__(
+        self, vnum: int, out_features: int, message_passing: bool = True
+    ) -> None:
         super().__init__()
         self.vrepr = torch.nn.Parameter(torch.zeros(vnum, out_features))
         self.conv = GraphConv()
         self.loc = torch.nn.Linear(out_features, out_features)
         self.std_lin = torch.nn.Linear(out_features, out_features)
+        self.message_passing = message_passing
 
     def forward(
         self, eidx: torch.Tensor, enorm: torch.Tensor, esgn: torch.Tensor
     ) -> D.Normal:
-        ptr = self.conv(self.vrepr, eidx, enorm, esgn)
+        if getattr(self, "message_passing", True):
+            ptr = self.conv(self.vrepr, eidx, enorm, esgn)
+        else:
+            ptr = self.vrepr
         loc = self.loc(ptr)
         std = F.softplus(self.std_lin(ptr)) + EPS
         return D.Normal(loc, std)

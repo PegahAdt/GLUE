@@ -58,3 +58,12 @@ temp
 tmp
 tools
 dist
+
+# thesis_exp/ablation2x2: large outputs live in /scratch/paa40/glue_thesis_exp/ablation2x2/outputs
+*.h5ad
+*.dill
+*.pt
+*.npz
+*.npy
+tfevents*
+events.out.tfevents*

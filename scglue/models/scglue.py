@@ -185,6 +185,9 @@ class SCGLUETrainer(GLUETrainer):
         Optimizer
     lr
         Learning rate
+    graph_nll_weight
+        Multiplier applied only to the graph negative log-likelihood inside
+        the graph ELBO (``g_kl`` is unaffected). ``1.0`` reproduces upstream.
     **kwargs
         Additional keyword arguments are passed to the optimizer constructor
     """
@@ -204,6 +207,7 @@ class SCGLUETrainer(GLUETrainer):
         modality_weight: Mapping[str, float] = None,
         optim: str = None,
         lr: float = None,
+        graph_nll_weight: float = 1.0,
         **kwargs,
     ) -> None:
         super().__init__(
@@ -224,6 +228,7 @@ class SCGLUETrainer(GLUETrainer):
                 raise ValueError(f"`{required_kwarg}` must be specified!")
         self.lam_sup = lam_sup
         self.normalize_u = normalize_u
+        self.graph_nll_weight = graph_nll_weight
         self.freeze_u = False
         if net.u2c:
             self.required_losses.append("sup_loss")
@@ -337,7 +342,11 @@ class SCGLUETrainer(GLUETrainer):
         avgc = (n_pos > 0) + (n_neg > 0)
         g_nll = (g_nll_pn[0] / max(n_neg, 1) + g_nll_pn[1] / max(n_pos, 1)) / avgc
         g_kl = D.kl_divergence(v, prior).sum(dim=1).mean() / vsamp.shape[0]
-        g_elbo = g_nll + self.lam_kl * g_kl
+        graph_nll_weight = getattr(self, "graph_nll_weight", 1.0)
+        if graph_nll_weight == 1.0:  # Upstream path, kept literally identical
+            g_elbo = g_nll + self.lam_kl * g_kl
+        else:
+            g_elbo = graph_nll_weight * g_nll + self.lam_kl * g_kl
 
         x_nll = {
             k: -net.u2x[k](usamp[k], vsamp[getattr(net, f"{k}_idx")], xbch[k], l[k])
@@ -729,6 +738,9 @@ class SCGLUEModel(Model):
         Whether the same batches are shared across modalities
     random_seed
         Random seed
+    message_passing
+        Whether the graph encoder propagates over the graph (upstream default
+        ``True``); see :class:`sc.GraphEncoder`
     """
 
     NET_TYPE = SCGLUE
@@ -759,12 +771,15 @@ class SCGLUEModel(Model):
         disc_norm: bool = False,
         shared_batches: bool = False,
         random_seed: int = 0,
+        message_passing: bool = True,
     ) -> None:
         self.vertices = pd.Index(vertices)
         self.random_seed = random_seed
         torch.manual_seed(self.random_seed)
 
-        g2v = sc.GraphEncoder(self.vertices.size, latent_dim)
+        g2v = sc.GraphEncoder(
+            self.vertices.size, latent_dim, message_passing=message_passing
+        )
         v2g = sc.GraphDecoder()
         self.modalities, idx, x2u, u2x, all_ct = {}, {}, {}, {}, set()
         for k, adata in adatas.items():
@@ -897,6 +912,7 @@ class SCGLUEModel(Model):
         normalize_u: bool = False,
         modality_weight: Optional[Mapping[str, float]] = None,
         lr: float = 2e-3,
+        graph_nll_weight: float = 1.0,
         **kwargs,
     ) -> None:
         r"""
@@ -922,6 +938,8 @@ class SCGLUEModel(Model):
             Relative modality weight (indexed by modality name)
         lr
             Learning rate
+        graph_nll_weight
+            Multiplier on the graph NLL only (``1.0`` reproduces upstream)
         **kwargs
             Additional keyword arguments passed to trainer
         """
@@ -938,6 +956,7 @@ class SCGLUEModel(Model):
             modality_weight=modality_weight,
             optim="RMSprop",
             lr=lr,
+            graph_nll_weight=graph_nll_weight,
             **kwargs,
         )
 
