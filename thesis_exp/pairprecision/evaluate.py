@@ -3,6 +3,7 @@ on origin/integration/thesis-release-candidate). True pairing and labels are use
 Test cells are never passed to this module."""
 import numpy as np
 import scglue
+import scglue.metrics
 
 METRICS = ["mean_average_precision", "normalized_mutual_info", "avg_silhouette_width",
            "avg_silhouette_width_batch", "graph_connectivity", "foscttm",

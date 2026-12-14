@@ -1,0 +1,27 @@
+# Agent 4: pair-precision sweep (`pairprecision`)
+
+Branch `exp/pair-precision-sweep` (from `origin/master` 5a30146, upstream scglue 0.4.1).
+Code: `thesis_exp/pairprecision/`; tests: `tests/thesis_exp/pairprecision/`.
+Large outputs: `/scratch/paa40/glue_thesis_exp/pairprecision/outputs/` (runs, models, embeddings, logs, figures).
+
+## Decisions log
+
+| Date | Item | Options found | Choice | Reason | Evidence |
+|---|---|---|---|---|---|
+| 2026-12-14 | Branch name | `git ls-remote --heads origin exp/pair-precision-sweep` empty | `exp/pair-precision-sweep` from `origin/master` | Free; upstream tracking removed so no push can target `master` | `git ls-remote` |
+| 2026-12-14 | Storage | Initial clone at `/project/.../GlUE_Exp/pairprecision`; then the instruction that `/project` is at its file quota | Moved to `/scratch/paa40/glue_thesis_exp/pairprecision/{repo,venv,outputs}`; **deleted** my own `/project/6001426/paa40/GlUE_Exp/pairprecision` (clone + venv, 29,242 files, no commits) after the scratch setup worked | Pegah's storage update | `rm -rf` of that path only; other agents' dirs (e.g. `GlUE_Exp/heldout`) untouched |
+| 2026-12-14 | SHARE-seq data | (a) `GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/{rna,atac}_prepared.h5ad` + `guidance.graphml.gz`; (b) the thesis Experiment-J held-out cohort `/scratch/paa40/gated_frozen_gate_training/inputs/shareseq_heldout/{rna,atac}.h5ad` built from (a); (c) raw `GlUE_Exp/GLUE/data/dataset/Ma-2020-*.h5ad` | (b) for counts and representations, graph from (a) | (b) is derived from (a) (sha256 recorded in its `DATASET.json`) and its PCA/LSI are **fit on training cells only**, so there is no test or validation leakage into `X_pca`/`X_lsi`. Verified: 32,231 cells per modality, 2,000 HVG genes, 45,464 HV peaks; graph: 47,464 vertices, 91,300 directed non-self edges, 45,650 unique pairs, 47,464 self-loops (all exact). | `data.py:verify_graph`, `DATASET.json`; graph sha256 `4eb79675…5637` |
+| 2026-12-14 | Split | Thesis held-out split (Experiment J, seed 8036221) at `.../shareseq_heldout/evaluation_only/cells.csv.gz`; also confirmed by Pegah's shared findings | Used as-is; copied to `thesis_exp/pairprecision/split_shareseq.csv.gz` | Counts 26,107 / 2,901 / 3,223 verified; IDs map 1:1 to the h5ad model IDs and partitions agree | file sha256 `dd35071600609a02c40306b93315e920ae13acad35f056b564f68da06e5dc24b` (gz bytes; identical to the thesis file and to `DATASET.json["evaluation_only"]`); uncompressed sha256 `662f6c56…48ab` |
+| 2026-12-14 | Cell-type label | `cell_type` in `*_prepared.h5ad`; `rna_cell_type`/`atac_cell_type` in split CSV (identical for all cells, 22 types); thesis `evaluate_one.py` uses `--cell-type cell_type` | `rna_cell_type` from the split CSV (= `cell_type`) | Thesis key; used only for evaluation, P-type and diagnostics | `evaluation/shareseq_ma2020/scripts/evaluate_one.py:42` on the release-candidate branch |
+| 2026-12-14 | PBMC | Not part of this task's S1/S2 settings | Not run | Task specifies SHARE-seq settings only; budget better spent on the 45 SHARE-seq fits | — |
+| 2026-12-14 | Python env | Thesis used a conda env (py3.8, torch 1.10); cluster policy forbids conda | Wheelhouse venv: `StdEnv/2023 python/3.11 scipy-stack/2024b bedtools/2.31.0 igraph/0.10.13`; torch 2.5.1, anndata 0.11.4, scanpy 1.11.5, numpy 2.1.1; scglue installed editable from this clone. Jobs build the venv in `$SLURM_TMPDIR` (`build_venv.sh`). | torch pinned < 2.6 because upstream `plugins.py` calls `torch.load` without `weights_only=False` (2.6 changed the default) | `requirements.txt`, `outputs/pip_freeze_job.txt`, `outputs/module_list_job.txt` |
+| 2026-12-14 | Slurm | `sacctmgr`: `def-chauvec_cpu`, `def-chauvec_gpu`; recent successful thesis jobs (M7, array 10487415) used `--account=def-chauvec_gpu --gres=gpu:nvidia_h100_80gb_hbm3_1g.10gb:1 --cpus-per-task=4 --mem=20G`, ~30 min each | Same header with `--mem=24G`, `--time=03:00:00` | Copied from successful jobs; the 1g.10gb MIG slice suits this model size | `slurm/run_array.sbatch`, `sacct -j 10487415` |
+| 2026-12-14 | Push | HTTPS: no credentials; SSH: `Permission denied (publickey)` | **Commits kept local** in `/scratch/paa40/glue_thesis_exp/pairprecision/repo` | Brief rule 6 | `git push` output |
+| 2026-12-14 | Commit identity | No git identity configured; Pegah's commits on the repo use `Pegah Aryadoost <156863107+PegahAdt@users.noreply.github.com>` | Set repo-local `user.name`/`user.email` to that | Matches the repository's existing authorship | `git log origin/integration/thesis-release-candidate` |
+| 2026-12-14 | Upstream `.gitignore` | Ignores `*.json`, `*.csv*` | Force-add only the small committed artifacts (split, configs, summaries) | They are required deliverables (< 1 MB each) | — |
+| 2026-12-14 | `scglue/` changes | — | **None** | Upstream paired mode already does everything needed; no default-equivalence test is therefore required | — |
+| 2026-12-14 | Partial pairing via `obs_names` | Upstream `AnnDataset` takes the union of `obs_names` (with `use_obs_names=True`) as the view, fills missing modalities with random cells, and sets `pmsk=False` for them; cross and cosine losses are masked by `pmsk` | Works as needed; every paired run asserts it at runtime | Unit test `test_upstream_partial_pairing_via_obs_names` and per-run `partial_pairing_check` in `receipt.json` (view size = n_RNA + n_ATAC − n_pairs, rows with both modalities = n_pairs, paired rows share the name) | `run.py:check_partial_pairing` |
+
+## Design
+
+(See sections below; filled in as runs complete.)
