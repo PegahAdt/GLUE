@@ -103,7 +103,7 @@ def main():
     fh = logging.FileHandler(out / "train.log")
     fh.setFormatter(logging.Formatter("%(asctime)s %(name)s %(levelname)s %(message)s"))
     for h in (cap, fh):
-        logging.getLogger("scglue").addHandler(h)
+        logging.getLogger().addHandler(h)  # scglue loggers are named per class and propagate to root
     scglue.config.PRINT_LOSS_INTERVAL = 1
     scglue.config.ALLOW_TRAINING_INTERRUPTION = not hyper["require_converge"]
 

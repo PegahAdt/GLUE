@@ -100,7 +100,9 @@ def main():
     if not args.no_metacell:
         out["metacell_corr"], k = metacell_corr(pairs, args.runs_root / f"{args.prefix}_full_seed{args.seeds[0]}",
                                                 common.inputs()["pbmc"])
-        print(f"metacells: {k}")
+        n_nan = int(out["metacell_corr"].isna().sum())
+        out["metacell_corr"] = out["metacell_corr"].fillna(0.0)  # undefined (zero-variance feature) = no evidence
+        print(f"metacells: {k}; metacell_corr undefined for {n_nan} pairs (set to 0)")
     out["random"] = np.random.default_rng(0).random(len(out))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(args.out, index=False)

@@ -1,0 +1,6 @@
+{
+ "run_name": "pbmc_fold4_seed0",
+ "fold": 4,
+ "seed": 0,
+ "out_root": "/scratch/paa40/glue_thesis_exp/heldout/outputs/runs"
+}

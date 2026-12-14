@@ -1,0 +1,6 @@
+/scratch/paa40/glue_thesis_exp/heldout/repo/thesis_exp/heldout/configs/corrupt/pbmcC_full_seed0.json
+/scratch/paa40/glue_thesis_exp/heldout/repo/thesis_exp/heldout/configs/corrupt/pbmcC_fold0_seed0.json
+/scratch/paa40/glue_thesis_exp/heldout/repo/thesis_exp/heldout/configs/corrupt/pbmcC_fold1_seed0.json
+/scratch/paa40/glue_thesis_exp/heldout/repo/thesis_exp/heldout/configs/corrupt/pbmcC_fold2_seed0.json
+/scratch/paa40/glue_thesis_exp/heldout/repo/thesis_exp/heldout/configs/corrupt/pbmcC_fold3_seed0.json
+/scratch/paa40/glue_thesis_exp/heldout/repo/thesis_exp/heldout/configs/corrupt/pbmcC_fold4_seed0.json
