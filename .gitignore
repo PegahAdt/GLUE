@@ -66,3 +66,7 @@ dist
 *.npz
 *.pt
 thesis_exp/**/outputs/
+!thesis_exp/redundancy/**/*.json
+!thesis_exp/redundancy/*.csv*
+!thesis_exp/redundancy/**/*.csv
+!docs/thesis_exp/**
