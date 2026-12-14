@@ -37,9 +37,15 @@ REPS = {"rna": "X_pca", "atac": "X_lsi"}
 
 
 def load_config(path: os.PathLike) -> dict:
+    r"""Load a JSON config; ``"extends": "base.json"`` merges (shallowly) over a parent."""
     path = Path(path)
     with path.open() as f:
         cfg = json.load(f)
+    parent = cfg.pop("extends", None)
+    if parent:
+        base = load_config(path.parent / parent)
+        base.update(cfg)
+        cfg = base
     cfg["_path"] = str(path)
     return cfg
 
@@ -154,6 +160,20 @@ def configure(adatas: Mapping[str, ad.AnnData]) -> None:
         scglue.models.configure_dataset(a, "NB", use_highly_variable=True, use_rep=REPS[k])
 
 
+def attach_balancing(adatas: Mapping[str, ad.AnnData], checkpoint: os.PathLike) -> None:
+    r"""
+    Attach the fine-tuning balancing weights saved next to the checkpoint so
+    that the checkpoint's data config (``use_dsc_weight``) can be replayed.
+    Cells absent from the file (e.g. a smoke subsample) raise.
+    """
+    bw = pd.read_csv(Path(checkpoint).parent / "balancing_weights.csv.gz")
+    for k, a in adatas.items():
+        w = bw[bw.modality == k].set_index("obs_name")["balancing_weight"]
+        a.obs["balancing_weight"] = w.reindex(a.obs_names).to_numpy()
+        if a.obs["balancing_weight"].isna().any():
+            raise RuntimeError(f"Missing balancing weights for {k}")
+
+
 def load_graph(cfg: Mapping) -> nx.DiGraph:
     return nx.read_graphml(cfg["data"]["graph"])
 
@@ -225,13 +245,18 @@ def relationship_ids(trip: Mapping[str, np.ndarray]) -> np.ndarray:
 # --------------------------------------------------------------- fixed batches
 
 
-def fixed_batches(model, adatas, graph, n_batches: int, seed: int, neg_samples: int = 10,
-                  data_batch_size: int = 128, graph_batch_size: Optional[int] = None) -> List[list]:
+def fixed_batches(model, adatas, graph, n_batches: int, seed: int, **kws) -> List[list]:
     r"""
     Materialize ``n_batches`` training-style minibatches (cells + graph sample)
     with the same dataset classes and sampling as ``SCGLUEModel.fit``. Batches
     are returned as CPU tensors so they can be replayed on any model variant.
     """
+    return list(iter_batches(model, adatas, graph, n_batches, seed, **kws))
+
+
+def iter_batches(model, adatas, graph, n_batches: int, seed: int, neg_samples: int = 10,
+                 data_batch_size: int = 128, graph_batch_size: Optional[int] = None):
+    r"""Streaming version of :func:`fixed_batches` (deterministic given ``seed``)."""
     data = AnnDataset([adatas[k] for k in model.net.keys],
                       [model.modalities[k] for k in model.net.keys], mode="train")
     gds = GraphDataset(graph, model.vertices, neg_samples=neg_samples,
@@ -249,16 +274,14 @@ def fixed_batches(model, adatas, graph, n_batches: int, seed: int, neg_samples: 
                    generator=torch.Generator().manual_seed(seed)),
         cycle_flags=[True, True],
     )
-    out = []
     try:
         for i, batch in enumerate(loader):
             if i >= n_batches:
                 break
-            out.append([t.clone() for t in batch])
+            yield [t.clone() for t in batch]
     finally:
         data.clean()
         gds.clean()
-    return out
 
 
 def cast_batch(batch: Sequence[torch.Tensor], dtype) -> list:
@@ -284,3 +307,14 @@ def batch_losses(model, batches, noise_seed: int, dtype=torch.float32, grad: boo
             losses = trainer.compute_losses(trainer.format_data(cast_batch(b, dtype)), epoch=1)
             rows.append({k: float(losses[k].detach().double()) for k in LOSS_KEYS})
     return pd.DataFrame(rows)
+
+
+def load_checkpoint(path: os.PathLike, compile_kws: Optional[Mapping] = None):
+    r"""
+    Load a saved model and register a trainer. ``SCGLUEModel.save`` does not
+    persist the trainer; ``compile()`` with the defaults used for training
+    restores the loss weights (it does not touch network parameters).
+    """
+    model = scglue.models.load_model(path)
+    model.compile(**(compile_kws or {}))
+    return model

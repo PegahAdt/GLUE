@@ -1,0 +1,2 @@
+{"extends": "base.json", "run_name": "stationarity_seed0", "checkpoint": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/checkpoint_gcn_seed0/final.dill",
+ "stationarity": {"K": 200, "batch_seed": 3000, "noise_seed": 4000, "n_null": 50}, "threads": 4}

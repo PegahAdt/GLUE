@@ -1,0 +1,2 @@
+{"extends": "base.json", "run_name": "smoke/rotation", "checkpoint": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/smoke/train/final.dill",
+ "rotation": {"limit_cells": 2000, "n_batches": 3, "batch_seed": 5000}, "threads": 4}
