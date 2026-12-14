@@ -1,0 +1,16 @@
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_shareseq_S1_C1_seed0.json
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_shareseq_S1_C2_seed0.json
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_shareseq_S1_C3_seed0.json
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_shareseq_S1_C4_seed0.json
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_shareseq_S1_C5_seed0.json
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_shareseq_S1_C6_seed0.json
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_shareseq_S2_C1_seed0.json
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_shareseq_S2_C2_seed0.json
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_shareseq_S2_C3_seed0.json
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_shareseq_S2_C4_seed0.json
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_shareseq_S2_C5_seed0.json
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_shareseq_S2_C6_seed0.json
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_pbmc_S1_C1_seed0.json
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_pbmc_S1_C2_seed0.json
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_pbmc_S1_C3_seed0.json
+/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/configs/smoke_pbmc_S1_C4_seed0.json
