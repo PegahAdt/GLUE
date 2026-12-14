@@ -17,13 +17,14 @@ import pandas as pd
 import scglue
 
 from . import core
+from .canonical import fit_canonical
 from .evaluate import evaluate
 
 
 def parse_log(path: Path) -> dict:
     text = path.read_text() if path.exists() else ""
     info = {}
-    for phase, chunk in zip(("pretrain", "finetune"), re.split(r"Fine-tuning SCGLUE model", text, maxsplit=1)):
+    for phase, chunk in zip(("pretrain", "finetune"), re.split(r'Using training directory: "[^"]*fine-tune"', text, maxsplit=1)):
         epochs = [int(m) for m in re.findall(r"\[Epoch (\d+)\]", chunk)]
         restored = re.findall(r'Restoring checkpoint "(\d+)"', chunk)
         info[phase] = dict(epochs_run=max(epochs) if epochs else 0,
@@ -57,21 +58,17 @@ def main():
     graph = core.load_graph(cfg)
     found = core.verify_inputs(cfg, adatas, graph)
     core.configure(adatas)
-    fit_kws = dict(directory=str(out / "fit"))
-    if tr.get("max_epochs"):
-        fit_kws["max_epochs"] = tr["max_epochs"]
+    fit_overrides = {"max_epochs": tr["max_epochs"]} if tr.get("max_epochs") else None  # smoke only
     ckpt = out / "final.dill"
     bw_path = out / "balancing_weights.csv.gz"
     if ckpt.exists() and bw_path.exists():  # resume: evaluation / receipt only
         model = scglue.models.load_model(ckpt)
         print(f"Resuming from existing {ckpt}", flush=True)
     else:
-        model = scglue.models.fit_SCGLUE(
-            adatas, graph,
-            init_kws=dict(random_seed=cfg["seed"], **tr.get("init_kws", {})),
-            compile_kws=tr.get("compile_kws", {}),
-            fit_kws=fit_kws,
-        )
+        model, resolved = fit_canonical(adatas, graph, cfg["seed"], out / "fit",
+                                        init_overrides=tr.get("init_overrides"),
+                                        fit_overrides=fit_overrides)
+        (out / "resolved_args.json").write_text(json.dumps(resolved, indent=2, default=str))
         model.save(ckpt)
         _save_bw(adatas, bw_path)
     metrics = evaluate(model, cfg)

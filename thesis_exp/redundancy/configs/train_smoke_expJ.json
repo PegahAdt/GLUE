@@ -1,0 +1,8 @@
+{
+  "extends": "base_expJ_inputs.json",
+  "run_name": "smoke/train",
+  "train": {
+    "limit_cells": 2000,
+    "max_epochs": 3
+  }
+}

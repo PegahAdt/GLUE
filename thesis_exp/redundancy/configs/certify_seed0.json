@@ -1,2 +1,0 @@
-{"extends": "base.json", "run_name": "certify_seed0", "checkpoint": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/checkpoint_gcn_seed0/final.dill",
- "certify": {"n_batches": 20, "batch_seed": 1000, "noise_seed": 2000}, "threads": 4}

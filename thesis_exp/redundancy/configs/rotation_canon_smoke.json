@@ -1,0 +1,11 @@
+{
+  "extends": "base.json",
+  "run_name": "smoke_canon/rotation",
+  "checkpoint": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/smoke_canon/train/final.dill",
+  "threads": 4,
+  "rotation": {
+    "n_batches": 3,
+    "batch_seed": 5000,
+    "limit_cells": 2000
+  }
+}

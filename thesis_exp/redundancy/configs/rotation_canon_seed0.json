@@ -1,0 +1,10 @@
+{
+  "extends": "base.json",
+  "run_name": "rotation_canon_seed0",
+  "checkpoint": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/checkpoint_canon_seed0/final.dill",
+  "threads": 4,
+  "rotation": {
+    "n_batches": 20,
+    "batch_seed": 5000
+  }
+}

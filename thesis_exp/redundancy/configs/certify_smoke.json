@@ -1,2 +1,0 @@
-{"extends": "base.json", "run_name": "smoke/certify", "checkpoint": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/smoke/train/final.dill",
- "certify": {"limit_cells": 2000, "n_batches": 3, "batch_seed": 1000, "noise_seed": 2000}, "threads": 4}

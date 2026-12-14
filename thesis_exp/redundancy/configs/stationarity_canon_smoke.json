@@ -1,0 +1,15 @@
+{
+  "extends": "base.json",
+  "run_name": "smoke_canon/stationarity",
+  "checkpoint": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/smoke_canon/train/final.dill",
+  "threads": 4,
+  "stationarity": {
+    "K": 6,
+    "batch_seed": 3000,
+    "noise_seed": 4000,
+    "n_null": 5,
+    "mode": "eval",
+    "r_grad": true,
+    "limit_cells": 2000
+  }
+}

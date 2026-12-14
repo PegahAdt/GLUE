@@ -1,0 +1,13 @@
+{
+  "extends": "base_expJ_inputs.json",
+  "run_name": "smoke/stationarity",
+  "checkpoint": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/smoke/train/final.dill",
+  "stationarity": {
+    "limit_cells": 2000,
+    "K": 6,
+    "batch_seed": 3000,
+    "noise_seed": 4000,
+    "n_null": 5
+  },
+  "threads": 4
+}

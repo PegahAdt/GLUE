@@ -20,6 +20,8 @@ SMALL = {
     "certify_seed0": ["certificates.csv", "invertibility.csv", "graph_structure.json", "step3.json",
                       "receipt.json", "certificate_losses_per_batch.csv"],
     "stationarity_seed0": ["stationarity_summary.json", "snr_quantiles.csv", "receipt.json"],
+    "stationarity_seed0_K2000_eval": ["stationarity_summary.json", "snr_quantiles.csv", "receipt.json"],
+    "stationarity_seed0_K2000_train": ["stationarity_summary.json", "snr_quantiles.csv", "receipt.json"],
     "rotation_seed0": ["rotation_summary.json", "receipt.json"],
     "dynamics_seed0": ["dynamics.csv", "dynamics_loc_divergence.png", "receipt.json"],
 }
@@ -63,14 +65,20 @@ def main():
                       "n_vertices_H_unreachable", "pass_locstd"):
                 if k in r and pd.notna(r[k]):
                     add("5_certificate", f"{r['case']}/{r['precision']}", k, r[k])
-    s = root / "stationarity_seed0" / "stationarity_summary.json"
-    if s.exists():
+    for run in ("stationarity_canon_seed0", "stationarity_canon_seed0_K2000_eval", "stationarity_canon_seed0_K2000_train", "stationarity_seed0", "stationarity_seed0_K2000_eval", "stationarity_seed0_K2000_train"):
+        s = root / run / "stationarity_summary.json"
+        if not s.exists():
+            continue
         for grp, d in json.loads(s.read_text()).items():
-            if isinstance(d, dict):
+            if isinstance(d, dict) and "null_median_snr" in d:
                 for k in ("median_snr", "frac_snr_gt3", "null_median_snr", "null_frac_snr_gt3", "rms_mean", "n"):
-                    add("7_stationarity", grp, k, d[k])
+                    add(f"7_{run}", grp, k, d[k])
+            elif isinstance(d, dict):
+                for k, v in d.items():
+                    if not isinstance(v, str):
+                        add(f"7_{run}", grp, k, v)
             else:
-                add("7_stationarity", "meta", grp, d)
+                add(f"7_{run}", "meta", grp, d)
     r = root / "rotation_seed0" / "rotation_summary.json"
     if r.exists():
         for var, d in json.loads(r.read_text()).items():

@@ -140,16 +140,15 @@ def load_adatas(cfg: Mapping, partition: str = "train", limit: Optional[int] = N
     adatas = {}
     for k in KEYS:
         a = ad.read_h5ad(cfg["data"][k])
-        ids = split[f"{k}_model_id"]
-        if not np.array_equal(a.obs_names.to_numpy(), ids.to_numpy()):
-            raise RuntimeError(f"{k} obs_names do not follow the split file order")
-        if not np.array_equal(a.obs["partition"].astype(str).to_numpy(), split["partition"].to_numpy()):
-            raise RuntimeError(f"{k} partition column differs from split file")
-        mask = (split["partition"] == partition).to_numpy()
-        idx = np.flatnonzero(mask)
+        idx = np.flatnonzero((split["partition"] == partition).to_numpy())
         if limit is not None and limit < idx.size:  # independent draw per modality
             idx = np.sort(np.random.default_rng(limit_seed + KEYS.index(k)).choice(idx, limit, replace=False))
-        a = a[idx].copy()
+        ids = split[f"{k}_model_id"].to_numpy()[idx]
+        if not set(ids) <= set(a.obs_names):
+            raise RuntimeError(f"{k}: {partition} cells missing from {cfg['data'][k]}")
+        a = a[ids].copy()
+        if not (a.obs["partition"].astype(str) == partition).all():
+            raise RuntimeError(f"{k} partition column differs from split file")
         a.obs = a.obs[[]]  # drop everything (labels never reach training)
         adatas[k] = a
     return adatas

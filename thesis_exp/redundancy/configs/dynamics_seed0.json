@@ -1,2 +1,0 @@
-{"extends": "base.json", "run_name": "dynamics_seed0", "checkpoint": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/checkpoint_gcn_seed0/final.dill",
- "dynamics": {"epochs": 2, "batch_seed": 6000, "noise_seed": 7000, "record_every": 10}, "threads": 4}

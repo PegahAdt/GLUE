@@ -70,3 +70,4 @@ thesis_exp/**/outputs/
 !thesis_exp/redundancy/*.csv*
 !thesis_exp/redundancy/**/*.csv
 !docs/thesis_exp/**
+!thesis_exp/redundancy/results/**/*.png

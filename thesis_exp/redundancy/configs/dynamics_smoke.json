@@ -1,2 +1,0 @@
-{"extends": "base.json", "run_name": "smoke/dynamics", "checkpoint": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/smoke/train/final.dill",
- "dynamics": {"limit_cells": 2000, "epochs": 1, "batch_seed": 6000, "noise_seed": 7000, "record_every": 4}, "threads": 4}

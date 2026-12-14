@@ -2,17 +2,29 @@
   "dataset": "shareseq_ma2020",
   "split_file": "thesis_exp/redundancy/split_shareseq.csv.gz",
   "split_source": "/scratch/paa40/gated_frozen_gate_training/inputs/shareseq_heldout/evaluation_only/cells.csv.gz",
-  "split_counts": {"train": 26107, "validation": 2901, "test": 3223},
+  "split_counts": {
+    "train": 26107,
+    "validation": 2901,
+    "test": 3223
+  },
   "data": {
-    "rna": "/scratch/paa40/gated_frozen_gate_training/inputs/shareseq_heldout/rna.h5ad",
-    "atac": "/scratch/paa40/gated_frozen_gate_training/inputs/shareseq_heldout/atac.h5ad",
+    "rna": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/canonical_inputs/rna.h5ad",
+    "atac": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/canonical_inputs/atac.h5ad",
     "graph": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/guidance.graphml.gz",
     "rna_prepared": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/rna_prepared.h5ad",
-    "atac_prepared": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/atac_prepared.h5ad"
+    "atac_prepared": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/atac_prepared.h5ad",
+    "canonical_dir": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/canonical_inputs"
   },
-  "expected": {"vertices": 47464, "self_loops": 47464, "directed_nonself": 91300,
-               "unique_pairs": 45650, "rna_hvf": 2000, "atac_hvf": 45464},
+  "expected": {
+    "vertices": 47464,
+    "self_loops": 47464,
+    "directed_nonself": 91300,
+    "unique_pairs": 45650,
+    "rna_hvf": 2000,
+    "atac_hvf": 45464
+  },
   "label_key": "cell_type",
   "seed": 0,
-  "out_root": "/scratch/paa40/glue_thesis_exp/redundancy/outputs"
+  "out_root": "/scratch/paa40/glue_thesis_exp/redundancy/outputs",
+  "canonical_config": "GLUE integration benchmark: upstream evaluation/workflow/scripts/run_GLUE.py + evaluation/config/config.yaml (see canonical.py CANONICAL)"
 }

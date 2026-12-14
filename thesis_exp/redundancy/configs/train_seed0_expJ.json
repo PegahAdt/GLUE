@@ -1,0 +1,6 @@
+{
+  "extends": "base_expJ_inputs.json",
+  "run_name": "checkpoint_gcn_seed0",
+  "train": {},
+  "noncanonical": true
+}

@@ -1,0 +1,14 @@
+{
+  "extends": "base.json",
+  "run_name": "stationarity_canon_seed0_K2000_eval",
+  "checkpoint": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/checkpoint_canon_seed0/final.dill",
+  "threads": 4,
+  "stationarity": {
+    "K": 2000,
+    "batch_seed": 13000,
+    "noise_seed": 14000,
+    "n_null": 50,
+    "mode": "eval",
+    "r_grad": true
+  }
+}
