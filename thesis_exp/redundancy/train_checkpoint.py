@@ -23,7 +23,7 @@ from .evaluate import evaluate
 def parse_log(path: Path) -> dict:
     text = path.read_text() if path.exists() else ""
     info = {}
-    for phase, chunk in zip(("pretrain", "finetune"), re.split(r"Estimating balancing weight", text)):
+    for phase, chunk in zip(("pretrain", "finetune"), re.split(r"Fine-tuning SCGLUE model", text, maxsplit=1)):
         epochs = [int(m) for m in re.findall(r"\[Epoch (\d+)\]", chunk)]
         restored = re.findall(r'Restoring checkpoint "(\d+)"', chunk)
         info[phase] = dict(epochs_run=max(epochs) if epochs else 0,
