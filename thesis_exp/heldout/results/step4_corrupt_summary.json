@@ -1,0 +1,25 @@
+{
+ "n_pairs": 13493,
+ "target_replaced": 3373,
+ "eligible": 8325,
+ "frac_with_candidate_all_peaks": 0.6169865856369969,
+ "frac_with_candidate_modelled_only": 0.10086711628251686,
+ "per_bin_frac_with_candidate_all_peaks": {
+  ">=150kb": 0.8696,
+  "[0,2kb)": 0.0006,
+  "[10,50kb)": 0.5803,
+  "[2,10kb)": 0.3015,
+  "[50,150kb)": 0.7633
+ },
+ "inserted": 3373,
+ "inserted_peaks_new_vertices": 3026,
+ "corrupt_graph_vertices": 18182,
+ "corrupt_graph_nonself_edges": 26986,
+ "inserted_by_bin": {
+  ">=150kb": 1378,
+  "[50,150kb)": 1104,
+  "[10,50kb)": 740,
+  "[2,10kb)": 151
+ },
+ "graph_sha256": "837a4b692e0e3f548b3af4f48799de6c18b5e99f56c002dbc696cc7a2f97fced"
+}

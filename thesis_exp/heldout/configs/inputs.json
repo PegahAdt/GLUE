@@ -1,0 +1,16 @@
+{
+  "pbmc": {
+    "rna": "/project/6001426/paa40/GlUE_Exp/GLUE/data/dataset/10x-Multiome-Pbmc10k-RNA.h5ad",
+    "atac": "/project/6001426/paa40/GlUE_Exp/GLUE/data/dataset/10x-Multiome-Pbmc10k-ATAC.h5ad",
+    "graph": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/results_gcn_h100/raw/10x-Multiome-Pbmc10k/original/gene_region:combined-extend_range:0-corrupt_rate:0.0-corrupt_seed:0/sub.graphml.gz",
+    "graph_rule": "scglue.genomics.rna_anchored_prior_graph(gene_region='combined', extend_range=0, propagate_highly_variable=True); subgraph on RNA HVGs + propagated peaks (upstream evaluation/workflow/scripts/build_prior_graph.py)",
+    "label_key": "cell_type",
+    "source": "thesis config experiments/pbmc/gcn_comparison (origin/integration/thesis-release-candidate) reference run results_gcn_h100/.../original"
+  },
+  "truth": {
+    "hic_dir": "/scratch/paa40/glue_thesis_exp/heldout/outputs/truth/hic",
+    "eqtl_dir": "/scratch/paa40/glue_thesis_exp/heldout/outputs/truth/eqtl",
+    "pchic_cell_types": ["Mon", "nCD4", "tCD4", "aCD4", "naCD4", "nCD8", "tCD8", "nB", "tB"],
+    "chicago_threshold_strict_gt": 5
+  }
+}

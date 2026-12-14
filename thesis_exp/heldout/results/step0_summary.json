@@ -1,0 +1,234 @@
+{
+ "graph": {
+  "path": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/results_gcn_h100/raw/10x-Multiome-Pbmc10k/original/gene_region:combined-extend_range:0-corrupt_rate:0.0-corrupt_seed:0/sub.graphml.gz",
+  "sha256": "7c426bca7c37f5097203686d172e5e3d2641b639ceaac658113614b24a9d7662",
+  "vertices": 15205,
+  "genes": 2000,
+  "peaks": 13205,
+  "self_loops": 15205,
+  "directed_nonself_edges": 26986,
+  "unique_pairs": 13493,
+  "edge_weights": [
+   1.0
+  ],
+  "edge_signs": [
+   1
+  ],
+  "rule": "scglue.genomics.rna_anchored_prior_graph(gene_region='combined', extend_range=0, propagate_highly_variable=True); subgraph on RNA HVGs + propagated peaks (upstream evaluation/workflow/scripts/build_prior_graph.py)",
+  "hvf": "genes = 2000 RNA HVGs (rna.var.highly_variable); peaks = all ATAC peaks linked to an HVG (propagate_highly_variable), i.e. a subset of 107194 peaks"
+ },
+ "relationships_per_gene": {
+  "genes_with_0": 209,
+  "mean": 6.7465,
+  "quantiles": {
+   "0": 0.0,
+   "0.1": 0.0,
+   "0.25": 1.0,
+   "0.5": 4.0,
+   "0.75": 9.0,
+   "0.9": 18.0,
+   "0.99": 41.0,
+   "1": 85.0
+  }
+ },
+ "genes_per_peak": {
+  "1": 12919,
+  "2": 284,
+  "3": 2
+ },
+ "tss_distance_bp": {
+  "quantiles": {
+   "0": 0.0,
+   "0.1": 370.20000000000005,
+   "0.25": 14976.0,
+   "0.5": 65798.0,
+   "0.75": 170702.0,
+   "0.9": 348672.20000000007,
+   "0.99": 968506.7599999999,
+   "1": 2045291.0
+  },
+  "bin_counts": {
+   "[0,2kb)": 1685,
+   "[2,10kb)": 1151,
+   "[10,50kb)": 3083,
+   "[50,150kb)": 3748,
+   ">=150kb": 3826
+  }
+ },
+ "labels": {
+  "pchic": {
+   "genes_eligible": 1409,
+   "pairs_eligible": 10710,
+   "positives_eligible": 4091,
+   "pairs_evaluated": 8338,
+   "positives_evaluated": 2255,
+   "per_bin": {
+    "[0,2kb)": {
+     "n": 0,
+     "pos": 0,
+     "pos_rate": null
+    },
+    "[2,10kb)": {
+     "n": 0,
+     "pos": 0,
+     "pos_rate": null
+    },
+    "[10,50kb)": {
+     "n": 2476,
+     "pos": 499,
+     "pos_rate": 0.20153473344103393
+    },
+    "[50,150kb)": {
+     "n": 3006,
+     "pos": 992,
+     "pos_rate": 0.3300066533599468
+    },
+    ">=150kb": {
+     "n": 2856,
+     "pos": 764,
+     "pos_rate": 0.26750700280112044
+    }
+   },
+   "genes_with_pos_and_neg": 311
+  },
+  "eqtl": {
+   "genes_eligible": 1320,
+   "pairs_eligible": 11223,
+   "positives_eligible": 1692,
+   "pairs_evaluated": 11223,
+   "positives_evaluated": 1692,
+   "per_bin": {
+    "[0,2kb)": {
+     "n": 1347,
+     "pos": 414,
+     "pos_rate": 0.30734966592427615
+    },
+    "[2,10kb)": {
+     "n": 986,
+     "pos": 214,
+     "pos_rate": 0.21703853955375255
+    },
+    "[10,50kb)": {
+     "n": 2578,
+     "pos": 457,
+     "pos_rate": 0.17726920093095422
+    },
+    "[50,150kb)": {
+     "n": 3229,
+     "pos": 420,
+     "pos_rate": 0.13007122948281202
+    },
+    ">=150kb": {
+     "n": 3083,
+     "pos": 187,
+     "pos_rate": 0.06065520596821278
+    }
+   },
+   "genes_with_pos_and_neg": 476
+  }
+ },
+ "folds": {
+  "sizes": {
+   "0": 2699,
+   "1": 2700,
+   "2": 2696,
+   "3": 2699,
+   "4": 2699
+  },
+  "by_bin": {
+   "0": {
+    "[0,2kb)": 343,
+    "[2,10kb)": 237,
+    "[10,50kb)": 609,
+    "[50,150kb)": 747,
+    ">=150kb": 763
+   },
+   "1": {
+    "[0,2kb)": 339,
+    "[2,10kb)": 249,
+    "[10,50kb)": 619,
+    "[50,150kb)": 727,
+    ">=150kb": 766
+   },
+   "2": {
+    "[0,2kb)": 335,
+    "[2,10kb)": 223,
+    "[10,50kb)": 619,
+    "[50,150kb)": 760,
+    ">=150kb": 759
+   },
+   "3": {
+    "[0,2kb)": 320,
+    "[2,10kb)": 223,
+    "[10,50kb)": 619,
+    "[50,150kb)": 761,
+    ">=150kb": 776
+   },
+   "4": {
+    "[0,2kb)": 348,
+    "[2,10kb)": 219,
+    "[10,50kb)": 617,
+    "[50,150kb)": 753,
+    ">=150kb": 762
+   }
+  },
+  "isolated_after_removal": {
+   "0": {
+    "isolated_genes": 292,
+    "isolated_peaks": 2597
+   },
+   "1": {
+    "isolated_genes": 291,
+    "isolated_peaks": 2595
+   },
+   "2": {
+    "isolated_genes": 283,
+    "isolated_peaks": 2586
+   },
+   "3": {
+    "isolated_genes": 277,
+    "isolated_peaks": 2588
+   },
+   "4": {
+    "isolated_genes": 277,
+    "isolated_peaks": 2604
+   }
+  },
+  "genes_spread": {
+   "genes": 1791,
+   "genes_with_max_spread": 1791
+  }
+ },
+ "decoy_feasibility": {
+  "rule": "modelled peak, same chromosome, TSS distance within +-25%, not linked to the gene",
+  "overall_frac_with_decoy": 0.10086711628251686,
+  "per_bin": {
+   "[0,2kb)": {
+    "n": 1685,
+    "frac_with_decoy": 0.0,
+    "median_candidates": 0.0
+   },
+   "[2,10kb)": {
+    "n": 1151,
+    "frac_with_decoy": 0.016507384882710686,
+    "median_candidates": 0.0
+   },
+   "[10,50kb)": {
+    "n": 3083,
+    "frac_with_decoy": 0.04638339279922154,
+    "median_candidates": 0.0
+   },
+   "[50,150kb)": {
+    "n": 3748,
+    "frac_with_decoy": 0.08617929562433298,
+    "median_candidates": 0.0
+   },
+   ">=150kb": {
+    "n": 3826,
+    "frac_with_decoy": 0.22895974908520647,
+    "median_candidates": 0.0
+   }
+  }
+ },
+ "pairs_csv_sha256": "8fa5d68b64d44b4b1a1ee248519504e81dc11080f95bd4bf3e694728c707d676"
+}

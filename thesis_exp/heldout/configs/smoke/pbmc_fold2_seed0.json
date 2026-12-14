@@ -1,0 +1,8 @@
+{
+ "run_name": "pbmc_fold2_seed0",
+ "fold": 2,
+ "seed": 0,
+ "out_root": "/scratch/paa40/glue_thesis_exp/heldout/outputs/runs_smoke",
+ "max_epochs": 3,
+ "max_train_cells": 2000
+}

@@ -1,0 +1,2 @@
+{"run_name": "smoke_fold0_seed0", "fold": 0, "seed": 0, "max_epochs": 3, "max_train_cells": 2000,
+ "out_root": "/scratch/paa40/glue_thesis_exp/heldout/outputs/runs_smoke"}
