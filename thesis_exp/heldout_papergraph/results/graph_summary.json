@@ -1,0 +1,73 @@
+{
+ "label": "side analysis: replication of the GLUE paper's regulatory case study (non-canonical graph by design)",
+ "recipe": "window_graph(promoter = TSS + 2 kb upstream, peaks, 150000), weight = dist_power_decay(|d|), reverse edges, self-loops weight 1, sign 1; no pcHi-C/eQTL edges",
+ "graph_sha256": "e5f57a254071d507010ca23c2f466eb874a264efad1255123074f0683f8ae6c3",
+ "pairs_sha256": "67f9f616413f01e13916f2f30bf6ce7c3eca4a8c2ef33020e340f0f671a12104",
+ "pairs_all_genes_before_restriction": 637494,
+ "vertices": 32618,
+ "modelled_genes": 2000,
+ "modelled_peaks": 30618,
+ "canonical_modelled_peaks": 13205,
+ "genes_without_edges": 94,
+ "unique_pairs": 38769,
+ "directed_nonself_edges": 77538,
+ "self_loops": 32618,
+ "edges_per_gene_min_q1_median_q3_max": [
+  0.0,
+  7.0,
+  17.0,
+  29.0,
+  75.0
+ ],
+ "genes_per_peak_min_median_max": [
+  1,
+  1.0,
+  10
+ ],
+ "frac_peaks_single_gene": 0.8026977594878829,
+ "weight_min_q1_median_q3_max": [
+  0.023215386479848256,
+  0.029881126677079196,
+  0.04250427334490909,
+  0.07951519773274024,
+  1.0
+ ],
+ "weight_formula_max_abs_error_vs_(d_kb+1)^-0.75": 2.220446049250313e-16,
+ "signs": [
+  1
+ ],
+ "dist_max": 149996,
+ "pairs_per_bin": {
+  "[50,150kb)": 23537,
+  "[10,50kb)": 10637,
+  "[2,10kb)": 2582,
+  "[0,2kb)": 2013
+ },
+ "fold_sizes": [
+  7755,
+  7753,
+  7754,
+  7752,
+  7755
+ ],
+ "genes_in_pchic": 1449,
+ "genes_in_eqtl": 1361,
+ "pos_rate_by_bin": {
+  "pchic": {
+   "[0,2kb)": 0.9294,
+   "[10,50kb)": 0.187,
+   "[2,10kb)": 0.4019,
+   "[50,150kb)": 0.223
+  },
+  "eqtl": {
+   "[0,2kb)": 0.2846,
+   "[10,50kb)": 0.1625,
+   "[2,10kb)": 0.2147,
+   "[50,150kb)": 0.0852
+  }
+ },
+ "fold_spread": {
+  "genes": 1906,
+  "genes_with_max_spread": 1906
+ }
+}

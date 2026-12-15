@@ -69,3 +69,6 @@ thesis_exp/**/runs*/
 !thesis_exp/heldout/**/*.csv
 !thesis_exp/heldout/*.csv.gz
 !docs/thesis_exp/heldout_figures/*.png
+!thesis_exp/heldout_papergraph/**/*.json
+!thesis_exp/heldout_papergraph/**/*.csv
+!docs/thesis_exp/heldout_papergraph_figures/*.png

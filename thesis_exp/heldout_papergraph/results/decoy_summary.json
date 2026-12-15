@@ -1,0 +1,14 @@
+{
+ "selected": 9692,
+ "inserted": 9692,
+ "left_unmodified_infeasible_block": 0,
+ "inserted_by_bin": {
+  "[50,150kb)": 5925,
+  "[10,50kb)": 2647,
+  "[2,10kb)": 625,
+  "[0,2kb)": 495
+ },
+ "strict_design": "infeasible by construction: all peaks within 150 kb are already linked",
+ "graph_sha256": "95d2fc52a5251dc23ab82ecc820c1a1e6fd1e92b6f6fa775dd9e8d3a1f4c8a89",
+ "pairs_sha256": "e5b3999fb5342f0184fd9ea05384b9d5e57066abcaff78afccbd82cba74a6276"
+}

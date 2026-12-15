@@ -1,0 +1,279 @@
+{
+ "analysis": "side analysis: replication of the GLUE paper's regulatory case study (non-canonical graph by design)",
+ "canonical_spec": "Canonical GLUE configuration (integration-benchmark run_GLUE.py), received 2026-12-14",
+ "sha256": {
+  "paper_distance_graph": {
+   "path": "/scratch/paa40/glue_thesis_exp/heldout_papergraph/graph/dist.graphml.gz",
+   "sha256": "e5f57a254071d507010ca23c2f466eb874a264efad1255123074f0683f8ae6c3"
+  },
+  "paper_decoy_graph": {
+   "path": "/scratch/paa40/glue_thesis_exp/heldout_papergraph/graph/decoy.graphml.gz",
+   "sha256": "95d2fc52a5251dc23ab82ecc820c1a1e6fd1e92b6f6fa775dd9e8d3a1f4c8a89"
+  },
+  "pairs": {
+   "path": "/scratch/paa40/glue_thesis_exp/heldout_papergraph/graph/pairs.csv.gz",
+   "sha256": "67f9f616413f01e13916f2f30bf6ce7c3eca4a8c2ef33020e340f0f671a12104"
+  },
+  "pairs_decoy": {
+   "path": "/scratch/paa40/glue_thesis_exp/heldout_papergraph/graph/pairs_decoy.csv.gz",
+   "sha256": "e5b3999fb5342f0184fd9ea05384b9d5e57066abcaff78afccbd82cba74a6276"
+  },
+  "canonical_graph (not used: replaced by the paper graph)": {
+   "path": "/project/6001426/paa40/GLUE/GLUE/data/dataset/10x-Multiome-Pbmc10k-guidance.graphml.gz",
+   "sha256": "aae173e4fed75e92886dbc4f83d1bc16ec349adad97b189f254c7c903711701d"
+  },
+  "canonical_rna": {
+   "path": "/project/6001426/paa40/GLUE/GLUE/data/dataset/10x-Multiome-Pbmc10k-RNA-glue-ready.h5ad",
+   "sha256": "a57235262847fa929583b455b15b3b4fa94c3e3b34e395188afefa9dee5b8793"
+  },
+  "canonical_atac": {
+   "path": "/project/6001426/paa40/GLUE/GLUE/data/dataset/10x-Multiome-Pbmc10k-ATAC-glue-ready.h5ad",
+   "sha256": "bec7404bdeffb9353edbeee9a77d7666256322da3082969d9f53afccc9c87e7f"
+  },
+  "loaded_rna": {
+   "path": "/project/6001426/paa40/GlUE_Exp/GLUE/data/dataset/10x-Multiome-Pbmc10k-RNA.h5ad",
+   "sha256": "708a48104091e2528028ad3b80962ad17aca35fc703d3410cb73c32a68a255a0"
+  },
+  "loaded_atac": {
+   "path": "/project/6001426/paa40/GlUE_Exp/GLUE/data/dataset/10x-Multiome-Pbmc10k-ATAC.h5ad",
+   "sha256": "4d313cb3f56419a72d3143f7b1d35c3afb2c07c3631ed390a1c6ae0d3f4aac07"
+  },
+  "split_pbmc": {
+   "path": "/scratch/paa40/glue_thesis_exp/heldout/repo/thesis_exp/heldout/split_pbmc.csv",
+   "sha256": "2751383c19ba9193983c11f7c1e407614af7df5232de303b31aea60467516bd9"
+  }
+ },
+ "graph": {
+  "recipe": "window_graph(promoters = TSS + 2 kb upstream, peaks, 150000) with dist = |d|, weight = dist_power_decay(|d|) = (d_kb + 1)^-0.75, type = 'dist'; vertices kept = reachable_vertices(graph, canonical RNA HVGs); reverse edges via compose_multigraph; self-loop weight 1 for every vertex; every sign 1; subgraph on the reachable vertices. No pcHi-C/eQTL layers.",
+  "paper_distance_graph": {
+   "vertices": 32618,
+   "unique_pairs": 38769,
+   "directed_nonself_edges": 77538,
+   "self_loops": 32618,
+   "weight_min_q1_median_q3_max": [
+    0.023215386479848256,
+    0.034055699514863785,
+    0.0696472965818099,
+    1.0,
+    1.0
+   ],
+   "sign_counts": {
+    "1": 110156
+   }
+  },
+  "paper_decoy_graph": {
+   "vertices": 32618,
+   "unique_pairs": 38769,
+   "directed_nonself_edges": 77538,
+   "self_loops": 32618,
+   "weight_min_q1_median_q3_max": [
+    0.0232153864798482,
+    0.034055699514863785,
+    0.0696472965818099,
+    1.0,
+    1.0
+   ],
+   "sign_counts": {
+    "1": 110156
+   }
+  },
+  "canonical_graph_for_contrast": {
+   "vertices": 136289,
+   "note": "the canonical gene-body + 2 kb promoter graph; replaced here by design"
+  },
+  "weight_formula_max_abs_error": 2.220446049250313e-16,
+  "weights_all_one": false,
+  "signs_all_plus_one": true,
+  "modelled_peaks": 30712,
+  "edges_per_gene_median": 17.5,
+  "graph_summary": {
+   "label": "side analysis: replication of the GLUE paper's regulatory case study (non-canonical graph by design)",
+   "recipe": "window_graph(promoter = TSS + 2 kb upstream, peaks, 150000), weight = dist_power_decay(|d|), reverse edges, self-loops weight 1, sign 1; no pcHi-C/eQTL edges",
+   "graph_sha256": "e5f57a254071d507010ca23c2f466eb874a264efad1255123074f0683f8ae6c3",
+   "pairs_sha256": "67f9f616413f01e13916f2f30bf6ce7c3eca4a8c2ef33020e340f0f671a12104",
+   "pairs_all_genes_before_restriction": 637494,
+   "vertices": 32618,
+   "modelled_genes": 2000,
+   "modelled_peaks": 30618,
+   "canonical_modelled_peaks": 13205,
+   "genes_without_edges": 94,
+   "unique_pairs": 38769,
+   "directed_nonself_edges": 77538,
+   "self_loops": 32618,
+   "edges_per_gene_min_q1_median_q3_max": [
+    0.0,
+    7.0,
+    17.0,
+    29.0,
+    75.0
+   ],
+   "genes_per_peak_min_median_max": [
+    1,
+    1.0,
+    10
+   ],
+   "frac_peaks_single_gene": 0.8026977594878829,
+   "weight_min_q1_median_q3_max": [
+    0.023215386479848256,
+    0.029881126677079196,
+    0.04250427334490909,
+    0.07951519773274024,
+    1.0
+   ],
+   "weight_formula_max_abs_error_vs_(d_kb+1)^-0.75": 2.220446049250313e-16,
+   "signs": [
+    1
+   ],
+   "dist_max": 149996,
+   "pairs_per_bin": {
+    "[50,150kb)": 23537,
+    "[10,50kb)": 10637,
+    "[2,10kb)": 2582,
+    "[0,2kb)": 2013
+   },
+   "fold_sizes": [
+    7755,
+    7753,
+    7754,
+    7752,
+    7755
+   ],
+   "genes_in_pchic": 1449,
+   "genes_in_eqtl": 1361,
+   "pos_rate_by_bin": {
+    "pchic": {
+     "[0,2kb)": 0.9294,
+     "[10,50kb)": 0.187,
+     "[2,10kb)": 0.4019,
+     "[50,150kb)": 0.223
+    },
+    "eqtl": {
+     "[0,2kb)": 0.2846,
+     "[10,50kb)": 0.1625,
+     "[2,10kb)": 0.2147,
+     "[50,150kb)": 0.0852
+    }
+   },
+   "fold_spread": {
+    "genes": 1906,
+    "genes_with_max_spread": 1906
+   }
+  },
+  "decoy_summary": {
+   "selected": 9692,
+   "inserted": 9692,
+   "left_unmodified_infeasible_block": 0,
+   "inserted_by_bin": {
+    "[50,150kb)": 5925,
+    "[10,50kb)": 2647,
+    "[2,10kb)": 625,
+    "[0,2kb)": 495
+   },
+   "strict_design": "infeasible by construction: all peaks within 150 kb are already linked",
+   "graph_sha256": "95d2fc52a5251dc23ab82ecc820c1a1e6fd1e92b6f6fa775dd9e8d3a1f4c8a89",
+   "pairs_sha256": "e5b3999fb5342f0184fd9ea05384b9d5e57066abcaff78afccbd82cba74a6276"
+  }
+ },
+ "cells": {
+  "rna_counts_verification": {
+   "statement": "counts verified: cell-by-cell equality with the glue-ready layers['counts'] (agent) + integer and per-cell-total check (run by Pegah, output above)",
+   "matrix_used": "X of the loaded RNA file (model counts and preprocessing input); the glue-ready file's scaled X was never used",
+   "pegah_check_output": {
+    "tool": "h5py",
+    "shape_cells_genes": [
+     9631,
+     29095
+    ],
+    "dtype": "float32",
+    "min_stored_value": 1.0,
+    "all_whole_numbers": true,
+    "per_cell_total_min_median_max": [
+     1006,
+     3712,
+     22586
+    ],
+    "note": "sparse: only non-zeros stored"
+   },
+   "outcome": "canonical; no rerun"
+  },
+  "same_cells_as_canonical_experiment": true,
+  "n_cells_per_modality": 9631,
+  "genes_modelled": 2000,
+  "gene_set": "the canonical PBMC RNA HVGs (primary). Secondary subset in the report: genes with pcHi-C and eQTL coverage, standing in for the paper's d_highly_variable",
+  "atac_highly_variable": "peak is a vertex of the paper distance graph (so the modelled peak set changes with the graph)",
+  "peaks_modelled": 30618,
+  "split": {
+   "file": "split_pbmc.csv (same file as the canonical experiment)",
+   "counts": {
+    "train": 7801,
+    "test": 964,
+    "val": 866
+   },
+   "test_cells_evaluated": false
+  }
+ },
+ "training": {
+  "n_runs": 42,
+  "same_hyper_in_all": true,
+  "no_cap_in_any": true,
+  "all_three_stages_in_all": true,
+  "all_clean_tree": true,
+  "commits": [
+   "a0c8e6c0"
+  ],
+  "runs_per_graph": {
+   "dist.graphml.gz": 24,
+   "decoy.graphml.gz": 18
+  },
+  "resolved_hyper_example_run": {
+   "run": "pg_full_seed0",
+   "latent_dim": 50,
+   "h_depth": 2,
+   "h_dim": 256,
+   "dropout": 0.2,
+   "lam_graph": 0.02,
+   "lam_align": 0.05,
+   "lr": 0.002,
+   "neg_samples": 10,
+   "val_split": 0.1,
+   "data_batch_size": 128,
+   "alt_dim": 100
+  },
+  "matches_canonical_hyper": true,
+  "optimizer": "RMSprop (scglue default)",
+  "max_epochs": "AUTO",
+  "stage1": "fit(align_burnin=inf, safe_burnin=False)",
+  "balancing": "estimate_balancing_weight(use_rep='X_glue', resolution=1.0, cutoff=0.5, power=4.0)",
+  "stage2": "new SCGLUEModel + adopt_pretrained_model + same compile + fit",
+  "edge_weight_edge_sign": "scglue 0.4.1 has no such keywords; GraphDataset reads the 'weight' and 'sign' attributes by name, which is what the spec selects. Unlike the canonical graph, weights here are NOT all 1, so sampling is weight-proportional (the point of this analysis)",
+  "seeds": {
+   "main": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "decoy": [
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ "preprocessing": {
+  "same_code_as_canonical_experiment": "thesis_exp/heldout/preprocess.py",
+  "rna": "raw counts in X; normalize_total -> HVG -> log1p -> scale(max 10) -> PCA(100)",
+  "atac": "scglue.data.lsi(n_components=100, use_highly_variable=False, n_iter=15)",
+  "fitted_on_training_cells_only": true
+ },
+ "compliant": true,
+ "compliant_note": "True means: canonical in every respect Appendix A fixes, apart from the intentional deviations below, each required by the task. The graph deviation is the analysis itself.",
+ "intentional_deviations_required_by_task": [
+  "GUIDANCE GRAPH (the task's purpose): the GLUE paper's promoter-anchored 150 kb distance-decay graph replaces the canonical gene-body + 2 kb promoter graph. Weights are (d_kb+1)^-0.75, not all 1.",
+  "Modelled peak set follows the graph: 30618 peaks, against 13,205 canonically.",
+  "5 folds of gene-peak edges removed per fold model; vertices and self-loops kept.",
+  "Decoy graph: 25% of relationships have their peaks permuted between genes within (chromosome, distance bin); each decoy keeps the distance and weight of the relationship it replaced. The brief's strict decoy (an unlinked peak at a similar distance) cannot exist here, because every peak within 150 kb of a modelled promoter is already linked.",
+  "Feature embeddings for the held-out score are encoded with the graph each model was trained on.",
+  "4 model seeds for the main grid (the paper's count), 3 for the decoy grid."
+ ]
+}

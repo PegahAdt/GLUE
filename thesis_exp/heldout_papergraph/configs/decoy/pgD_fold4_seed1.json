@@ -1,0 +1,8 @@
+{
+ "run_name": "pgD_fold4_seed1",
+ "fold": 4,
+ "seed": 1,
+ "out_root": "/scratch/paa40/glue_thesis_exp/heldout_papergraph/runs",
+ "graph": "/scratch/paa40/glue_thesis_exp/heldout_papergraph/graph/decoy.graphml.gz",
+ "pairs_csv": "/scratch/paa40/glue_thesis_exp/heldout_papergraph/graph/pairs_decoy.csv.gz"
+}

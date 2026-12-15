@@ -1,0 +1,8 @@
+{
+ "run_name": "pg_fold1_seed1",
+ "fold": 1,
+ "seed": 1,
+ "out_root": "/scratch/paa40/glue_thesis_exp/heldout_papergraph/runs",
+ "graph": "/scratch/paa40/glue_thesis_exp/heldout_papergraph/graph/dist.graphml.gz",
+ "pairs_csv": "/scratch/paa40/glue_thesis_exp/heldout_papergraph/graph/pairs.csv.gz"
+}
