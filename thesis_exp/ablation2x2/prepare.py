@@ -271,12 +271,21 @@ def main():
                                         equals_reference=dict(path=cfg["reference_subgraph"],
                                                               sha256=sha256(cfg["reference_subgraph"])))
     for mod, a in (("rna", rna), ("atac", atac)):
+        # glue-ready files: X may be scaled (PBMC RNA); raw counts are in layers["counts"]
+        if "counts" in a.layers:
+            a.X = sp.csr_matrix(a.layers["counts"])
+            del a.layers["counts"]
+            receipt.setdefault("counts_source", {})[mod] = 'layers["counts"]'
+        else:
+            receipt.setdefault("counts_source", {})[mod] = "X"
+        xd = a.X.data if sp.issparse(a.X) else np.asarray(a.X)
+        check(xd.min() >= 0 and np.array_equal(xd, np.round(xd)), f"{mod}: counts are not raw integers")
         if cfg.get("counts_reference"):
             r = ad.read_h5ad(cfg["counts_reference"][mod])
             check((r.obs_names == a.obs_names).all() and (r.var_names == a.var_names).all(),
                   f"{mod}: glue-ready names differ from reference")
             d = (sp.csr_matrix(r.X) != sp.csr_matrix(a.X)).nnz
-            check(d == 0, f"{mod}: glue-ready X differs from raw counts reference ({d} entries)")
+            check(d == 0, f"{mod}: glue-ready counts differ from raw counts reference ({d} entries)")
             receipt.setdefault("counts_reference_identical", {})[mod] = cfg["counts_reference"][mod]
             del r
     check(rna.n_obs == atac.n_obs == exp["cells"], "Cell count differs from thesis")
