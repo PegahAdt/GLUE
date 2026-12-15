@@ -16,7 +16,7 @@ pip install -q --no-index -r "$R/heldout/requirements.txt"
 pip install -q --no-index --no-deps -e "$REPO"
 export HELDOUT_OUT=/scratch/$USER/glue_thesis_exp/heldout/outputs PYTHONNOUSERSITE=1 PG_OUT=$P
 export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1} MKL_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1}
-export PYTHONPATH=$R/heldout_papergraph:$R/heldout
+export PYTHONPATH=$R/heldout_papergraph:$R/heldout:${PYTHONPATH:-}  # append: scipy-stack puts numpy on PYTHONPATH
 [[ $W == main ]] && { X=pg; F=pairs.csv.gz; } || { X=pgD; F=pairs_decoy.csv.gz; }
 mkdir -p "$O"
 python $R/heldout/scores.py --runs-root "$RUNS" --prefix $X --pairs $P/graph/$F --seeds $S --out "$O/scores_$W.csv"
