@@ -27,7 +27,8 @@ df["original"] = ~df["inserted"].astype(bool)
 df["decoy_peak_new"] = df["inserted"].astype(bool) & ~df["peak"].isin(orig_peaks)
 scores = [s for s in ["S_heldout", "S_insample", "distance", "metacell_corr", "random"] if s in df]
 comparisons = [("S_heldout", "S_insample"), ("S_heldout", "metacell_corr"), ("S_insample", "metacell_corr")]
-tabs, difs = [], []
+seeds = sorted(int(c[len("S_heldout_seed"):]) for c in df.columns if c.startswith("S_heldout_seed"))
+tabs, difs, per_seed = [], [], []
 for subset, sub in [("all", df), ("decoy_peak_previously_modelled", df[~df["decoy_peak_new"]])]:
     sub = sub.reset_index(drop=True)
     point = es.stat_table(sub, "original", scores)
@@ -35,7 +36,14 @@ for subset, sub in [("all", df), ("decoy_peak_previously_modelled", df[~df["deco
     tab, dif = es.summarize(point, boots, comparisons)
     tabs.append(tab.assign(subset=subset))
     difs.append(dif.assign(subset=subset))
+    for s in seeds:
+        t = es.stat_table(sub, "original", [f"S_heldout_seed{s}", f"S_insample_seed{s}"])
+        t["score"] = t["score"].str.replace(f"_seed{s}", "", regex=False)
+        w = t.pivot_table(index="stratum", columns="score", values="auroc").reset_index()
+        w["heldout_minus_insample"] = w["S_heldout"] - w["S_insample"]
+        per_seed.append(w.assign(seed=s, subset=subset))
 tab, dif = pd.concat(tabs), pd.concat(difs)
+pd.concat(per_seed).to_csv(f"{a.out_prefix}_per_seed.csv", index=False)
 tab.to_csv(f"{a.out_prefix}_metrics.csv", index=False)
 dif.to_csv(f"{a.out_prefix}_diffs.csv", index=False)
 with pd.option_context("display.width", 200, "display.max_rows", 500):

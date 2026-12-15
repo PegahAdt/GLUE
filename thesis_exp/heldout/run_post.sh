@@ -21,6 +21,6 @@ if [[ $WHAT != corrupt ]]; then
   python $H/evaluate_scores.py $O/scores_pbmc.csv $O/step3 --B $B
 fi
 if [[ $WHAT != main ]]; then
-  python $H/scores.py --runs-root $RUNS --prefix pbmcC --pairs $H/data/pairs_pbmc_corrupt.csv --seeds $(echo $SEEDS | cut -d' ' -f1) --out $O/scores_pbmc_corrupt.csv
+  python $H/scores.py --runs-root $RUNS --prefix pbmcC --pairs $H/data/pairs_pbmc_corrupt.csv --seeds $SEEDS --out $O/scores_pbmc_corrupt.csv
   python $H/step4_evaluate.py $O/scores_pbmc_corrupt.csv $O/step4 --B $B
 fi

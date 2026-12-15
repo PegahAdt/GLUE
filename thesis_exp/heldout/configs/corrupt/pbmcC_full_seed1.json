@@ -1,0 +1,8 @@
+{
+ "run_name": "pbmcC_full_seed1",
+ "fold": null,
+ "seed": 1,
+ "out_root": "/scratch/paa40/glue_thesis_exp/heldout/outputs/runs",
+ "graph": "/scratch/paa40/glue_thesis_exp/heldout/outputs/step4/corrupt.graphml.gz",
+ "pairs_csv": "/scratch/paa40/glue_thesis_exp/heldout/repo/thesis_exp/heldout/data/pairs_pbmc_corrupt.csv"
+}

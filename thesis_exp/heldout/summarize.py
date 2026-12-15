@@ -154,17 +154,23 @@ def main():
         dif4 = pd.read_csv(a.analysis / "step4_diffs.csv")
         t4.to_csv(res / "step4_metrics.csv", index=False)
         dif4.to_csv(res / "step4_diffs.csv", index=False)
+        ps4 = pd.read_csv(a.analysis / "step4_per_seed.csv")
+        ps4.to_csv(res / "step4_per_seed.csv", index=False)
+        for _, r in ps4.iterrows():
+            for sc in ("S_heldout", "S_insample"):
+                long.append(dict(section="step4_per_seed", label=r["subset"], stratum=r["stratum"], score=sc,
+                                 metric="auroc", value=r[sc], lo=np.nan, hi=np.nan, seed=r["seed"]))
         for sub in ("all", "decoy_peak_previously_modelled"):
             ci_plot(t4, f"Original vs inserted decoy relationships ({sub.replace('_', ' ')})",
                     figd / f"step4_{sub}_auroc.png", "subset", sub)
         for _, r in t4.iterrows():
             for m in ("auroc", "auprc"):
                 long.append(dict(section="step4", label=r["subset"], stratum=r["stratum"], score=r["score"],
-                                 metric=m, value=r[m], lo=r.get(f"{m}_lo"), hi=r.get(f"{m}_hi"), seed=0,
+                                 metric=m, value=r[m], lo=r.get(f"{m}_lo"), hi=r.get(f"{m}_hi"), seed="mean",
                                  n=r["n"], pos=r["pos"], pos_rate=r["pos_rate"]))
         for _, r in dif4.iterrows():
             long.append(dict(section="step4_diff", label=r["subset"], stratum=r["stratum"], score=r["comparison"],
-                             metric=r["metric"], value=r["diff"], lo=r["lo"], hi=r["hi"], seed=0))
+                             metric=r["metric"], value=r["diff"], lo=r["lo"], hi=r["hi"], seed="mean"))
     pd.DataFrame(long).to_csv(common.HERE / "results_summary.csv", index=False)
     for p in figd.glob("*.png"):
         if p.stat().st_size < 500_000:
