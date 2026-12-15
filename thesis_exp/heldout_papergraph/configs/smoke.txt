@@ -1,0 +1,2 @@
+/scratch/paa40/glue_thesis_exp/heldout/repo/thesis_exp/heldout_papergraph/configs/smoke/pg_full_seed0.json
+/scratch/paa40/glue_thesis_exp/heldout/repo/thesis_exp/heldout_papergraph/configs/smoke/pgD_fold0_seed0.json

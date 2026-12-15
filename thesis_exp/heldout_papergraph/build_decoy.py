@@ -22,13 +22,14 @@ def main(frac=0.25, seed=0):
     P["chrom"] = P["peak"].str.split(r"[:\-_]", regex=True).str[0]
     sel = np.sort(rng.choice(len(P), int(round(frac * len(P))), replace=False))
     new, n_fail = {}, 0
+    taken = set(orig)  # every original pair, plus decoys already assigned: a peak can sit in several blocks via other genes
     for _, sub in P.iloc[sel].groupby(["chrom", "dist_bin"]):
         idx, G = sub.index.to_numpy(), sub["gene"].to_numpy()
         K = rng.permutation(sub["peak"].to_numpy())
 
         def bad():
             c = pd.Series(list(zip(G, K)))
-            return np.flatnonzero(c.isin(orig).to_numpy() | c.duplicated().to_numpy())
+            return np.flatnonzero(c.isin(taken).to_numpy() | c.duplicated().to_numpy())
         for _ in range(2000):
             b = bad()
             if not len(b):
@@ -40,6 +41,7 @@ def main(frac=0.25, seed=0):
             n_fail += len(idx)
             continue
         new.update(dict(zip(idx, K)))
+        taken.update(zip(G, K))
     D = P[["gene", "peak", "dist", "weight", "dist_bin"]].copy()
     D["inserted"] = False
     D["replaced_peak"] = ""
