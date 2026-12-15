@@ -20,6 +20,8 @@ This document is a self-contained explanation of the experiment: why it was run,
   5. The latent space has an exact rotation symmetry for the likelihood terms; only the KL terms (diagonal posteriors) break it.
 - **Corrected thesis statement:** *"In GLUE's graph encoder, the free vertex table R can absorb any change to the edge weights that leaves the propagation matrix invertible. On SHARE-seq, message passing is a reparameterization except that it forces identical embeddings for 85 isolated gene–peak pairs. The guidance graph therefore constrains the model mainly through the graph likelihood, not through message passing."*
 
+> **Update, 15 December 2026.** The last sentence of the corrected statement is contradicted by a later experiment (`exp/graph-ablation-2x2`). With the graph likelihood switched off, message passing alone aligned RNA and ATAC as well as full GLUE on SHARE-seq and PBMC (FOSCTTM 0.056 / 0.050 / 0.037 vs 0.054 / 0.054 / 0.036). The results in this document still hold: message passing does not change *which models are reachable* (except for the 85 isolated pairs). But it changes *which model training reaches*, by coupling each gene's updates to its linked peaks from the zero initialization, and that implicit bias is enough to align the modalities. Replace the last sentence with: *"The guidance graph constrains the model through two partly redundant routes: the graph likelihood, and the implicit bias that message passing gives to training. It does not do so by restricting the set of reachable models."* Point 3 of Section 6 should be read the same way.
+
 ---
 
 ## 2. Background and motivation
