@@ -139,6 +139,21 @@ U itself was trained on training cells only; its internal 10% early-stopping spl
 
 Resolution 1 was the pre-declared primary arm. Resolutions 0.5 and 2 are sensitivity analyses; both also exceed 25% in every S1 seed and improve on U in every S2 seed.
 
+## Sensitivity check: stronger cross-prediction weight (λ = 0.1)
+
+Six extra S1 fits (P-exact and P-leiden-1, seeds 0–2; array 10899892, commit `ffaca37`, 3.7 GPU-hours) with `lam_joint_cross = lam_real_cross = 0.1` instead of 0.02. `lam_cos` stays at 0.02, and everything else is unchanged. Each run used exactly the same pairs as its λ = 0.02 counterpart. U has no cross-prediction loss, so the same U runs are the baseline. This is an intentional deviation from the default λ and is not used for the decision rule.
+
+| Arm | λ | FOSCTTM s0 / s1 / s2 | mean ± SD | MAP s0 / s1 / s2 | mean ± SD | Neighbor cons. | Recovered fraction s0 / s1 / s2 (vs P-exact at the same λ) |
+|---|---|---|---|---|---|---|---|
+| P-exact | 0.02 | 0.0286 / 0.0257 / 0.0269 | 0.0271 ± 0.0015 | 0.7896 / 0.7913 / 0.7914 | 0.7908 ± 0.0010 | 0.381 ± 0.003 | — |
+| P-exact | 0.1 | 0.0246 / 0.0246 / 0.0253 | 0.0248 ± 0.0004 | 0.7918 / 0.7933 / 0.7944 | 0.7932 ± 0.0013 | 0.385 ± 0.002 | — |
+| P-leiden-1 | 0.02 | 0.0388 / 0.0376 / 0.0370 | 0.0378 ± 0.0009 | 0.7808 / 0.7752 / 0.7801 | 0.7787 ± 0.0031 | 0.372 ± 0.001 | 0.46 / 0.53 / 0.63 (mean 0.54) |
+| P-leiden-1 | 0.1 | 0.0389 / 0.0409 / 0.0376 | 0.0391 ± 0.0017 | 0.7815 / 0.7685 / 0.7800 | 0.7767 ± 0.0071 | 0.362 ± 0.001 | 0.38 / 0.38 / 0.58 (mean 0.44) |
+
+- **True pairs gain a little:** P-exact FOSCTTM is lower at λ = 0.1 in all 3 seeds (mean −0.0023).
+- **Leiden pseudo-pairs do not gain:** FOSCTTM is slightly higher in all 3 seeds (mean +0.0013, about 0 in seed 0), mean MAP does not improve, and neighbor conservation drops in every seed. A natural reading is that a stronger weight also enforces the wrong pairs more strongly; this was not tested directly.
+- **The conclusion holds:** P-leiden-1 still recovers more than 25% in every seed, but the recovered fraction falls from 0.54 to 0.44. There is no reason here to raise λ for pseudo-pairs. λ was not tuned beyond these two values.
+
 ## Interpretation and limits
 
 - **Cell-level precision is mostly unnecessary.** Neighbourhood-level partners (k ≤ 200, ≤ 3% exact) keep 87–91% of the gain.
@@ -149,6 +164,7 @@ Resolution 1 was the pre-declared primary arm. Resolutions 0.5 and 2 are sensiti
 - **P-type's MAP, NMI and cell-type ASW are circular:** it pairs by the labels those metrics evaluate. FOSCTTM does not use labels.
 - **Held-out cells influenced feature selection, in every arm.** No validation or test cells entered the Leiden clustering, pairing, PCA/LSI fits or training. However, the 2,000 highly variable genes were selected upstream on **all** cells, before any split (`data/collect/Ma-2020.ipynb`, `highly_variable_genes(n_top_genes=2000, flavor="seurat_v3")`). They also determine the canonical graph and its 45,464 peaks. This is unsupervised and identical for all arms, so it should not favour one arm, but absolute scores are not fully held-out.
 - **Training length:** paired arms have a smaller data view, but upstream scales epochs accordingly. Mean fine-tune iterations are similar within a setting (S1: about 10,300–11,500; S2: about 9,100–10,600).
+- **Same seed in both stages:** pretraining and fine-tuning stopped at the same epoch in 27 of the 45 main fits, against 0 of 14 in the earlier fits that used upstream `fit_SCGLUE`'s seed + 1. The logs confirm two separate phases, with fine-tuning starting from the pretrained weights. The likely cause is the canonical same-seed rule, which repeats the data order; `fit_SCGLUE` adds 1 to the seed to avoid that. It applies to every arm.
 - **Scope:** one dataset, one data split, one S2 halving, 3 model seeds and validation cells only. No p-values. S2 halves come from one experiment, so there is no batch or donor shift; "realistic unpaired" holds only in that sense.
 
 ## Non-canonical sensitivity analysis (not used for any verdict)
@@ -157,8 +173,8 @@ Resolution 1 was the pre-declared primary arm. Resolutions 0.5 and 2 are sensiti
 
 ## Compute and status
 
-- GPU use: **30.5 h of H100 1g.10gb MIG slices** (22.7 canonical grid, 6.8 non-canonical, 0.9 smoke), counted conservatively as full GPU-hours against the budget of 60.
-- The optional λ = 0.1 check was approved by Pegah on 2026-12-15 and launched (6 fits, `configs/manifest_S1_lam.csv`).
+- GPU use: **34.2 h of H100 1g.10gb MIG slices** (22.7 canonical grid, 3.7 λ = 0.1 check, 6.8 non-canonical, 0.9 smoke), counted conservatively as full GPU-hours against the budget of 60.
+- The optional λ = 0.1 check was approved by Pegah on 2026-12-15 and completed (6 fits, `configs/manifest_S1_lam.csv`).
 - Non-canonical arrays 10684569 and 10684570: the remaining held tasks were cancelled on 2026-12-15 with Pegah's approval, after checking that all 45 canonical fits belong to arrays 10707870–10707873. No outputs were deleted.
 - Commits are local only: no GitHub credentials in this session. Nothing was copied to `/project`.
 
