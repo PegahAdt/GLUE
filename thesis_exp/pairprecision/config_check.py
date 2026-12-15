@@ -40,7 +40,7 @@ def main(run: str):
                    weight=dict(min=float(w.min()), median=float(np.median(w)), max=float(w.max())),
                    sign_counts={str(k): int(v) for k, v in s.items()}, rebuilt=False),
         preprocessing=dict(
-            fitted_on_training_cells_only=True, test_cells_loaded=False,
+            fitted_on_training_cells_only=True, test_cells="present in the source h5ad files; dropped immediately after reading, never used for fitting, encoding or evaluation",
             rna=dict(steps="normalize_total(target=median training total, all genes) -> HVG subset (2000 = graph genes) "
                            "-> log1p -> scale(max_value=10, upper clip as scanpy 1.8.2) -> PCA(100, svd_solver=auto, random_state=0)",
                      target_sum=prep["rna"]["target_sum"], n_train=prep["rna"]["n_train"],

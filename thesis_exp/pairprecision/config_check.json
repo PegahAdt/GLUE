@@ -1,0 +1,155 @@
+{
+ "files_sha256": {
+  "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/rna_prepared.h5ad": "2e776593b63941c2316681f486c8482311d436f3c844fba47b1c0f3112d68275",
+  "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/atac_prepared.h5ad": "5bea1c9586a52886b775795e653e4eb01733b86a7e0056e459d200670b263c95",
+  "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/guidance.graphml.gz": "4eb79675fa9c2de1d62356a3cc9d92eeecfea00ba9ddcf267c3cab6127495637",
+  "/scratch/paa40/glue_thesis_exp/pairprecision/repo/thesis_exp/pairprecision/split_shareseq.csv.gz": "dd35071600609a02c40306b93315e920ae13acad35f056b564f68da06e5dc24b",
+  "split_in_branch": "dd35071600609a02c40306b93315e920ae13acad35f056b564f68da06e5dc24b",
+  "rna_canonical_cache": "6cff716d31bdec9dff181f62f4dd8eb0886103726e4494f0b77ca6ffe0b9636c",
+  "atac_canonical_cache": "c78af42436085ea808f1a8cd522de656c898c0e481fdf5315efbfb9507180885"
+ },
+ "graph": {
+  "graph_vertices": 47464,
+  "graph_nonself": 91300,
+  "graph_pairs": 45650,
+  "graph_loops": 47464,
+  "directed_edges_total": 138764,
+  "weight": {
+   "min": 1.0,
+   "median": 1.0,
+   "max": 1.0
+  },
+  "sign_counts": {
+   "1": 138764
+  },
+  "rebuilt": false
+ },
+ "preprocessing": {
+  "fitted_on_training_cells_only": true,
+  "test_cells": "present in the source h5ad files; dropped immediately after reading, never used for fitting, encoding or evaluation",
+  "rna": {
+   "steps": "normalize_total(target=median training total, all genes) -> HVG subset (2000 = graph genes) -> log1p -> scale(max_value=10, upper clip as scanpy 1.8.2) -> PCA(100, svd_solver=auto, random_state=0)",
+   "target_sum": 793.0,
+   "n_train": 26107,
+   "n_validation": 2901,
+   "shape": [
+    29008,
+    2000
+   ]
+  },
+  "atac": {
+   "steps": "highly_variable = graph node (45,464); LSI as scglue.data.lsi(n_components=100, use_highly_variable=False, n_iter=15, random_state=0) with IDF and SVD fit on training cells",
+   "zero_idf_peaks": 1,
+   "shape": [
+    29008,
+    45464
+   ]
+  },
+  "configure_dataset": "\"NB\", use_highly_variable=True, use_rep=X_pca|X_lsi (+ use_obs_names=True in paired arms; use_dsc_weight=\"balancing_weight\" in fine-tune)"
+ },
+ "model_from_real_run": {
+  "run_id": "S1_U_s0",
+  "git": {
+   "commit": "cce4d95f387e23c72612e1f101ffa54662f2dc12",
+   "branch": "exp/pair-precision-sweep",
+   "dirty": false
+  },
+  "model_class": "SCGLUEModel",
+  "init_kws": {
+   "latent_dim": 50,
+   "h_depth": 2,
+   "h_dim": 256,
+   "dropout": 0.2,
+   "random_seed": 0
+  },
+  "compile_kws": {
+   "lam_graph": 0.02,
+   "lam_align": 0.05,
+   "lr": 0.002
+  },
+  "pretrain_fit_kws": {
+   "neg_samples": "10",
+   "val_split": "0.1",
+   "data_batch_size": "128",
+   "align_burnin": "inf",
+   "safe_burnin": "False",
+   "directory": "/scratch/paa40/glue_thesis_exp/pairprecision/outputs/runs_canonical/S1_U_s0/train/pretrain"
+  },
+  "finetune_fit_kws": {
+   "neg_samples": "10",
+   "val_split": "0.1",
+   "data_batch_size": "128",
+   "directory": "/scratch/paa40/glue_thesis_exp/pairprecision/outputs/runs_canonical/S1_U_s0/train/fine-tune"
+  },
+  "balancing_kws": {
+   "use_rep": "X_glue",
+   "resolution": 1.0,
+   "cutoff": 0.5,
+   "power": 4.0
+  },
+  "stages_ran": [
+   "pretrain",
+   "balancing",
+   "fine-tune"
+  ],
+  "balancing_weight_summary": {
+   "rna": {
+    "min": 0.41300444711069767,
+    "median": 0.8259494612178795,
+    "max": 6.450449566596854
+   },
+   "atac": {
+    "min": 0.4423815880427509,
+    "median": 0.7255734405259849,
+    "max": 5.794471644570056
+   }
+  },
+  "use_dsc_weight_finetune": {
+   "rna": "balancing_weight",
+   "atac": "balancing_weight"
+  },
+  "hardware": {
+   "hostname": "fc11010",
+   "slurm_job_id": "10708031",
+   "slurm_array_task_id": "0",
+   "cpus": "4",
+   "python": "3.11.5",
+   "torch": "2.5.1",
+   "cuda": "12.2",
+   "scglue": "0.4.1",
+   "device": "cuda",
+   "gpu": "NVIDIA H100 80GB HBM3 MIG 1g.10gb"
+  },
+  "training": {
+   "pretrain": {
+    "max_epochs": 66,
+    "patience": 6,
+    "reduce_lr_patience": 3,
+    "epochs_run": 35,
+    "restored_checkpoint_epoch": 35
+   },
+   "fine-tune": {
+    "align_burnin": 11,
+    "max_epochs": 66,
+    "patience": 6,
+    "reduce_lr_patience": 3,
+    "epochs_run": 35,
+    "restored_checkpoint_epoch": 35
+   }
+  }
+ },
+ "checks": {
+  "hyperparameters": true,
+  "two_stage_with_balancing": true,
+  "graph": true
+ },
+ "compliant": true,
+ "intentional_deviations": [
+  "Paired arms (all P-*) use upstream PairedSCGLUEModel instead of SCGLUEModel, with lam_joint_cross = lam_real_cross = lam_cos = 0.02 (upstream defaults) and use_obs_names=True; required by the task.",
+  "Training uses training-partition cells only (S1: 26,107 shared cells; S2: disjoint halves 13,053 RNA / 13,054 ATAC); required by the task and the brief's split rules.",
+  "Preprocessing is fitted on training cells and applied to validation cells (canonical rule section 3).",
+  "fit(..., edge_weight='weight', edge_sign='sign') is not passed: scglue 0.4.1 SCGLUEModel.fit has no such keywords and reads the 'weight'/'sign' edge attributes itself (scglue/models/data.py graph2triplet); behaviour identical.",
+  "scale(max_value=10) clips the upper side only, reproducing scanpy 1.8.2 used by the thesis environment (scanpy 1.11 in the wheelhouse would also clip at -10).",
+  "Software: wheelhouse torch 2.5.1 / scanpy 1.11.5 / anndata 0.11.4 / numpy 2.1.1 instead of the thesis conda env (policy forbids conda)."
+ ]
+}

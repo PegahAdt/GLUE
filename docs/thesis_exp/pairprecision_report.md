@@ -10,7 +10,7 @@ Large outputs: `/scratch/paa40/glue_thesis_exp/pairprecision/outputs/` (runs, mo
 |---|---|---|---|---|---|
 | 2026-12-14 | Branch name | `git ls-remote --heads origin exp/pair-precision-sweep` empty | `exp/pair-precision-sweep` from `origin/master` | Free; upstream tracking removed so no push can target `master` | `git ls-remote` |
 | 2026-12-14 | Storage | Initial clone at `/project/.../GlUE_Exp/pairprecision`; then the instruction that `/project` is at its file quota | Moved to `/scratch/paa40/glue_thesis_exp/pairprecision/{repo,venv,outputs}`; **deleted** my own `/project/6001426/paa40/GlUE_Exp/pairprecision` (clone + venv, 29,242 files, no commits) after the scratch setup worked | Pegah's storage update | `rm -rf` of that path only; other agents' dirs (e.g. `GlUE_Exp/heldout`) untouched |
-| 2026-12-14 | SHARE-seq data | (a) `GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/{rna,atac}_prepared.h5ad` + `guidance.graphml.gz`; (b) the thesis Experiment-J held-out cohort `/scratch/paa40/gated_frozen_gate_training/inputs/shareseq_heldout/{rna,atac}.h5ad` built from (a); (c) raw `GlUE_Exp/GLUE/data/dataset/Ma-2020-*.h5ad` | (b) for counts and representations, graph from (a) | (b) is derived from (a) (sha256 recorded in its `DATASET.json`) and its PCA/LSI are **fit on training cells only**, so there is no test or validation leakage into `X_pca`/`X_lsi`. Verified: 32,231 cells per modality, 2,000 HVG genes, 45,464 HV peaks; graph: 47,464 vertices, 91,300 directed non-self edges, 45,650 unique pairs, 47,464 self-loops (all exact). | `data.py:verify_graph`, `DATASET.json`; graph sha256 `4eb79675…5637` |
+| 2026-12-14 | SHARE-seq data | (a) `GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/{rna,atac}_prepared.h5ad` + `guidance.graphml.gz`; (b) the thesis Experiment-J held-out cohort `/scratch/paa40/gated_frozen_gate_training/inputs/shareseq_heldout/{rna,atac}.h5ad` built from (a); (c) raw `GlUE_Exp/GLUE/data/dataset/Ma-2020-*.h5ad` | **Superseded by the canonical-configuration audit below: final runs use (a).** Initially: (b) for counts and representations, graph from (a) | (b) is derived from (a) (sha256 recorded in its `DATASET.json`) and its PCA/LSI are **fit on training cells only**, so there is no test or validation leakage into `X_pca`/`X_lsi`. Verified: 32,231 cells per modality, 2,000 HVG genes, 45,464 HV peaks; graph: 47,464 vertices, 91,300 directed non-self edges, 45,650 unique pairs, 47,464 self-loops (all exact). | `data.py:verify_graph`, `DATASET.json`; graph sha256 `4eb79675…5637` |
 | 2026-12-14 | Split | Thesis held-out split (Experiment J, seed 8036221) at `.../shareseq_heldout/evaluation_only/cells.csv.gz`; also confirmed by Pegah's shared findings | Used as-is; copied to `thesis_exp/pairprecision/split_shareseq.csv.gz` | Counts 26,107 / 2,901 / 3,223 verified; IDs map 1:1 to the h5ad model IDs and partitions agree | file sha256 `dd35071600609a02c40306b93315e920ae13acad35f056b564f68da06e5dc24b` (gz bytes; identical to the thesis file and to `DATASET.json["evaluation_only"]`); uncompressed sha256 `662f6c56…48ab` |
 | 2026-12-14 | Cell-type label | `cell_type` in `*_prepared.h5ad`; `rna_cell_type`/`atac_cell_type` in split CSV (identical for all cells, 22 types); thesis `evaluate_one.py` uses `--cell-type cell_type` | `rna_cell_type` from the split CSV (= `cell_type`) | Thesis key; used only for evaluation, P-type and diagnostics | `evaluation/shareseq_ma2020/scripts/evaluate_one.py:42` on the release-candidate branch |
 | 2026-12-14 | PBMC | Not part of this task's S1/S2 settings | Not run | Task specifies SHARE-seq settings only; budget better spent on the 45 SHARE-seq fits | — |
@@ -35,7 +35,7 @@ Large outputs: `/scratch/paa40/glue_thesis_exp/pairprecision/outputs/` (runs, mo
 ## Design
 
 - **Training data:** training-partition cells only (26,107). S1 uses the same cells in both modalities. S2 sorts the training IDs, permutes them with `default_rng(0)` and splits them into halves: A = 13,053 RNA-only cells, B = 13,054 ATAC-only cells.
-- **Model:** upstream `fit_SCGLUE` (pretrain → balancing weights → fine-tune). NB likelihood, HVG features, `X_pca` (RNA) / `X_lsi` (ATAC), latent 50, h_depth 2, h_dim 256, dropout 0.2, lam_graph 0.02, lam_align 0.05, lr 2e-3, neg_samples 10, val_split 0.1 (internal early stopping on training cells), batch 128; balancing with resolution 1, cutoff 0.5, power 4. These are all upstream 0.4.1 defaults and match the thesis `hyperparameters.yaml`.
+- **Model:** the exact `run_GLUE.py` two-stage procedure (pretrain → balancing weights → fine-tune, same seed in both stages). Inputs from `canonical_prep.py`. NB likelihood, HVG features, `X_pca` (RNA) / `X_lsi` (ATAC), latent 50, h_depth 2, h_dim 256, dropout 0.2, lam_graph 0.02, lam_align 0.05, lr 2e-3, neg_samples 10, val_split 0.1 (internal early stopping on training cells), batch 128; balancing with resolution 1, cutoff 0.5, power 4. These are all upstream 0.4.1 defaults and match the thesis `hyperparameters.yaml`.
 - **U:** `SCGLUEModel`, random UUIDs, no `use_obs_names`. **P-arms:** `PairedSCGLUEModel` with upstream defaults `lam_joint_cross = lam_real_cross = lam_cos = 0.02`. Paired cells share the name `pairNNNNNN`, unpaired cells keep `<barcode>_RNA` / `<barcode>_ATAC`, and both modalities use `use_obs_names=True`.
 - **Pairing RNG:** `default_rng([seed, crc32(arm)])`, so it is deterministic per (arm, seed).
   - Coarsened oracle: `KMeans(n_clusters=round(N/k), n_init=1, random_state=seed)` on the first 50 components of the training-fit `X_pca`, which equal a 50-PC PCA fit on training cells. Partners are drawn with a uniform derangement within each group; singleton groups stay exact, and the fraction is logged.
@@ -45,3 +45,107 @@ Large outputs: `/scratch/paa40/glue_thesis_exp/pairprecision/outputs/` (runs, mo
 - **Diagnostics** (truth used only here): fraction exact, fraction same type, coverage = 2·n_pairs/(n_RNA + n_ATAC), and mean U-latent distance from the assigned ATAC partner to the true ATAC partner. The U model also encodes every training-partition cell, so the distance is defined in S2 too. Also logged: RNA-to-partner distance and a random-partner reference distance.
 - **Evaluation:** the 8 upstream metrics on the 2,901 validation cells of both modalities, mirroring the thesis `cell_integration.py`. Unimodal reps for neighbor conservation are the training-fit `X_pca`/`X_lsi`. Test cells are never encoded or evaluated.
 - **Recovered fraction** = (FOS_U − FOS_arm)/(FOS_U − FOS_P-exact), per seed, within S1. S2 has no P-exact arm, so for S2 only per-seed Δ vs U is reported.
+
+## Results (canonical runs, 2,901 validation cells)
+
+All 45 fits completed on commit `cce4d95` with a clean tree. Every receipt was checked for seed, stages, λ values, model class, pairing check and training-cell counts; none failed. Every phase stopped before its epoch cap. `config_check.json`: `compliant: true`.
+
+### S1, shared cells
+
+| Arm | FOSCTTM s0 / s1 / s2 | mean ± SD | Δ vs U s0 / s1 / s2 | MAP s0 / s1 / s2 | mean ± SD | Δ vs U s0 / s1 / s2 | Recovered fraction s0 / s1 / s2 | mean ± SD |
+|---|---|---|---|---|---|---|---|---|
+| U | 0.0475 / 0.0507 / 0.0542 | 0.0508 ± 0.0034 | — | 0.7561 / 0.7593 / 0.7577 | 0.7577 ± 0.0016 | — | — | — |
+| P-exact | 0.0286 / 0.0257 / 0.0269 | 0.0271 ± 0.0015 | -0.0189 / -0.0250 / -0.0274 | 0.7896 / 0.7913 / 0.7914 | 0.7908 ± 0.0010 | +0.0335 / +0.0321 / +0.0338 | — | — |
+| P-k10 | 0.0298 / 0.0289 / 0.0291 | 0.0293 ± 0.0005 | -0.0177 / -0.0218 / -0.0252 | 0.7885 / 0.7852 / 0.7894 | 0.7877 ± 0.0022 | +0.0324 / +0.0260 / +0.0318 | 0.94 / 0.87 / 0.92 | 0.91 ± 0.03 |
+| P-k50 | 0.0299 / 0.0298 / 0.0300 | 0.0299 ± 0.0001 | -0.0176 / -0.0209 / -0.0243 | 0.7886 / 0.7904 / 0.7901 | 0.7897 ± 0.0010 | +0.0325 / +0.0312 / +0.0325 | 0.93 / 0.84 / 0.89 | 0.89 ± 0.05 |
+| P-k200 | 0.0312 / 0.0293 / 0.0298 | 0.0301 ± 0.0010 | -0.0164 / -0.0214 / -0.0244 | 0.7862 / 0.7883 / 0.7906 | 0.7884 ± 0.0022 | +0.0302 / +0.0291 / +0.0330 | 0.87 / 0.86 / 0.89 | 0.87 ± 0.02 |
+| P-type | 0.0378 / 0.0410 / 0.0387 | 0.0392 ± 0.0017 | -0.0097 / -0.0097 / -0.0155 | 0.7915 / 0.7885 / 0.7908 | 0.7903 ± 0.0016 | +0.0355 / +0.0293 / +0.0332 | 0.51 / 0.39 / 0.57 | 0.49 ± 0.09 |
+| P-leiden-2 | 0.0399 / 0.0381 / 0.0382 | 0.0387 ± 0.0010 | -0.0076 / -0.0126 / -0.0161 | 0.7794 / 0.7843 / 0.7810 | 0.7815 ± 0.0025 | +0.0233 / +0.0250 / +0.0233 | 0.40 / 0.51 / 0.59 | 0.50 ± 0.09 |
+| P-leiden-1 | 0.0388 / 0.0376 / 0.0370 | 0.0378 ± 0.0009 | -0.0087 / -0.0131 / -0.0172 | 0.7808 / 0.7752 / 0.7801 | 0.7787 ± 0.0031 | +0.0248 / +0.0160 / +0.0225 | 0.46 / 0.53 / 0.63 | 0.54 ± 0.08 |
+| P-leiden-0.5 | 0.0415 / 0.0399 / 0.0400 | 0.0404 ± 0.0009 | -0.0061 / -0.0109 / -0.0143 | 0.7664 / 0.7749 / 0.7741 | 0.7718 ± 0.0047 | +0.0103 / +0.0156 / +0.0165 | 0.32 / 0.43 / 0.52 | 0.43 ± 0.10 |
+| P-random | 0.0621 / 0.0634 / 0.0646 | 0.0634 ± 0.0012 | +0.0146 / +0.0127 / +0.0103 | 0.7439 / 0.7292 / 0.7389 | 0.7373 ± 0.0075 | -0.0122 / -0.0301 / -0.0188 | -0.77 / -0.51 / -0.38 | -0.55 ± 0.20 |
+
+### S2, disjoint cells
+
+| Arm | FOSCTTM s0 / s1 / s2 | mean ± SD | Δ vs U s0 / s1 / s2 | MAP s0 / s1 / s2 | mean ± SD | Δ vs U s0 / s1 / s2 |
+|---|---|---|---|---|---|---|
+| U | 0.0548 / 0.0528 / 0.0508 | 0.0528 ± 0.0020 | — | 0.7556 / 0.7588 / 0.7596 | 0.7580 ± 0.0021 | — |
+| P-leiden-2 | 0.0367 / 0.0366 / 0.0400 | 0.0377 ± 0.0019 | -0.0181 / -0.0162 / -0.0109 | 0.7761 / 0.7807 / 0.7760 | 0.7776 ± 0.0027 | +0.0205 / +0.0219 / +0.0164 |
+| P-leiden-1 | 0.0385 / 0.0370 / 0.0414 | 0.0389 ± 0.0023 | -0.0163 / -0.0158 / -0.0094 | 0.7721 / 0.7766 / 0.7760 | 0.7749 ± 0.0024 | +0.0165 / +0.0178 / +0.0164 |
+| P-leiden-0.5 | 0.0424 / 0.0426 / 0.0412 | 0.0421 ± 0.0008 | -0.0124 / -0.0101 / -0.0097 | 0.7673 / 0.7696 / 0.7705 | 0.7691 ± 0.0016 | +0.0117 / +0.0107 / +0.0110 |
+| P-random | 0.0685 / 0.0662 / 0.0576 | 0.0641 ± 0.0057 | +0.0137 / +0.0134 / +0.0068 | 0.7285 / 0.7304 / 0.7343 | 0.7311 ± 0.0030 | -0.0271 / -0.0284 / -0.0252 |
+
+### The other six metrics (mean ± SD, 3 seeds; per-seed values in `results_summary.csv`)
+
+| Setting | Arm | NMI | Cell-type ASW | Omics ASW | Graph conn. | Neighbor cons. | SAS |
+|---|---|---|---|---|---|---|---|
+| S1 | U | 0.623 ± 0.005 | 0.557 ± 0.000 | 0.888 ± 0.012 | 0.944 ± 0.001 | 0.387 ± 0.005 | 0.418 ± 0.037 |
+| S1 | P-exact | 0.669 ± 0.002 | 0.575 ± 0.001 | 0.919 ± 0.005 | 0.943 ± 0.002 | 0.381 ± 0.003 | 0.563 ± 0.043 |
+| S1 | P-k10 | 0.672 ± 0.004 | 0.578 ± 0.001 | 0.916 ± 0.004 | 0.943 ± 0.003 | 0.383 ± 0.002 | 0.570 ± 0.024 |
+| S1 | P-k50 | 0.678 ± 0.012 | 0.579 ± 0.001 | 0.916 ± 0.001 | 0.938 ± 0.003 | 0.381 ± 0.001 | 0.575 ± 0.005 |
+| S1 | P-k200 | 0.674 ± 0.004 | 0.582 ± 0.002 | 0.913 ± 0.004 | 0.939 ± 0.002 | 0.378 ± 0.001 | 0.573 ± 0.024 |
+| S1 | P-type | 0.685 ± 0.009 | 0.593 ± 0.001 | 0.891 ± 0.001 | 0.936 ± 0.001 | 0.365 ± 0.003 | 0.519 ± 0.015 |
+| S1 | P-leiden-2 | 0.661 ± 0.012 | 0.572 ± 0.002 | 0.882 ± 0.009 | 0.937 ± 0.002 | 0.380 ± 0.006 | 0.444 ± 0.021 |
+| S1 | P-leiden-1 | 0.656 ± 0.006 | 0.575 ± 0.000 | 0.887 ± 0.004 | 0.934 ± 0.001 | 0.372 ± 0.001 | 0.474 ± 0.005 |
+| S1 | P-leiden-0.5 | 0.649 ± 0.008 | 0.571 ± 0.003 | 0.884 ± 0.005 | 0.936 ± 0.002 | 0.363 ± 0.002 | 0.480 ± 0.028 |
+| S1 | P-random | 0.624 ± 0.011 | 0.547 ± 0.005 | 0.874 ± 0.003 | 0.930 ± 0.007 | 0.354 ± 0.001 | 0.417 ± 0.030 |
+| S2 | U | 0.625 ± 0.003 | 0.557 ± 0.002 | 0.879 ± 0.013 | 0.941 ± 0.003 | 0.388 ± 0.004 | 0.406 ± 0.030 |
+| S2 | P-leiden-2 | 0.660 ± 0.003 | 0.576 ± 0.003 | 0.889 ± 0.001 | 0.936 ± 0.004 | 0.369 ± 0.002 | 0.498 ± 0.015 |
+| S2 | P-leiden-1 | 0.656 ± 0.007 | 0.574 ± 0.002 | 0.885 ± 0.005 | 0.932 ± 0.001 | 0.362 ± 0.009 | 0.449 ± 0.017 |
+| S2 | P-leiden-0.5 | 0.648 ± 0.017 | 0.571 ± 0.004 | 0.873 ± 0.002 | 0.929 ± 0.004 | 0.350 ± 0.005 | 0.450 ± 0.019 |
+| S2 | P-random | 0.627 ± 0.010 | 0.550 ± 0.003 | 0.881 ± 0.009 | 0.931 ± 0.003 | 0.350 ± 0.003 | 0.462 ± 0.018 |
+
+### Pairing diagnostics (mean over seeds; truth used for evaluation only)
+
+| Setting | Arm | Coverage | Exact | Same type | Partner to true partner, U-latent distance | Random-cell reference |
+|---|---|---|---|---|---|---|
+| S1 | P-exact | 1.000 | 1.000 | 1.000 | 0.000 | 4.769 |
+| S1 | P-k10 | 1.000 | 0.029 | 0.828 | 2.759 | 4.769 |
+| S1 | P-k50 | 1.000 | 0.000 | 0.817 | 2.907 | 4.769 |
+| S1 | P-k200 | 1.000 | 0.000 | 0.789 | 3.029 | 4.769 |
+| S1 | P-type | 1.000 | 0.000 | 1.000 | 3.382 | 4.769 |
+| S1 | P-leiden-2 | 0.917 | 0.001 | 0.667 | 3.136 | 4.786 |
+| S1 | P-leiden-1 | 0.952 | 0.001 | 0.653 | 3.207 | 4.778 |
+| S1 | P-leiden-0.5 | 0.962 | 0.001 | 0.584 | 3.404 | 4.771 |
+| S1 | P-random | 1.000 | 0.000 | 0.109 | 4.770 | 4.769 |
+| S2 | P-leiden-2 | 0.921 | 0.000 | 0.669 | 3.164 | 4.789 |
+| S2 | P-leiden-1 | 0.948 | 0.000 | 0.654 | 3.254 | 4.785 |
+| S2 | P-leiden-0.5 | 0.956 | 0.000 | 0.613 | 3.363 | 4.787 |
+| S2 | P-random | 1.000 | 0.000 | 0.108 | 4.794 | 4.790 |
+
+![S1](pairprecision_figures/S1_foscttm_map_by_resolution.png)
+![S2](pairprecision_figures/S2_foscttm_map_by_resolution.png)
+
+## Verdicts on the pre-registered predictions
+
+| Prediction | Verdict | Evidence |
+|---|---|---|
+| P-exact ≪ U on FOSCTTM | **Supported** | 0.0508 → 0.0271 (−47% of the means; −40%, −49%, −51% per seed) |
+| The gain shrinks as k grows | **Inconclusive for k = 10–200** | Mean recovered fraction falls 0.91 → 0.89 → 0.87, but the steps are about as large as the seed SD and the order is monotonic only in seed 0. Even k = 200 keeps 87%. Precision does matter beyond that range: P-type recovers 0.49 and P-random is negative. |
+| P-random gives no gain or hurts | **Supported (it hurts)** | FOSCTTM is worse and MAP lower than U in all 3 seeds of both settings |
+| Decision rule: P-leiden-1 recovers ≥ 25% in S1 and improves on U in S2 | **Met** | S1: 0.46 / 0.53 / 0.63 (mean 0.54). S2: ΔFOSCTTM −0.0163 / −0.0158 / −0.0094 (mean 0.0528 → 0.0389, −26%) |
+
+Resolution 1 was the pre-declared primary arm. Resolutions 0.5 and 2 are sensitivity analyses; both also exceed 25% in every S1 seed and improve on U in every S2 seed.
+
+## Interpretation and limits
+
+- **Cell-level precision is mostly unnecessary.** Neighbourhood-level partners (k ≤ 200, ≤ 3% exact) keep 87–91% of the gain.
+- **Cell-type labels are not a substitute for neighbourhoods.** P-type has 100% same-type pairs but recovers about half. P-k200 has 79% same-type pairs and recovers 87%, so within-type position appears to matter.
+- **The k arms are oracles.** Groups are formed on RNA, but partners come from the same cells' true ATAC profiles. They show what precision is needed, not what can be achieved without pairs.
+- **Leiden pseudo-pairs do not improve everything.** Mean neighbor conservation is below U (S1 0.372 vs 0.387; S2 0.362 vs 0.388), and graph connectivity is slightly lower.
+- **The paired loss alone does not explain the Leiden gain:** P-random uses the same loss and hurts. No arm compares against other self-training schemes, such as mutual nearest neighbours.
+- **P-type uses the same labels that score MAP, NMI and cell-type ASW,** so those metrics favour it. FOSCTTM does not use labels.
+- **Training length:** paired arms have a smaller data view, but upstream scales epochs accordingly. Mean fine-tune iterations are similar within a setting (S1: about 10,300–11,500; S2: about 9,100–10,600).
+- **Scope:** one dataset, one data split, one S2 halving, 3 model seeds and validation cells only. No p-values. S2 halves come from one experiment, so there is no batch or donor shift; "realistic unpaired" holds only in that sense.
+
+## Non-canonical sensitivity analysis (not used for any verdict)
+
+14 fits made before the canonical audit (U in S1 and S2; P-exact, P-k10 and 2 seeds of P-k50 in S1) are in `results_summary_legacy_noncanonical.csv`. They show the same pattern: S1 FOSCTTM is about 0.056 for U, 0.025 for P-exact and 0.028 for P-k10 and P-k50.
+
+## Compute and status
+
+- GPU use: **30.5 h of H100 1g.10gb MIG slices** (22.7 canonical grid, 6.8 non-canonical, 0.9 smoke), counted conservatively as full GPU-hours against the budget of 60.
+- The optional λ = 0.1 check was not run (the brief says to ask first). Configs are ready in `configs/manifest_S1_lam.csv`.
+- Non-canonical arrays 10684569 and 10684570 still have held tasks that never started.
+- Commits are local only: no GitHub credentials in this session. Nothing was copied to `/project`.
+
