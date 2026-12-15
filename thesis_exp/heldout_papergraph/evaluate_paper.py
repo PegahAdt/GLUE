@@ -19,7 +19,8 @@ import scores as sc
 import scglue
 
 BINS = ["[0,2kb)", "[2,10kb)", "[10,50kb)", "[50,150kb)"]
-common.DIST_LABELS = BINS  # no pairs beyond 150 kb in this graph
+common.DIST_BINS = [0, 2_000, 10_000, 50_000, 150_000]  # the graph stops at 150 kb: 4 bins, so the edges must match
+common.DIST_LABELS = BINS
 SC = ["S_heldout", "S_insample", "distance", "metacell_corr", "random"]
 CMP = [("S_heldout", "S_insample"), ("S_heldout", "distance"), ("S_insample", "distance"),
        ("S_heldout", "metacell_corr"), ("S_insample", "metacell_corr")]
