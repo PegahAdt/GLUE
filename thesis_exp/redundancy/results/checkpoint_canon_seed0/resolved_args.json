@@ -1,0 +1,43 @@
+{
+  "init": {
+    "latent_dim": 50,
+    "h_depth": 2,
+    "h_dim": 256,
+    "dropout": 0.2,
+    "random_seed": 0,
+    "vertices": "sorted(graph.nodes) n=47464"
+  },
+  "compile": {
+    "lam_graph": 0.02,
+    "lam_align": 0.05,
+    "lr": 0.002,
+    "optim": "RMSprop (scglue default)"
+  },
+  "pretrain_fit": {
+    "neg_samples": 10,
+    "val_split": 0.1,
+    "data_batch_size": 128,
+    "align_burnin": "inf",
+    "safe_burnin": false,
+    "directory": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/checkpoint_canon_seed0/fit/pretrain"
+  },
+  "balance": {
+    "resolution": 1.0,
+    "cutoff": 0.5,
+    "power": 4.0,
+    "use_rep": "X_glue"
+  },
+  "finetune_fit": {
+    "neg_samples": 10,
+    "val_split": 0.1,
+    "data_batch_size": 128,
+    "directory": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/checkpoint_canon_seed0/fit/fine-tune"
+  },
+  "stages_run": [
+    "pretrain",
+    "balancing",
+    "fine-tune"
+  ],
+  "finetune_seed": 0,
+  "edge_weight_sign": "scglue 0.4.1 fit() has no edge_weight/edge_sign kwargs; it reads the 'weight'/'sign' edge attributes (same as run_GLUE's values)"
+}

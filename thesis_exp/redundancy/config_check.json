@@ -1,0 +1,156 @@
+{
+  "files_sha256": {
+    "graph": {
+      "path": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/guidance.graphml.gz",
+      "sha256": "4eb79675fa9c2de1d62356a3cc9d92eeecfea00ba9ddcf267c3cab6127495637"
+    },
+    "rna_source": {
+      "path": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/rna_prepared.h5ad",
+      "sha256": "2e776593b63941c2316681f486c8482311d436f3c844fba47b1c0f3112d68275"
+    },
+    "atac_source": {
+      "path": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/atac_prepared.h5ad",
+      "sha256": "5bea1c9586a52886b775795e653e4eb01733b86a7e0056e459d200670b263c95"
+    },
+    "rna_model_input": {
+      "path": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/canonical_inputs/rna.h5ad",
+      "sha256": "01badd2b15f58168ede42d37de54367e0772b04b6e79a8d1e141e4996d716814"
+    },
+    "atac_model_input": {
+      "path": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/canonical_inputs/atac.h5ad",
+      "sha256": "6e62c6900ef39e18c40adc90348ceda93929d9ffef978365fc8967e471aaea9d"
+    },
+    "split": {
+      "path": "thesis_exp/redundancy/split_shareseq.csv.gz",
+      "source": "/scratch/paa40/gated_frozen_gate_training/inputs/shareseq_heldout/evaluation_only/cells.csv.gz",
+      "sha256": "dd35071600609a02c40306b93315e920ae13acad35f056b564f68da06e5dc24b",
+      "counts": {
+        "train": 26107,
+        "validation": 2901,
+        "test": 3223
+      },
+      "split_seed": 8036221
+    }
+  },
+  "graph_measured": {
+    "vertices": 47464,
+    "unique_pairs": 45650,
+    "directed_nonself_edges": 91300,
+    "self_loops": 47464,
+    "weight": {
+      "min": 1.0,
+      "median": 1.0,
+      "max": 1.0
+    },
+    "sign": {
+      "unique": [
+        1.0
+      ]
+    }
+  },
+  "graph_matches_canonical": true,
+  "preprocessing": {
+    "rna": "normalize_total(target=train median nnz total, all genes) -> HVG subset -> log1p -> scale(max_value=10, ddof=1, train mean/sd) -> PCA(100, svd_solver=auto, random_state=0) fit on train",
+    "atac": "lsi(n_components=100, use_highly_variable=False, n_iter=15, random_state=0): Seurat TF-IDF with train IDF, l1, log1p(1e4 x), randomized SVD fit on train, projection X V^T / S, row standardization (ddof=1)",
+    "alt_dim": 100,
+    "fitted_on": "train",
+    "measured": {
+      "rna": {
+        "target_sum": 793.0,
+        "n_train": 26107,
+        "n_obs": 29008,
+        "n_vars": 21478,
+        "n_highly_variable": 2000,
+        "source": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/rna_prepared.h5ad",
+        "source_sha256": "2e776593b63941c2316681f486c8482311d436f3c844fba47b1c0f3112d68275",
+        "output": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/canonical_inputs/rna.h5ad"
+      },
+      "atac": {
+        "n_train": 26107,
+        "n_peaks_used": 340341,
+        "n_zero_idf": 1,
+        "n_obs": 29008,
+        "n_vars": 340341,
+        "n_highly_variable": 45464,
+        "source": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/atac_prepared.h5ad",
+        "source_sha256": "5bea1c9586a52886b775795e653e4eb01733b86a7e0056e459d200670b263c95",
+        "output": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/canonical_inputs/atac.h5ad"
+      }
+    }
+  },
+  "resolved_training_args": {
+    "init": {
+      "latent_dim": 50,
+      "h_depth": 2,
+      "h_dim": 256,
+      "dropout": 0.2,
+      "random_seed": 0,
+      "vertices": "sorted(graph.nodes) n=47464"
+    },
+    "compile": {
+      "lam_graph": 0.02,
+      "lam_align": 0.05,
+      "lr": 0.002,
+      "optim": "RMSprop (scglue default)"
+    },
+    "pretrain_fit": {
+      "neg_samples": 10,
+      "val_split": 0.1,
+      "data_batch_size": 128,
+      "align_burnin": "inf",
+      "safe_burnin": false,
+      "directory": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/checkpoint_canon_seed0/fit/pretrain"
+    },
+    "balance": {
+      "resolution": 1.0,
+      "cutoff": 0.5,
+      "power": 4.0,
+      "use_rep": "X_glue"
+    },
+    "finetune_fit": {
+      "neg_samples": 10,
+      "val_split": 0.1,
+      "data_batch_size": 128,
+      "directory": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/checkpoint_canon_seed0/fit/fine-tune"
+    },
+    "stages_run": [
+      "pretrain",
+      "balancing",
+      "fine-tune"
+    ],
+    "finetune_seed": 0,
+    "edge_weight_sign": "scglue 0.4.1 fit() has no edge_weight/edge_sign kwargs; it reads the 'weight'/'sign' edge attributes (same as run_GLUE's values)"
+  },
+  "training_log": {
+    "pretrain": {
+      "epochs_run": 27,
+      "early_stopping_epoch": 25,
+      "last_val_losses": "{'g_nll': 0.402, 'g_kl': 0.002, 'g_elbo': 0.404, 'x_rna_nll': 0.141, 'x_rna_kl': 0.006, 'x_rna_elbo': 0.147, 'x_atac_nll': 0.04, 'x_atac_kl': 0.0, 'x_atac_elbo': 0.041, 'dsc_loss': 0.693, 'vae_loss': 0.204, 'gen_loss': 0.169}"
+    },
+    "finetune": {
+      "epochs_run": 27,
+      "early_stopping_epoch": 25,
+      "last_val_losses": "{'g_nll': 0.401, 'g_kl': 0.002, 'g_elbo': 0.403, 'x_rna_nll': 0.141, 'x_rna_kl': 0.006, 'x_rna_elbo': 0.146, 'x_atac_nll': 0.04, 'x_atac_kl': 0.0, 'x_atac_elbo': 0.041, 'dsc_loss': 0.696, 'vae_loss': 0.203, 'gen_loss': 0.168}"
+    }
+  },
+  "run": {
+    "path": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/checkpoint_canon_seed0",
+    "git": {
+      "commit": "921b099a2a85607115365c24d8ad2dbf2d7d8fc7",
+      "branch": "exp/redundancy-certificate",
+      "dirty": false
+    },
+    "config_sha256": "5e7e31446ac9aef1f7878c76fbea33de6679fb708ffd433cee0df3a20d960a74"
+  },
+  "intentional_deviations": [
+    "Analysis-only interventions on the trained canonical checkpoint (no retraining): message_passing=False with R'=A_0 R (step 5a); per-edge gates g' with R'=A_g'^-1 A_0 R (step 5b); all-ones gate tensor attached for gradients (step 7); orthogonal rotation of latent means (step 8).",
+    "Step 6 (optional) continues training the canonical checkpoint for 2 epochs with fresh default optimizers for (A_0, R) and (I, A_0 R), on all training cells without val_split, no early stopping.",
+    "Unpaired training on the 26,107 training cells of both modalities with distinct obs_names (rna_*/atac_* model IDs from the Experiment J split file); no use_obs_names, no labels.",
+    "run_GLUE.py passes edge_weight='weight', edge_sign='sign' to fit(); scglue 0.4.1 (master) fit() has no such kwargs and reads exactly these edge attributes itself, so the call omits them (equivalent).",
+    "Library pins for scglue 0.4.1 compatibility (pandas<3, anndata 0.11.4, scanpy 1.11.5, zarr<3); no scglue source change besides the default-off GraphEncoder flags."
+  ],
+  "noncanonical_runs_kept_as_sensitivity": [
+    "checkpoint_gcn_seed0 and its certify/stationarity/rotation/dynamics runs: Experiment J inputs (RNA library size computed on HVGs only; custom LSI/PCA) and fit_SCGLUE (fine-tune seed+1)."
+  ],
+  "compliant": true
+}

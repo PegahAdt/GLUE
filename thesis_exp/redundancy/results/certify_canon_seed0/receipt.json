@@ -1,0 +1,36 @@
+{
+  "git": {
+    "commit": "921b099a2a85607115365c24d8ad2dbf2d7d8fc7",
+    "branch": "exp/redundancy-certificate",
+    "dirty": false
+  },
+  "config_sha256": "8f9225523a8f712d88fe4dfa339f6a360ab85a7fb92a367227f3beb8e9d9a942",
+  "config_path": "thesis_exp/redundancy/configs/certify_canon_seed0.json",
+  "seed": 0,
+  "start_time": "2026-12-14T17:23:18-07:00",
+  "end_time": "2026-12-14T17:24:57-07:00",
+  "hardware": {
+    "host": "fc30637",
+    "platform": "Linux-5.14.0-741.22.1.el9_9.x86_64-x86_64-AMD_EPYC_9655_96-Core_Processor-with-glibc2.37",
+    "python": "3.12.4",
+    "torch": "2.14.1",
+    "scglue": "0.4.1",
+    "cpus": "4",
+    "slurm_job_id": "10705073",
+    "cuda": false
+  },
+  "step3": {
+    "float32_rel": 4.982934456165822e-07,
+    "float64_rel": 7.218896721930076e-16,
+    "pass": true
+  },
+  "n_batches": 20,
+  "checkpoint": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/checkpoint_canon_seed0/final.dill",
+  "checkpoint_sha256": "4b593cfef8512b4d597a99c80477f14217a984aa582f062185c7caf822959d46",
+  "artifacts": {
+    "certificates": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/certify_canon_seed0/certificates.csv",
+    "invertibility": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/certify_canon_seed0/invertibility.csv",
+    "structure": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/certify_canon_seed0/graph_structure.json",
+    "losses": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/certify_canon_seed0/certificate_losses_per_batch.csv"
+  }
+}

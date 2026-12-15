@@ -1,0 +1,6 @@
+matrix,n,nnz,nullity,min_singular_value,max_cond2_nonsingular_component,n_vertices_in_singular_components,splu_ok,error,finite,min_abs_diag_U,max_abs_diag_U,onenorm_A,onenorm_Ainv,cond1_est
+A_0,47464,138764,85,7.850462293418876e-17,1612.7439470670033,170,False,Factor is exactly singular,False,,,,,
+all_0.5,47464,138764,84,7.359808400080192e-18,462.5797954879499,446,False,Factor is exactly singular,False,,,,,
+uniform_0.05_1_seed0,47464,138764,0,0.0004169770658827112,3038.209841630737,0,True,,True,0.001199052505502906,3.8547173177372764,90.13003775642842,4171.138774686327,375944.89524978126
+drop10pct_relationships_seed0,47464,138764,101,0.0,1378.415343554186,232,False,Factor is exactly singular,False,,,,,
+all_0_selfloops_only,47464,138764,0,0.06482037156820297,10.908712060388668,0,True,,True,0.06482037156820297,1.0,1.0,15.42724880785072,15.42724880785072

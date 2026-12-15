@@ -1,0 +1,40 @@
+{
+  "git": {
+    "commit": "a3916e461a9fa6ddda6c6c435de5357b819b3405",
+    "branch": "exp/redundancy-certificate",
+    "dirty": false
+  },
+  "config_sha256": "30a81c99e9e8d44da4e4dfd613c187c9d74e1d22c78800c69d9e211b5ad4bc8c",
+  "config_path": "thesis_exp/redundancy/configs/dynamics_seed0.json",
+  "seed": 0,
+  "start_time": "2026-12-14T16:22:55-07:00",
+  "end_time": "2026-12-14T16:29:31-07:00",
+  "hardware": {
+    "host": "fc30559",
+    "platform": "Linux-5.14.0-741.22.1.el9_9.x86_64-x86_64-AMD_EPYC_9655_96-Core_Processor-with-glibc2.37",
+    "python": "3.12.4",
+    "torch": "2.14.1",
+    "scglue": "0.4.1",
+    "cpus": "4",
+    "slurm_job_id": "10685424",
+    "cuda": false
+  },
+  "steps": 408,
+  "device": "cpu",
+  "final": {
+    "step": 408,
+    "loc_div_rel": 0.1489322888827439,
+    "loc_div_rms": 0.025845523704867986,
+    "A_move_rel": 0.13639648071287394,
+    "B_move_rel": 0.1519313430471819,
+    "A_gcn_vae_loss": 0.194037526845932,
+    "A_gcn_g_nll": 0.3994491696357727,
+    "B_no_mp_vae_loss": 0.1937442123889923,
+    "B_no_mp_g_nll": 0.39976683259010315
+  },
+  "checkpoint": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/checkpoint_gcn_seed0/final.dill",
+  "artifacts": {
+    "csv": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/dynamics_seed0/dynamics.csv",
+    "figure": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/dynamics_seed0/dynamics_loc_divergence.png"
+  }
+}

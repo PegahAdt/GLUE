@@ -1,0 +1,30 @@
+{
+  "data": {
+    "atac": "/scratch/paa40/gated_frozen_gate_training/inputs/shareseq_heldout/atac.h5ad",
+    "atac_prepared": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/atac_prepared.h5ad",
+    "graph": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/guidance.graphml.gz",
+    "rna": "/scratch/paa40/gated_frozen_gate_training/inputs/shareseq_heldout/rna.h5ad",
+    "rna_prepared": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/rna_prepared.h5ad"
+  },
+  "dataset": "shareseq_ma2020",
+  "expected": {
+    "atac_hvf": 45464,
+    "directed_nonself": 91300,
+    "rna_hvf": 2000,
+    "self_loops": 47464,
+    "unique_pairs": 45650,
+    "vertices": 47464
+  },
+  "label_key": "cell_type",
+  "out_root": "/scratch/paa40/glue_thesis_exp/redundancy/outputs",
+  "run_name": "checkpoint_gcn_seed0",
+  "seed": 0,
+  "split_counts": {
+    "test": 3223,
+    "train": 26107,
+    "validation": 2901
+  },
+  "split_file": "thesis_exp/redundancy/split_shareseq.csv.gz",
+  "split_source": "/scratch/paa40/gated_frozen_gate_training/inputs/shareseq_heldout/evaluation_only/cells.csv.gz",
+  "train": {}
+}

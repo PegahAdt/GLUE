@@ -1,0 +1,67 @@
+{
+  "rotated_keep_sd": {
+    "g_nll_at_mean": {
+      "max_abs_diff": 1.1102230246251565e-16,
+      "max_rel_diff": 2.7469436819727424e-16,
+      "mean_diff": -5.551115123125783e-18
+    },
+    "g_kl": {
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "mean_diff": 0.0
+    },
+    "x_rna_nll_at_mean": {
+      "max_abs_diff": 2.7755575615628914e-17,
+      "max_rel_diff": 2.0201743531179517e-16,
+      "mean_diff": -6.938893903907229e-19
+    },
+    "x_rna_kl": {
+      "max_abs_diff": 1.734723475976807e-18,
+      "max_rel_diff": 3.0171857549257664e-16,
+      "mean_diff": 4.336808689942018e-20
+    },
+    "x_atac_nll_at_mean": {
+      "max_abs_diff": 6.938893903907228e-18,
+      "max_rel_diff": 1.8603268772680813e-16,
+      "mean_diff": 0.0
+    },
+    "x_atac_kl": {
+      "max_abs_diff": 5.421010862427522e-20,
+      "max_rel_diff": 2.19287897664888e-16,
+      "mean_diff": 8.131516293641283e-21
+    }
+  },
+  "rotated_diag_projected_sd": {
+    "g_nll_at_mean": {
+      "max_abs_diff": 1.1102230246251565e-16,
+      "max_rel_diff": 2.7469436819727424e-16,
+      "mean_diff": -5.551115123125783e-18
+    },
+    "g_kl": {
+      "max_abs_diff": 0.0004228272227260355,
+      "max_rel_diff": 0.17853731369227738,
+      "mean_diff": -0.00042282722272603555
+    },
+    "x_rna_nll_at_mean": {
+      "max_abs_diff": 2.7755575615628914e-17,
+      "max_rel_diff": 2.0201743531179517e-16,
+      "mean_diff": -6.938893903907229e-19
+    },
+    "x_rna_kl": {
+      "max_abs_diff": 0.002320590588265536,
+      "max_rel_diff": 0.3816550674423678,
+      "mean_diff": -0.0020906520025459558
+    },
+    "x_atac_nll_at_mean": {
+      "max_abs_diff": 6.938893903907228e-18,
+      "max_rel_diff": 1.8603268772680813e-16,
+      "mean_diff": 0.0
+    },
+    "x_atac_kl": {
+      "max_abs_diff": 7.656515449012643e-05,
+      "max_rel_diff": 0.30313028693995575,
+      "mean_diff": -6.858125000001562e-05
+    }
+  },
+  "orthogonality_error": 8.881784197001252e-16
+}

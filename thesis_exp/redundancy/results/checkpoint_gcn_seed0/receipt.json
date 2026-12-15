@@ -1,0 +1,71 @@
+{
+  "git": {
+    "commit": "a3916e461a9fa6ddda6c6c435de5357b819b3405",
+    "branch": "exp/redundancy-certificate",
+    "dirty": false
+  },
+  "config_sha256": "749fc754759989088962a200ca4a1556847fce65b39c850a012a4e0613e88de9",
+  "config_path": "thesis_exp/redundancy/configs/train_seed0.json",
+  "seed": 0,
+  "start_time": "2026-12-14T16:25:33-07:00",
+  "end_time": "2026-12-14T16:26:15-07:00",
+  "hardware": {
+    "host": "fc30562",
+    "platform": "Linux-5.14.0-741.22.1.el9_9.x86_64-x86_64-AMD_EPYC_9655_96-Core_Processor-with-glibc2.37",
+    "python": "3.12.4",
+    "torch": "2.14.1",
+    "scglue": "0.4.1",
+    "cpus": "4",
+    "slurm_job_id": "10694206",
+    "cuda": false
+  },
+  "n_train_cells": {
+    "rna": 26107,
+    "atac": 26107
+  },
+  "inputs": {
+    "vertices": 47464,
+    "self_loops": 47464,
+    "directed_nonself": 91300,
+    "unique_pairs": 45650,
+    "rna_hvf": 2000,
+    "atac_hvf": 45464
+  },
+  "split_sha256": "dd35071600609a02c40306b93315e920ae13acad35f056b564f68da06e5dc24b",
+  "model_init_defaults": {
+    "latent_dim": 50,
+    "h_depth": 2,
+    "h_dim": 256,
+    "dropout": 0.2,
+    "shared_batches": false
+  },
+  "latent_dim_used": 50,
+  "training_log": {
+    "pretrain": {
+      "epochs_run": 27,
+      "early_stopping_epoch": 25,
+      "last_val_losses": "{'g_nll': 0.401, 'g_kl': 0.002, 'g_elbo': 0.403, 'x_rna_nll': 0.141, 'x_rna_kl': 0.006, 'x_rna_elbo': 0.147, 'x_atac_nll': 0.04, 'x_atac_kl': 0.0, 'x_atac_elbo': 0.041, 'dsc_loss': 0.693, 'vae_loss': 0.204, 'gen_loss': 0.169}"
+    },
+    "finetune": {
+      "epochs_run": 38,
+      "early_stopping_epoch": 32,
+      "last_val_losses": "{'g_nll': 0.4, 'g_kl': 0.002, 'g_elbo': 0.402, 'x_rna_nll': 0.139, 'x_rna_kl': 0.006, 'x_rna_elbo': 0.145, 'x_atac_nll': 0.041, 'x_atac_kl': 0.0, 'x_atac_elbo': 0.041, 'dsc_loss': 0.695, 'vae_loss': 0.202, 'gen_loss': 0.167}"
+    }
+  },
+  "validation_metrics": {
+    "n_cells_per_modality": 2901,
+    "MAP": 0.7510739898520671,
+    "NMI": 0.6238440788844362,
+    "cell_type_ASW": 0.5541090667247772,
+    "omics_ASW": 0.8845821619033813,
+    "graph_connectivity": 0.9417124952444434,
+    "FOSCTTM": 0.05788385443049331,
+    "neighbor_conservation": 0.3891470069266108,
+    "SAS": 0.4435688050493885
+  },
+  "artifacts": {
+    "checkpoint": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/checkpoint_gcn_seed0/final.dill",
+    "checkpoint_sha256": "9b91d13b100df594797ec81991d7e835321d9460c9c36ff2fb7c6743cfddf953",
+    "log": "/scratch/paa40/glue_thesis_exp/redundancy/outputs/checkpoint_gcn_seed0/scglue.log"
+  }
+}

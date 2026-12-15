@@ -1,0 +1,67 @@
+{
+  "rotated_keep_sd": {
+    "g_nll_at_mean": {
+      "max_abs_diff": 1.1102230246251565e-16,
+      "max_rel_diff": 2.7461955147461537e-16,
+      "mean_diff": -5.551115123125783e-18
+    },
+    "g_kl": {
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "mean_diff": 0.0
+    },
+    "x_rna_nll_at_mean": {
+      "max_abs_diff": 2.7755575615628914e-17,
+      "max_rel_diff": 2.109268292120922e-16,
+      "mean_diff": -1.3877787807814458e-18
+    },
+    "x_rna_kl": {
+      "max_abs_diff": 1.734723475976807e-18,
+      "max_rel_diff": 3.1744631658563126e-16,
+      "mean_diff": 2.168404344971009e-19
+    },
+    "x_atac_nll_at_mean": {
+      "max_abs_diff": 1.3877787807814457e-17,
+      "max_rel_diff": 3.421628874935342e-16,
+      "mean_diff": -1.0408340855860842e-18
+    },
+    "x_atac_kl": {
+      "max_abs_diff": 8.131516293641283e-20,
+      "max_rel_diff": 3.409695197439452e-16,
+      "mean_diff": 6.776263578034403e-21
+    }
+  },
+  "rotated_diag_projected_sd": {
+    "g_nll_at_mean": {
+      "max_abs_diff": 1.1102230246251565e-16,
+      "max_rel_diff": 2.7461955147461537e-16,
+      "mean_diff": -5.551115123125783e-18
+    },
+    "g_kl": {
+      "max_abs_diff": 0.0004082853973118334,
+      "max_rel_diff": 0.17473527424515256,
+      "mean_diff": -0.0004082853973118333
+    },
+    "x_rna_nll_at_mean": {
+      "max_abs_diff": 2.7755575615628914e-17,
+      "max_rel_diff": 2.109268292120922e-16,
+      "mean_diff": -1.3877787807814458e-18
+    },
+    "x_rna_kl": {
+      "max_abs_diff": 0.0023719240338843724,
+      "max_rel_diff": 0.40299588393316027,
+      "mean_diff": -0.002122669419765972
+    },
+    "x_atac_nll_at_mean": {
+      "max_abs_diff": 1.3877787807814457e-17,
+      "max_rel_diff": 3.421628874935342e-16,
+      "mean_diff": -1.0408340855860842e-18
+    },
+    "x_atac_kl": {
+      "max_abs_diff": 7.472663877962021e-05,
+      "max_rel_diff": 0.3038029549933357,
+      "mean_diff": -6.779335188535078e-05
+    }
+  },
+  "orthogonality_error": 8.881784197001252e-16
+}
