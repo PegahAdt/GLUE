@@ -104,6 +104,8 @@ def main():
                   "counts": {"train": 7801, "val": 866, "test": 964}, "test_cells_evaluated": False},
     }
 
+    out["cells"]["rna_counts_verification"] = common.load_json(common.HERE / "counts_verification.json")
+
     # ---- preprocessing and training: one real run
     cfg = json.load(open(a.run / "resolved_config.json"))
     rec = json.load(open(a.run / "receipt.json"))

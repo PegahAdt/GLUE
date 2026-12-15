@@ -126,6 +126,27 @@
     "test": 964
    },
    "test_cells_evaluated": false
+  },
+  "rna_counts_verification": {
+   "statement": "counts verified: cell-by-cell equality with the glue-ready layers['counts'] (agent) + integer and per-cell-total check (run by Pegah, output above)",
+   "matrix_used": "X of the loaded RNA file (model counts and preprocessing input); the glue-ready file's scaled X was never used",
+   "pegah_check_output": {
+    "tool": "h5py",
+    "shape_cells_genes": [
+     9631,
+     29095
+    ],
+    "dtype": "float32",
+    "min_stored_value": 1.0,
+    "all_whole_numbers": true,
+    "per_cell_total_min_median_max": [
+     1006,
+     3712,
+     22586
+    ],
+    "note": "sparse: only non-zeros stored"
+   },
+   "outcome": "canonical; no rerun"
   }
  },
  "preprocessing": {
