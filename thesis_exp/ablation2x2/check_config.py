@@ -11,6 +11,8 @@ import pathlib
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from summarize import restored_epoch  # noqa: E402
 
 CANONICAL = dict(
     init_kws=dict(latent_dim=50, h_depth=2, h_dim=256, dropout=0.2),
@@ -117,6 +119,8 @@ def main():
         if ra["random_seed"]["pretrain"] != ra["random_seed"]["finetune"]:
             problems.append(f"{rd.name}: fine-tune seed differs from pretrain seed")
         stages = rec.get("stages", {})
+        for s, info in stages.items():  # from disk: receipts of commit baead07 hold pretrain's epoch for both
+            info["restored_checkpoint_epoch"] = restored_epoch(rd / "train" / s)
         both = {"pretrain", "fine-tune"} <= set(stages)
         bal = all(v["n_nonfinite"] == 0 for v in rec.get("balancing_weight", {}).values())
         dsc = all(c.get("use_dsc_weight") == "balancing_weight" for c in ra["dataset_config"].values())

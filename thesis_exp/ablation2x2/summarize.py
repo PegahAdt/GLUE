@@ -19,6 +19,15 @@ METRICS = ["foscttm", "mean_average_precision", "normalized_mutual_info", "avg_s
            "seurat_alignment_score", "probe_nll_pos", "probe_nll_neg", "probe_nll_balanced", "probe_auroc"]
 
 
+def restored_epoch(stage_dir):
+    r"""
+    Epoch restored by EarlyStopping = latest checkpoint kept in the stage's directory. Read from disk because
+    receipts written at commit baead07 store pretrain's epoch for the fine-tune stage (logging bug, see report).
+    """
+    ck = [int(p.stem.split("_")[1]) for p in stage_dir.glob("checkpoint_*.pt")]
+    return max(ck) if ck else None
+
+
 def collect(runs_dir):
     rows = []
     for rdir in sorted(p for p in runs_dir.iterdir() if p.is_dir()):
@@ -33,10 +42,10 @@ def collect(runs_dir):
                    failure=rec.get("failure"), commit=rec["git"]["commit"][:10], dirty=rec["git"]["dirty"],
                    config_sha256=rec["config_sha256"][:12], fit_seconds=rec.get("fit_seconds"),
                    gpu=rec.get("hardware", {}).get("gpu"), epochs_run=rec.get("epochs_run"),
-                   early_stopping_epoch=rec.get("early_stopping_epoch"))
+                   early_stopping_epoch=restored_epoch(rdir / "train" / "fine-tune"))
         for s, info in (rec.get("stages") or {}).items():
             row[f"{s}_epochs_run"] = info.get("epochs_run")
-            row[f"{s}_restored_epoch"] = info.get("restored_checkpoint_epoch")
+            row[f"{s}_restored_epoch"] = restored_epoch(rdir / "train" / s)
         if met_p.exists():
             met = json.loads(met_p.read_text())
             row.update({k: met.get(k) for k in METRICS})

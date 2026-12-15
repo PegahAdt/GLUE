@@ -133,6 +133,12 @@ class AutoCapture(logging.Handler):
             self.settings.append([m.group(1), m.group(2)])
 
 
+def restored_epoch(stage_dir):
+    r"""Epoch of the checkpoint EarlyStopping restored (the latest one kept), or None."""
+    ck = [int(p.stem.split("_")[1]) for p in pathlib.Path(stage_dir).glob("checkpoint_*.pt")]
+    return max(ck) if ck else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("config", type=pathlib.Path)
@@ -290,8 +296,10 @@ def main():
     for s, g in epochs.groupby("stage", sort=False):
         stage_summary[s] = dict(epochs_run=int(g.epoch.max()), final_lr=float(g.lr.iloc[-1]),
                                 best_val_vae_loss_epoch=int(g.loc[g.val_vae_loss.idxmin(), "epoch"]))
-    for s, r in zip(["pretrain", "fine-tune"], cap.restored):
-        stage_summary.setdefault(s, {})["restored_checkpoint_epoch"] = r
+    # scglue logs "Restoring checkpoint" more than once per stage (COMPLETED and TERMINATE handlers), so the
+    # restored epoch is read from each stage's own directory (EarlyStopping restores the latest checkpoint).
+    for s in ("pretrain", "fine-tune"):
+        stage_summary.setdefault(s, {})["restored_checkpoint_epoch"] = restored_epoch(out / "train" / s)
     metrics_out = dict(run_id=cfg["run_id"], dataset=cfg["dataset"], setting=cfg["setting"],
                        condition=cfg["condition"], seed=cfg["seed"], **metrics)
     (out / "metrics.json").write_text(json.dumps(metrics_out, indent=2))

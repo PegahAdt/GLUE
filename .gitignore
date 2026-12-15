@@ -72,3 +72,4 @@ events.out.tfevents*
 !thesis_exp/ablation2x2/*.json
 !thesis_exp/ablation2x2/configs/*.json
 !docs/thesis_exp/*.csv
+!docs/thesis_exp/figures/ablation2x2_*.png

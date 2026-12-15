@@ -203,8 +203,8 @@
   },
   "runs": [
     {
-      "run": "smoke_pbmc_S1_C1_seed0",
-      "commit": "89c4b9e2576435d3b11abd6265314de83d166509",
+      "run": "pbmc_S1_C1_seed0",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
       "dirty": false,
       "resolved_args": {
         "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
@@ -238,15 +238,13 @@
           "neg_samples": 10,
           "val_split": 0.1,
           "data_batch_size": 128,
-          "max_epochs": 3,
           "align_burnin": "inf",
           "safe_burnin": false
         },
         "finetune_fit": {
           "neg_samples": 10,
           "val_split": 0.1,
-          "data_batch_size": 128,
-          "max_epochs": 3
+          "data_batch_size": 128
         },
         "auto_resolved": [
           [
@@ -254,12 +252,16 @@
             "14504"
           ],
           [
+            "max_epochs",
+            "219"
+          ],
+          [
             "patience",
-            "72"
+            "19"
           ],
           [
             "reduce_lr_patience",
-            "36"
+            "10"
           ],
           [
             "graph_batch_size",
@@ -267,15 +269,19 @@
           ],
           [
             "align_burnin",
-            "143"
+            "37"
+          ],
+          [
+            "max_epochs",
+            "219"
           ],
           [
             "patience",
-            "72"
+            "19"
           ],
           [
             "reduce_lr_patience",
-            "36"
+            "10"
           ]
         ],
         "balance_kws": {
@@ -312,35 +318,37 @@
       },
       "stages": {
         "pretrain": {
-          "epochs_run": 3,
-          "final_lr": 0.002,
-          "best_val_vae_loss_epoch": 3
+          "epochs_run": 58,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 39,
+          "restored_checkpoint_epoch": 58
         },
         "fine-tune": {
-          "epochs_run": 3,
-          "final_lr": 0.002,
-          "best_val_vae_loss_epoch": 3
+          "epochs_run": 122,
+          "final_lr": 2.0000000000000007e-08,
+          "best_val_vae_loss_epoch": 103,
+          "restored_checkpoint_epoch": 103
         }
       },
       "balancing_weight": {
         "rna": {
-          "min": 0.0,
-          "max": 8.135697418592367,
+          "min": 0.585356765928823,
+          "max": 14.66113749126599,
           "n_nonfinite": 0
         },
         "atac": {
-          "min": 0.6613555867963953,
-          "max": 2.1424291961640205,
+          "min": 0.38816131242600604,
+          "max": 15.56133230384901,
           "n_nonfinite": 0
         }
       },
       "both_stages_ran": true,
       "balancing_ran": true,
-      "smoke": true
+      "smoke": false
     },
     {
-      "run": "smoke_shareseq_S1_C1_seed0",
-      "commit": "89c4b9e2576435d3b11abd6265314de83d166509",
+      "run": "pbmc_S1_C1_seed1",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
       "dirty": false,
       "resolved_args": {
         "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
@@ -349,7 +357,7 @@
           "h_depth": 2,
           "h_dim": 256,
           "dropout": 0.2,
-          "random_seed": 0,
+          "random_seed": 1,
           "message_passing": true
         },
         "compile_kws": {
@@ -374,44 +382,338 @@
           "neg_samples": 10,
           "val_split": 0.1,
           "data_batch_size": 128,
-          "max_epochs": 3,
           "align_burnin": "inf",
           "safe_burnin": false
         },
         "finetune_fit": {
           "neg_samples": 10,
           "val_split": 0.1,
-          "data_batch_size": 128,
-          "max_epochs": 3
+          "data_batch_size": 128
         },
         "auto_resolved": [
           [
             "graph_batch_size",
-            "47701"
+            "14504"
+          ],
+          [
+            "max_epochs",
+            "219"
           ],
           [
             "patience",
-            "72"
+            "19"
           ],
           [
             "reduce_lr_patience",
-            "36"
+            "10"
           ],
           [
             "graph_batch_size",
-            "47701"
+            "14504"
           ],
           [
             "align_burnin",
-            "143"
+            "37"
+          ],
+          [
+            "max_epochs",
+            "219"
           ],
           [
             "patience",
-            "72"
+            "19"
           ],
           [
             "reduce_lr_patience",
-            "36"
+            "10"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 1,
+          "finetune": 1
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 90,
+          "final_lr": 2.0000000000000004e-07,
+          "best_val_vae_loss_epoch": 37,
+          "restored_checkpoint_epoch": 75
+        },
+        "fine-tune": {
+          "epochs_run": 90,
+          "final_lr": 2.0000000000000003e-06,
+          "best_val_vae_loss_epoch": 37,
+          "restored_checkpoint_epoch": 75
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.5551461165997312,
+          "max": 12.399487957812674,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.34582572064163,
+          "max": 13.713880494612056,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "pbmc_S1_C1_seed2",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 2,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "max_epochs",
+            "219"
+          ],
+          [
+            "patience",
+            "19"
+          ],
+          [
+            "reduce_lr_patience",
+            "10"
+          ],
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "align_burnin",
+            "37"
+          ],
+          [
+            "max_epochs",
+            "219"
+          ],
+          [
+            "patience",
+            "19"
+          ],
+          [
+            "reduce_lr_patience",
+            "10"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 2,
+          "finetune": 2
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 105,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 86,
+          "restored_checkpoint_epoch": 86
+        },
+        "fine-tune": {
+          "epochs_run": 105,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 86,
+          "restored_checkpoint_epoch": 86
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.5677356016035112,
+          "max": 23.309358169210565,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.3811571089965802,
+          "max": 21.368867379268693,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "pbmc_S1_C2_seed0",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 0,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "max_epochs",
+            "219"
+          ],
+          [
+            "patience",
+            "19"
+          ],
+          [
+            "reduce_lr_patience",
+            "10"
+          ],
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "align_burnin",
+            "37"
+          ],
+          [
+            "max_epochs",
+            "219"
+          ],
+          [
+            "patience",
+            "19"
+          ],
+          [
+            "reduce_lr_patience",
+            "10"
           ]
         ],
         "balance_kws": {
@@ -448,35 +750,757 @@
       },
       "stages": {
         "pretrain": {
-          "epochs_run": 3,
-          "final_lr": 0.002,
-          "best_val_vae_loss_epoch": 3
+          "epochs_run": 58,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 39,
+          "restored_checkpoint_epoch": 58
         },
         "fine-tune": {
-          "epochs_run": 3,
-          "final_lr": 0.002,
-          "best_val_vae_loss_epoch": 3
+          "epochs_run": 122,
+          "final_lr": 2.000000000000001e-09,
+          "best_val_vae_loss_epoch": 9,
+          "restored_checkpoint_epoch": 103
         }
       },
       "balancing_weight": {
         "rna": {
-          "min": 0.0,
-          "max": 3.072696374221482,
+          "min": 0.397766392230841,
+          "max": 7.699660865136697,
           "n_nonfinite": 0
         },
         "atac": {
-          "min": 0.14538972753653928,
-          "max": 2.241502007568176,
+          "min": 0.20662017202933303,
+          "max": 9.56038022114031,
           "n_nonfinite": 0
         }
       },
       "both_stages_ran": true,
       "balancing_ran": true,
-      "smoke": true
+      "smoke": false
     },
     {
-      "run": "smoke_shareseq_S2_C4_seed0",
-      "commit": "89c4b9e2576435d3b11abd6265314de83d166509",
+      "run": "pbmc_S1_C2_seed1",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 1,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "max_epochs",
+            "219"
+          ],
+          [
+            "patience",
+            "19"
+          ],
+          [
+            "reduce_lr_patience",
+            "10"
+          ],
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "align_burnin",
+            "37"
+          ],
+          [
+            "max_epochs",
+            "219"
+          ],
+          [
+            "patience",
+            "19"
+          ],
+          [
+            "reduce_lr_patience",
+            "10"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 1,
+          "finetune": 1
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 90,
+          "final_lr": 2.0000000000000004e-07,
+          "best_val_vae_loss_epoch": 37,
+          "restored_checkpoint_epoch": 75
+        },
+        "fine-tune": {
+          "epochs_run": 90,
+          "final_lr": 2.0000000000000004e-07,
+          "best_val_vae_loss_epoch": 37,
+          "restored_checkpoint_epoch": 75
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.0,
+          "max": 4.692782210840034,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.45901386759902374,
+          "max": 5.468511538407614,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "pbmc_S1_C2_seed2",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 2,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "max_epochs",
+            "219"
+          ],
+          [
+            "patience",
+            "19"
+          ],
+          [
+            "reduce_lr_patience",
+            "10"
+          ],
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "align_burnin",
+            "37"
+          ],
+          [
+            "max_epochs",
+            "219"
+          ],
+          [
+            "patience",
+            "19"
+          ],
+          [
+            "reduce_lr_patience",
+            "10"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 2,
+          "finetune": 2
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 105,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 86,
+          "restored_checkpoint_epoch": 86
+        },
+        "fine-tune": {
+          "epochs_run": 105,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 86,
+          "restored_checkpoint_epoch": 86
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.379567689640917,
+          "max": 4.558845260495368,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.31100689617885735,
+          "max": 9.965576656626558,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "pbmc_S1_C3_seed0",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 0,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 0.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 0.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "max_epochs",
+            "219"
+          ],
+          [
+            "patience",
+            "19"
+          ],
+          [
+            "reduce_lr_patience",
+            "10"
+          ],
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "align_burnin",
+            "37"
+          ],
+          [
+            "max_epochs",
+            "219"
+          ],
+          [
+            "patience",
+            "19"
+          ],
+          [
+            "reduce_lr_patience",
+            "10"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 0,
+          "finetune": 0
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 58,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 39,
+          "restored_checkpoint_epoch": 58
+        },
+        "fine-tune": {
+          "epochs_run": 122,
+          "final_lr": 2.0000000000000007e-08,
+          "best_val_vae_loss_epoch": 103,
+          "restored_checkpoint_epoch": 103
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.5175152754063561,
+          "max": 18.79181570289088,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.419916668719644,
+          "max": 19.826796068749296,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "pbmc_S1_C3_seed1",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 1,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 0.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 0.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "max_epochs",
+            "219"
+          ],
+          [
+            "patience",
+            "19"
+          ],
+          [
+            "reduce_lr_patience",
+            "10"
+          ],
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "align_burnin",
+            "37"
+          ],
+          [
+            "max_epochs",
+            "219"
+          ],
+          [
+            "patience",
+            "19"
+          ],
+          [
+            "reduce_lr_patience",
+            "10"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 1,
+          "finetune": 1
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 90,
+          "final_lr": 2.0000000000000004e-07,
+          "best_val_vae_loss_epoch": 37,
+          "restored_checkpoint_epoch": 75
+        },
+        "fine-tune": {
+          "epochs_run": 90,
+          "final_lr": 2.0000000000000003e-06,
+          "best_val_vae_loss_epoch": 37,
+          "restored_checkpoint_epoch": 75
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.5536923020891755,
+          "max": 10.654151907515661,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.48536956947156673,
+          "max": 15.47829556666569,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "pbmc_S1_C3_seed2",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 2,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 0.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 0.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "max_epochs",
+            "219"
+          ],
+          [
+            "patience",
+            "19"
+          ],
+          [
+            "reduce_lr_patience",
+            "10"
+          ],
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "align_burnin",
+            "37"
+          ],
+          [
+            "max_epochs",
+            "219"
+          ],
+          [
+            "patience",
+            "19"
+          ],
+          [
+            "reduce_lr_patience",
+            "10"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 2,
+          "finetune": 2
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 105,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 86,
+          "restored_checkpoint_epoch": 86
+        },
+        "fine-tune": {
+          "epochs_run": 105,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 86,
+          "restored_checkpoint_epoch": 86
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.5372254101463376,
+          "max": 28.494749122019524,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.0,
+          "max": 28.494749122019517,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "pbmc_S1_C4_seed0",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
       "dirty": false,
       "resolved_args": {
         "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
@@ -510,44 +1534,50 @@
           "neg_samples": 10,
           "val_split": 0.1,
           "data_batch_size": 128,
-          "max_epochs": 3,
           "align_burnin": "inf",
           "safe_burnin": false
         },
         "finetune_fit": {
           "neg_samples": 10,
           "val_split": 0.1,
-          "data_batch_size": 128,
-          "max_epochs": 3
+          "data_batch_size": 128
         },
         "auto_resolved": [
           [
             "graph_batch_size",
-            "47701"
+            "14504"
+          ],
+          [
+            "max_epochs",
+            "219"
           ],
           [
             "patience",
-            "72"
+            "19"
           ],
           [
             "reduce_lr_patience",
-            "36"
+            "10"
           ],
           [
             "graph_batch_size",
-            "47701"
+            "14504"
           ],
           [
             "align_burnin",
-            "143"
+            "37"
+          ],
+          [
+            "max_epochs",
+            "219"
           ],
           [
             "patience",
-            "72"
+            "19"
           ],
           [
             "reduce_lr_patience",
-            "36"
+            "10"
           ]
         ],
         "balance_kws": {
@@ -584,31 +1614,5505 @@
       },
       "stages": {
         "pretrain": {
-          "epochs_run": 3,
-          "final_lr": 0.002,
-          "best_val_vae_loss_epoch": 3
+          "epochs_run": 58,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 39,
+          "restored_checkpoint_epoch": 58
         },
         "fine-tune": {
-          "epochs_run": 3,
-          "final_lr": 0.002,
-          "best_val_vae_loss_epoch": 3
+          "epochs_run": 122,
+          "final_lr": 2.000000000000001e-09,
+          "best_val_vae_loss_epoch": 9,
+          "restored_checkpoint_epoch": 103
         }
       },
       "balancing_weight": {
         "rna": {
-          "min": 0.0,
-          "max": 3.2965145950567147,
+          "min": 0.5491908044210714,
+          "max": 4.347830778322839,
           "n_nonfinite": 0
         },
         "atac": {
-          "min": 0.19566361720319086,
-          "max": 34.321744153076,
+          "min": 0.43391234891242436,
+          "max": 14.866619662221334,
           "n_nonfinite": 0
         }
       },
       "both_stages_ran": true,
       "balancing_ran": true,
-      "smoke": true
+      "smoke": false
+    },
+    {
+      "run": "pbmc_S1_C4_seed1",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 1,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 0.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 0.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "max_epochs",
+            "219"
+          ],
+          [
+            "patience",
+            "19"
+          ],
+          [
+            "reduce_lr_patience",
+            "10"
+          ],
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "align_burnin",
+            "37"
+          ],
+          [
+            "max_epochs",
+            "219"
+          ],
+          [
+            "patience",
+            "19"
+          ],
+          [
+            "reduce_lr_patience",
+            "10"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 1,
+          "finetune": 1
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 90,
+          "final_lr": 2.0000000000000004e-07,
+          "best_val_vae_loss_epoch": 37,
+          "restored_checkpoint_epoch": 75
+        },
+        "fine-tune": {
+          "epochs_run": 90,
+          "final_lr": 2.0000000000000003e-06,
+          "best_val_vae_loss_epoch": 37,
+          "restored_checkpoint_epoch": 75
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.47368819603258266,
+          "max": 4.48203081540161,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.4077930198145655,
+          "max": 16.622869138267426,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "pbmc_S1_C4_seed2",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 2,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 0.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 0.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "max_epochs",
+            "219"
+          ],
+          [
+            "patience",
+            "19"
+          ],
+          [
+            "reduce_lr_patience",
+            "10"
+          ],
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "align_burnin",
+            "37"
+          ],
+          [
+            "max_epochs",
+            "219"
+          ],
+          [
+            "patience",
+            "19"
+          ],
+          [
+            "reduce_lr_patience",
+            "10"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 2,
+          "finetune": 2
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 81,
+          "final_lr": 2.0000000000000003e-06,
+          "best_val_vae_loss_epoch": 62,
+          "restored_checkpoint_epoch": 81
+        },
+        "fine-tune": {
+          "epochs_run": 105,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 86,
+          "restored_checkpoint_epoch": 86
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.37707444626276604,
+          "max": 23.105152407933236,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.3806295677314656,
+          "max": 27.596544448293574,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S1_C1_seed0",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 0,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "11"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 0,
+          "finetune": 0
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 27,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 21,
+          "restored_checkpoint_epoch": 25
+        },
+        "fine-tune": {
+          "epochs_run": 27,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 21,
+          "restored_checkpoint_epoch": 25
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.4364755484984614,
+          "max": 5.755209031109605,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.4360358539330031,
+          "max": 5.176472927422607,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S1_C1_seed1",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 1,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "11"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 1,
+          "finetune": 1
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 38,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 32,
+          "restored_checkpoint_epoch": 32
+        },
+        "fine-tune": {
+          "epochs_run": 38,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 32,
+          "restored_checkpoint_epoch": 32
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.39890600700327977,
+          "max": 6.134181887129701,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.3742376113967421,
+          "max": 5.990692252343042,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S1_C1_seed2",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 2,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "11"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 2,
+          "finetune": 2
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 24,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 18,
+          "restored_checkpoint_epoch": 22
+        },
+        "fine-tune": {
+          "epochs_run": 24,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 18,
+          "restored_checkpoint_epoch": 22
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.45806016302373953,
+          "max": 5.282837043086969,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.38308940689551063,
+          "max": 5.224463153108108,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S1_C2_seed0",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 0,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "11"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 0,
+          "finetune": 0
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 27,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 21,
+          "restored_checkpoint_epoch": 25
+        },
+        "fine-tune": {
+          "epochs_run": 27,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 21,
+          "restored_checkpoint_epoch": 25
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.42241171988558923,
+          "max": 5.269348779587957,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.3922720959593253,
+          "max": 5.015404260089741,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S1_C2_seed1",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 1,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "11"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 1,
+          "finetune": 1
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 38,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 32,
+          "restored_checkpoint_epoch": 32
+        },
+        "fine-tune": {
+          "epochs_run": 38,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 32,
+          "restored_checkpoint_epoch": 32
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.3507595807894263,
+          "max": 4.658276128010105,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.3211570200882919,
+          "max": 5.285686726347027,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S1_C2_seed2",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 2,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "11"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 2,
+          "finetune": 2
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 24,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 18,
+          "restored_checkpoint_epoch": 22
+        },
+        "fine-tune": {
+          "epochs_run": 24,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 18,
+          "restored_checkpoint_epoch": 22
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.5039948109795552,
+          "max": 5.00103059868498,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.5069644776917259,
+          "max": 5.3642487919471975,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S1_C3_seed0",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 0,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 0.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 0.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "11"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 0,
+          "finetune": 0
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 27,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 21,
+          "restored_checkpoint_epoch": 25
+        },
+        "fine-tune": {
+          "epochs_run": 27,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 21,
+          "restored_checkpoint_epoch": 25
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.44362726597589647,
+          "max": 6.601932695586245,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.37560379126410365,
+          "max": 5.570380711900895,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S1_C3_seed1",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 1,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 0.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 0.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "11"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 1,
+          "finetune": 1
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 38,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 32,
+          "restored_checkpoint_epoch": 32
+        },
+        "fine-tune": {
+          "epochs_run": 38,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 32,
+          "restored_checkpoint_epoch": 32
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.28464350921225773,
+          "max": 7.009823843122783,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.49680247912802095,
+          "max": 5.976797171504687,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S1_C3_seed2",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 2,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 0.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 0.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "11"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 2,
+          "finetune": 2
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 24,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 18,
+          "restored_checkpoint_epoch": 22
+        },
+        "fine-tune": {
+          "epochs_run": 24,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 18,
+          "restored_checkpoint_epoch": 22
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.26350449122031133,
+          "max": 6.957944567658357,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.45484050277358273,
+          "max": 5.822700980303572,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S1_C4_seed0",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 0,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 0.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 0.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "11"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 0,
+          "finetune": 0
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 27,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 21,
+          "restored_checkpoint_epoch": 25
+        },
+        "fine-tune": {
+          "epochs_run": 27,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 21,
+          "restored_checkpoint_epoch": 25
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.0,
+          "max": 4.597446666743848,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.22670284302637303,
+          "max": 5.456593166967204,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S1_C4_seed1",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 1,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 0.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 0.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "11"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 1,
+          "finetune": 1
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 38,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 32,
+          "restored_checkpoint_epoch": 32
+        },
+        "fine-tune": {
+          "epochs_run": 38,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 32,
+          "restored_checkpoint_epoch": 32
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.3690443400936009,
+          "max": 3.043000206882494,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.5387501972418953,
+          "max": 3.9964940818287378,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S1_C4_seed2",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 2,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 0.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 0.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "11"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 2,
+          "finetune": 2
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 24,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 18,
+          "restored_checkpoint_epoch": 22
+        },
+        "fine-tune": {
+          "epochs_run": 24,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 18,
+          "restored_checkpoint_epoch": 22
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.4514471266965332,
+          "max": 4.360586543670798,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.13344181056753393,
+          "max": 7.00366582282282,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S1_C5_seed0",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 0,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "11"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 0,
+          "finetune": 0
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 35,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 29,
+          "restored_checkpoint_epoch": 35
+        },
+        "fine-tune": {
+          "epochs_run": 27,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 21,
+          "restored_checkpoint_epoch": 25
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.0,
+          "max": 4.374581874476503,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.0,
+          "max": 4.122399718647512,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S1_C5_seed1",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 1,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "11"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 1,
+          "finetune": 1
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 38,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 32,
+          "restored_checkpoint_epoch": 32
+        },
+        "fine-tune": {
+          "epochs_run": 38,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 32,
+          "restored_checkpoint_epoch": 32
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.0,
+          "max": 4.937445346663684,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.0,
+          "max": 2.3436043459408316,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S1_C5_seed2",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 2,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "11"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 2,
+          "finetune": 2
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 24,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 18,
+          "restored_checkpoint_epoch": 22
+        },
+        "fine-tune": {
+          "epochs_run": 24,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 18,
+          "restored_checkpoint_epoch": 22
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.0,
+          "max": 6.086049603931653,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.38280960424732524,
+          "max": 6.381137013712402,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S1_C6_seed0",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 0,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "11"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 0,
+          "finetune": 0
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 27,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 21,
+          "restored_checkpoint_epoch": 25
+        },
+        "fine-tune": {
+          "epochs_run": 27,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 21,
+          "restored_checkpoint_epoch": 25
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.0,
+          "max": 2.8134736647905916,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.5014388259305145,
+          "max": 2.500235773091048,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S1_C6_seed1",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 1,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "11"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 1,
+          "finetune": 1
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 38,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 32,
+          "restored_checkpoint_epoch": 32
+        },
+        "fine-tune": {
+          "epochs_run": 38,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 32,
+          "restored_checkpoint_epoch": 32
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.0,
+          "max": 2.8766840679688648,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.45015218636440285,
+          "max": 3.659457115902784,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S1_C6_seed2",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 2,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "11"
+          ],
+          [
+            "max_epochs",
+            "66"
+          ],
+          [
+            "patience",
+            "6"
+          ],
+          [
+            "reduce_lr_patience",
+            "3"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 2,
+          "finetune": 2
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 24,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 18,
+          "restored_checkpoint_epoch": 22
+        },
+        "fine-tune": {
+          "epochs_run": 24,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 18,
+          "restored_checkpoint_epoch": 22
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.0,
+          "max": 4.2914190211954875,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.4648085845362016,
+          "max": 3.7834440731704055,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S2_C1_seed0",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 0,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "22"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 0,
+          "finetune": 0
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 40,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 19,
+          "restored_checkpoint_epoch": 36
+        },
+        "fine-tune": {
+          "epochs_run": 59,
+          "final_lr": 2.0000000000000003e-06,
+          "best_val_vae_loss_epoch": 19,
+          "restored_checkpoint_epoch": 54
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.43051015688539523,
+          "max": 6.6083398819074155,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.47857284547896595,
+          "max": 5.430481692301705,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S2_C1_seed1",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 1,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "22"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 1,
+          "finetune": 1
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 52,
+          "final_lr": 2.0000000000000003e-06,
+          "best_val_vae_loss_epoch": 41,
+          "restored_checkpoint_epoch": 49
+        },
+        "fine-tune": {
+          "epochs_run": 52,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 41,
+          "restored_checkpoint_epoch": 49
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.4490199906646642,
+          "max": 6.423435912707933,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.33526284776412835,
+          "max": 5.8718656593412115,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S2_C1_seed2",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 2,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "22"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 2,
+          "finetune": 2
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 51,
+          "final_lr": 2.0000000000000003e-06,
+          "best_val_vae_loss_epoch": 40,
+          "restored_checkpoint_epoch": 43
+        },
+        "fine-tune": {
+          "epochs_run": 51,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 20,
+          "restored_checkpoint_epoch": 43
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.4306297371632189,
+          "max": 5.9326055819960395,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.45176857604421455,
+          "max": 5.493987368200285,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S2_C2_seed0",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 0,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "22"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 0,
+          "finetune": 0
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 40,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 19,
+          "restored_checkpoint_epoch": 36
+        },
+        "fine-tune": {
+          "epochs_run": 59,
+          "final_lr": 2.0000000000000003e-06,
+          "best_val_vae_loss_epoch": 19,
+          "restored_checkpoint_epoch": 54
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.5360630603627252,
+          "max": 4.2262540170292615,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.5310811244025677,
+          "max": 5.043019084647785,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S2_C2_seed1",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 1,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "22"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 1,
+          "finetune": 1
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 52,
+          "final_lr": 2.0000000000000003e-06,
+          "best_val_vae_loss_epoch": 41,
+          "restored_checkpoint_epoch": 49
+        },
+        "fine-tune": {
+          "epochs_run": 52,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 41,
+          "restored_checkpoint_epoch": 49
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.4305687497575912,
+          "max": 5.08382948361672,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.47881540874979805,
+          "max": 5.018275398085002,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S2_C2_seed2",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 2,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "22"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 2,
+          "finetune": 2
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 38,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 20,
+          "restored_checkpoint_epoch": 34
+        },
+        "fine-tune": {
+          "epochs_run": 51,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 20,
+          "restored_checkpoint_epoch": 43
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.47122630751492933,
+          "max": 5.570091609469745,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.5138821743317888,
+          "max": 4.67834831318543,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S2_C3_seed0",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 0,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 0.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 0.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "22"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 0,
+          "finetune": 0
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 40,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 19,
+          "restored_checkpoint_epoch": 36
+        },
+        "fine-tune": {
+          "epochs_run": 59,
+          "final_lr": 2.0000000000000003e-06,
+          "best_val_vae_loss_epoch": 19,
+          "restored_checkpoint_epoch": 54
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.42680162299572366,
+          "max": 7.363654821456889,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.43400997976759864,
+          "max": 5.540698072039313,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S2_C3_seed1",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 1,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 0.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 0.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "22"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 1,
+          "finetune": 1
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 32,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 21,
+          "restored_checkpoint_epoch": 30
+        },
+        "fine-tune": {
+          "epochs_run": 52,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 41,
+          "restored_checkpoint_epoch": 49
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.29124255640364066,
+          "max": 5.937239382515154,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.4643255896326687,
+          "max": 5.685026398872807,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S2_C3_seed2",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 2,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 0.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 0.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "22"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 2,
+          "finetune": 2
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 51,
+          "final_lr": 2.0000000000000003e-06,
+          "best_val_vae_loss_epoch": 40,
+          "restored_checkpoint_epoch": 43
+        },
+        "fine-tune": {
+          "epochs_run": 51,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 20,
+          "restored_checkpoint_epoch": 43
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.38963799007888467,
+          "max": 5.418907314854069,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.22489793119762228,
+          "max": 5.337201280512273,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S2_C4_seed0",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 0,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 0.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 0.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "22"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 0,
+          "finetune": 0
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 40,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 19,
+          "restored_checkpoint_epoch": 36
+        },
+        "fine-tune": {
+          "epochs_run": 59,
+          "final_lr": 2.0000000000000003e-06,
+          "best_val_vae_loss_epoch": 19,
+          "restored_checkpoint_epoch": 54
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.0,
+          "max": 5.217890822719956,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.4775413653663073,
+          "max": 5.514010956202554,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S2_C4_seed1",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 1,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 0.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 0.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "22"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 1,
+          "finetune": 1
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 32,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 21,
+          "restored_checkpoint_epoch": 31
+        },
+        "fine-tune": {
+          "epochs_run": 52,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 41,
+          "restored_checkpoint_epoch": 49
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.28439289091596404,
+          "max": 3.4786248362336636,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.49050369805436983,
+          "max": 4.516920170692075,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S2_C4_seed2",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 2,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 0.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 0.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "22"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 2,
+          "finetune": 2
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 38,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 20,
+          "restored_checkpoint_epoch": 34
+        },
+        "fine-tune": {
+          "epochs_run": 51,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 20,
+          "restored_checkpoint_epoch": 43
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.4858710270414122,
+          "max": 5.004119628980855,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.38629765038691577,
+          "max": 3.977264142249839,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S2_C5_seed0",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 0,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "22"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 0,
+          "finetune": 0
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 40,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 19,
+          "restored_checkpoint_epoch": 36
+        },
+        "fine-tune": {
+          "epochs_run": 59,
+          "final_lr": 2.0000000000000003e-06,
+          "best_val_vae_loss_epoch": 19,
+          "restored_checkpoint_epoch": 54
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.0,
+          "max": 7.9753384023237235,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.205454577088482,
+          "max": 5.698624703528218,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S2_C5_seed1",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 1,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "22"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 1,
+          "finetune": 1
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 52,
+          "final_lr": 2.0000000000000003e-06,
+          "best_val_vae_loss_epoch": 41,
+          "restored_checkpoint_epoch": 49
+        },
+        "fine-tune": {
+          "epochs_run": 52,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 41,
+          "restored_checkpoint_epoch": 49
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.0,
+          "max": 4.573436375864201,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.5013244536769556,
+          "max": 3.7765581801839336,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S2_C5_seed2",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 2,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "22"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 2,
+          "finetune": 2
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 51,
+          "final_lr": 2.0000000000000003e-06,
+          "best_val_vae_loss_epoch": 40,
+          "restored_checkpoint_epoch": 43
+        },
+        "fine-tune": {
+          "epochs_run": 51,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 20,
+          "restored_checkpoint_epoch": 43
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.0,
+          "max": 5.812741467605193,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.35353937672938746,
+          "max": 2.5266377233842463,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S2_C6_seed0",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 0,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "22"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 0,
+          "finetune": 0
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 40,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 19,
+          "restored_checkpoint_epoch": 36
+        },
+        "fine-tune": {
+          "epochs_run": 59,
+          "final_lr": 2.0000000000000003e-06,
+          "best_val_vae_loss_epoch": 19,
+          "restored_checkpoint_epoch": 54
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.0,
+          "max": 3.551892674822983,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.5589872055313968,
+          "max": 4.841808102858249,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S2_C6_seed1",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 1,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "22"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 1,
+          "finetune": 1
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 52,
+          "final_lr": 2.0000000000000003e-06,
+          "best_val_vae_loss_epoch": 41,
+          "restored_checkpoint_epoch": 49
+        },
+        "fine-tune": {
+          "epochs_run": 52,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 41,
+          "restored_checkpoint_epoch": 49
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.0,
+          "max": 2.8967739210102104,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.4567122215806929,
+          "max": 3.18984202716993,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
+    },
+    {
+      "run": "shareseq_S2_C6_seed2",
+      "commit": "baead0798327498478f757d0a15db191ff4a307f",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 2,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "22"
+          ],
+          [
+            "max_epochs",
+            "131"
+          ],
+          [
+            "patience",
+            "11"
+          ],
+          [
+            "reduce_lr_patience",
+            "6"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 2,
+          "finetune": 2
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 38,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 20,
+          "restored_checkpoint_epoch": 34
+        },
+        "fine-tune": {
+          "epochs_run": 51,
+          "final_lr": 2e-05,
+          "best_val_vae_loss_epoch": 20,
+          "restored_checkpoint_epoch": 43
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.0,
+          "max": 5.831459926438786,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.18993621920145198,
+          "max": 5.892191443356809,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": false
     }
   ],
   "intentional_deviations": {
