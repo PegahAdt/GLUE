@@ -1,20 +1,43 @@
 {
   "dataset": "pbmc",
-  "start": "2026-12-14T11:49:19",
-  "host": "fc30568",
+  "start": "2026-12-14T22:44:26",
+  "host": "fc30554",
   "sources": {
     "rna": {
-      "path": "/project/6001426/paa40/GlUE_Exp/GLUE/data/dataset/10x-Multiome-Pbmc10k-RNA.h5ad",
-      "sha256": "708a48104091e2528028ad3b80962ad17aca35fc703d3410cb73c32a68a255a0"
+      "path": "/project/6001426/paa40/GLUE/GLUE/data/dataset/10x-Multiome-Pbmc10k-RNA-glue-ready.h5ad",
+      "sha256": "a57235262847fa929583b455b15b3b4fa94c3e3b34e395188afefa9dee5b8793"
     },
     "atac": {
-      "path": "/project/6001426/paa40/GlUE_Exp/GLUE/data/dataset/10x-Multiome-Pbmc10k-ATAC.h5ad",
-      "sha256": "4d313cb3f56419a72d3143f7b1d35c3afb2c07c3631ed390a1c6ae0d3f4aac07"
+      "path": "/project/6001426/paa40/GLUE/GLUE/data/dataset/10x-Multiome-Pbmc10k-ATAC-glue-ready.h5ad",
+      "sha256": "bec7404bdeffb9353edbeee9a77d7666256322da3082969d9f53afccc9c87e7f"
     },
     "graph": {
+      "path": "/project/6001426/paa40/GLUE/GLUE/data/dataset/10x-Multiome-Pbmc10k-guidance.graphml.gz",
+      "sha256": "aae173e4fed75e92886dbc4f83d1bc16ec349adad97b189f254c7c903711701d"
+    }
+  },
+  "canonical_graph": {
+    "path": "/project/6001426/paa40/GLUE/GLUE/data/dataset/10x-Multiome-Pbmc10k-guidance.graphml.gz",
+    "sha256": "aae173e4fed75e92886dbc4f83d1bc16ec349adad97b189f254c7c903711701d",
+    "vertices": 136289,
+    "loops": 136289,
+    "nonself": 188626,
+    "pairs": 94313
+  },
+  "derived_graph": {
+    "rule": "subgraph induced on HVG genes + peaks linked to them",
+    "equals_reference": {
       "path": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/results_gcn_h100/raw/10x-Multiome-Pbmc10k/original/gene_region:combined-extend_range:0-corrupt_rate:0.0-corrupt_seed:0/sub.graphml.gz",
       "sha256": "7c426bca7c37f5097203686d172e5e3d2641b639ceaac658113614b24a9d7662"
     }
+  },
+  "counts_source": {
+    "rna": "layers[\"counts\"]",
+    "atac": "layers[\"counts\"]"
+  },
+  "counts_reference_identical": {
+    "rna": "/project/6001426/paa40/GlUE_Exp/GLUE/data/dataset/10x-Multiome-Pbmc10k-RNA.h5ad",
+    "atac": "/project/6001426/paa40/GlUE_Exp/GLUE/data/dataset/10x-Multiome-Pbmc10k-ATAC.h5ad"
   },
   "verified": {
     "graph": {
@@ -64,14 +87,22 @@
   },
   "label_key": "cell_type",
   "n_label_levels": 19,
+  "graph_attributes": {
+    "weight_min": 1.0,
+    "weight_median": 1.0,
+    "weight_max": 1.0,
+    "signs": {
+      "1": 42191
+    }
+  },
   "rewired": {
-    "attempts": 135143,
+    "attempts": 135132,
     "accepted": 134930,
     "swaps_per_edge": 10.0,
-    "survival_fraction": 0.0017045875639220337,
-    "surviving_pairs": 23,
+    "survival_fraction": 0.001556362558363596,
+    "surviving_pairs": 21,
     "path": "/scratch/paa40/glue_thesis_exp/ablation2x2/outputs/inputs/pbmc/graph_rewired_seed0.graphml.gz",
-    "sha256": "010d0e45f780c4c761d07af7b3d9a819be3eac3d6bde609c618acc6bd5648f37",
+    "sha256": "fc31e9802f8b326b0ec54db8ce2fb4f9b25757463667351666dc3fd42146e18b",
     "stats": {
       "vertices": 15205,
       "loops": 15205,
@@ -79,13 +110,14 @@
       "pairs": 13493
     },
     "graph_seed": 0,
-    "weights": "all original non-self weights are 1.0 and signs +1; each new pair inherits (weight, sign) of the replaced pair at its gene end (multiset preserved)"
+    "weights": "all original non-self weights are 1.0 and signs +1; each new pair inherits (weight, sign) of the replaced pair at its gene end (multiset preserved)",
+    "derived_from_canonical_sha256": "aae173e4fed75e92886dbc4f83d1bc16ec349adad97b189f254c7c903711701d"
   },
   "probe_edges": {
     "path": "/scratch/paa40/glue_thesis_exp/ablation2x2/outputs/inputs/pbmc/probe_edges.csv",
     "n_pos": 2000,
     "n_neg": 20000,
-    "pos_in_rewired": 7,
+    "pos_in_rewired": 3,
     "rng": "numpy.default_rng(0)"
   },
   "shapes": {
@@ -98,5 +130,5 @@
       13205
     ]
   },
-  "end": "2026-12-14T11:52:40"
+  "end": "2026-12-14T22:47:59"
 }
