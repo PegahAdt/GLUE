@@ -1,0 +1,626 @@
+{
+  "compliant": true,
+  "problems": [],
+  "reference": "upstream evaluation/workflow/scripts/run_GLUE.py + evaluation/config/config.yaml (master)",
+  "data": {
+    "shareseq": {
+      "files": {
+        "rna": {
+          "path": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/rna_prepared.h5ad",
+          "sha256": "2e776593b63941c2316681f486c8482311d436f3c844fba47b1c0f3112d68275"
+        },
+        "atac": {
+          "path": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/atac_prepared.h5ad",
+          "sha256": "5bea1c9586a52886b775795e653e4eb01733b86a7e0056e459d200670b263c95"
+        },
+        "graph": {
+          "path": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/shareseq_ma2020/data/guidance.graphml.gz",
+          "sha256": "4eb79675fa9c2de1d62356a3cc9d92eeecfea00ba9ddcf267c3cab6127495637"
+        }
+      },
+      "canonical_graph": null,
+      "derived_graph": null,
+      "counts_source": "X",
+      "counts_reference_identical": null,
+      "graph_counts": {
+        "vertices": 47464,
+        "loops": 47464,
+        "nonself": 91300,
+        "pairs": 45650
+      },
+      "graph_attributes": {
+        "measured_from": "/scratch/paa40/glue_thesis_exp/ablation2x2/outputs/inputs/shareseq/graph_original.graphml.gz",
+        "sha256": "4eb79675fa9c2de1d62356a3cc9d92eeecfea00ba9ddcf267c3cab6127495637",
+        "weight_min": 1.0,
+        "weight_median": 1.0,
+        "weight_max": 1.0,
+        "signs": {
+          "1": 138764
+        },
+        "vertices": 47464,
+        "loops": 47464,
+        "directed_nonself": 91300,
+        "pairs": 45650
+      },
+      "split": {
+        "source": {
+          "kind": "thesis",
+          "path": "/scratch/paa40/gated_frozen_gate_training/inputs/shareseq_heldout/evaluation_only/cells.csv.gz",
+          "sha256": "dd35071600609a02c40306b93315e920ae13acad35f056b564f68da06e5dc24b"
+        },
+        "counts": {
+          "train": 26107,
+          "test": 3223,
+          "validation": 2901
+        },
+        "membership_sha256": "6387be1f82119132797b6c2b3a7cae7397e4c052c5f4b73e5a5a74f1ae875a8e",
+        "csv": "/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/split_shareseq.csv",
+        "csv_sha256": "597b907235f99564ade1a5c3f69fed3024a2656caa3ac1bac9b718d4a5e396be"
+      },
+      "s2_halves": {
+        "csv": "/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/s2_halves_shareseq.csv",
+        "sha256": "83cadeda787a0bd6944b59c24dbe40d1fca1ba2d11d3dbdd729590caead09110",
+        "counts": {
+          "B": 13054,
+          "A": 13053
+        },
+        "rng": "numpy.default_rng(0).permutation over training cell_ids in split-file order"
+      },
+      "preprocessing": {
+        "rna": "normalize_total(target=median train total) -> HVG (2000) -> log1p -> scale(max_value=10, train mean/SD) -> PCA 100 (arpack, fitted on train, val projected)",
+        "atac": "TF-IDF (IDF from train) -> l1 -> log1p(x*1e4) -> randomized SVD 100, n_iter=15 (fitted on train, val projected) -> per-cell standardization; all peaks (use_highly_variable=False)",
+        "details": {
+          "rna": {
+            "target_sum": 793.0,
+            "explained_variance_ratio_sum": 0.21772921851688645
+          },
+          "atac": {
+            "peaks_used_for_lsi": 340340,
+            "peaks_dropped_zero_in_train": 1
+          },
+          "fitted_on": "training cells only"
+        },
+        "fitted_on_training_cells_only": true,
+        "test_cells_dropped_before_preprocessing": true
+      },
+      "rewired": {
+        "survival_fraction": 0.0014238773274917853,
+        "surviving_pairs": 65,
+        "graph_seed": 0,
+        "sha256": "1d137d62d2597e15720afc8bd085d63d9958141d127d5e52be81c876278ec39d",
+        "weights": "all original non-self weights are 1.0 and signs +1; each new pair inherits (weight, sign) of the replaced pair at its gene end (multiset preserved)",
+        "derived_from_canonical_sha256": "4eb79675fa9c2de1d62356a3cc9d92eeecfea00ba9ddcf267c3cab6127495637"
+      }
+    },
+    "pbmc": {
+      "files": {
+        "rna": {
+          "path": "/project/6001426/paa40/GLUE/GLUE/data/dataset/10x-Multiome-Pbmc10k-RNA-glue-ready.h5ad",
+          "sha256": "a57235262847fa929583b455b15b3b4fa94c3e3b34e395188afefa9dee5b8793"
+        },
+        "atac": {
+          "path": "/project/6001426/paa40/GLUE/GLUE/data/dataset/10x-Multiome-Pbmc10k-ATAC-glue-ready.h5ad",
+          "sha256": "bec7404bdeffb9353edbeee9a77d7666256322da3082969d9f53afccc9c87e7f"
+        },
+        "graph": {
+          "path": "/project/6001426/paa40/GLUE/GLUE/data/dataset/10x-Multiome-Pbmc10k-guidance.graphml.gz",
+          "sha256": "aae173e4fed75e92886dbc4f83d1bc16ec349adad97b189f254c7c903711701d"
+        }
+      },
+      "canonical_graph": {
+        "path": "/project/6001426/paa40/GLUE/GLUE/data/dataset/10x-Multiome-Pbmc10k-guidance.graphml.gz",
+        "sha256": "aae173e4fed75e92886dbc4f83d1bc16ec349adad97b189f254c7c903711701d",
+        "vertices": 136289,
+        "loops": 136289,
+        "nonself": 188626,
+        "pairs": 94313
+      },
+      "derived_graph": {
+        "rule": "subgraph induced on HVG genes + peaks linked to them",
+        "equals_reference": {
+          "path": "/project/6001426/paa40/GlUE_Exp/GLUE/evaluation/results_gcn_h100/raw/10x-Multiome-Pbmc10k/original/gene_region:combined-extend_range:0-corrupt_rate:0.0-corrupt_seed:0/sub.graphml.gz",
+          "sha256": "7c426bca7c37f5097203686d172e5e3d2641b639ceaac658113614b24a9d7662"
+        }
+      },
+      "counts_source": {
+        "rna": "layers[\"counts\"]",
+        "atac": "layers[\"counts\"]"
+      },
+      "counts_reference_identical": {
+        "rna": "/project/6001426/paa40/GlUE_Exp/GLUE/data/dataset/10x-Multiome-Pbmc10k-RNA.h5ad",
+        "atac": "/project/6001426/paa40/GlUE_Exp/GLUE/data/dataset/10x-Multiome-Pbmc10k-ATAC.h5ad"
+      },
+      "graph_counts": {
+        "vertices": 15205,
+        "loops": 15205,
+        "nonself": 26986,
+        "pairs": 13493
+      },
+      "graph_attributes": {
+        "measured_from": "/scratch/paa40/glue_thesis_exp/ablation2x2/outputs/inputs/pbmc/graph_original.graphml.gz",
+        "sha256": "7e1b470dcc4e262a8bdfbdc1aa95dbeb8a6635fb4fe44882d0985a9aa8df9ab1",
+        "weight_min": 1.0,
+        "weight_median": 1.0,
+        "weight_max": 1.0,
+        "signs": {
+          "1": 42191
+        },
+        "vertices": 15205,
+        "loops": 15205,
+        "directed_nonself": 26986,
+        "pairs": 13493
+      },
+      "split": {
+        "source": {
+          "kind": "deterministic_brief_procedure",
+          "rng": "numpy.default_rng(0).permutation",
+          "order": "sorted obs_names (no suffix)"
+        },
+        "counts": {
+          "train": 7801,
+          "test": 964,
+          "validation": 866
+        },
+        "membership_sha256": "63644045fb59d85ddba8a3e0ec2b0b15a9996e83e82ee28ae26eb878ae636cf1",
+        "csv": "/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/split_pbmc.csv",
+        "csv_sha256": "205036b3962bf144acee30777aa94e51942263c4ac074f38a2dd555ab87f9ba3"
+      },
+      "s2_halves": {
+        "csv": "/scratch/paa40/glue_thesis_exp/ablation2x2/repo/thesis_exp/ablation2x2/s2_halves_pbmc.csv",
+        "sha256": "7016aa5bbe79f28c4428f61a1de2563ce844d25c2fdb231bb83553b0da353434",
+        "counts": {
+          "B": 3901,
+          "A": 3900
+        },
+        "rng": "numpy.default_rng(0).permutation over training cell_ids in split-file order"
+      },
+      "preprocessing": {
+        "rna": "normalize_total(target=median train total) -> HVG (2000) -> log1p -> scale(max_value=10, train mean/SD) -> PCA 100 (arpack, fitted on train, val projected)",
+        "atac": "TF-IDF (IDF from train) -> l1 -> log1p(x*1e4) -> randomized SVD 100, n_iter=15 (fitted on train, val projected) -> per-cell standardization; all peaks (use_highly_variable=False)",
+        "details": {
+          "rna": {
+            "target_sum": 3718.0,
+            "explained_variance_ratio_sum": 0.3295304296957262
+          },
+          "atac": {
+            "peaks_used_for_lsi": 107126,
+            "peaks_dropped_zero_in_train": 68
+          },
+          "fitted_on": "training cells only"
+        },
+        "fitted_on_training_cells_only": true,
+        "test_cells_dropped_before_preprocessing": true
+      },
+      "rewired": {
+        "survival_fraction": 0.001556362558363596,
+        "surviving_pairs": 21,
+        "graph_seed": 0,
+        "sha256": "fc31e9802f8b326b0ec54db8ce2fb4f9b25757463667351666dc3fd42146e18b",
+        "weights": "all original non-self weights are 1.0 and signs +1; each new pair inherits (weight, sign) of the replaced pair at its gene end (multiset preserved)",
+        "derived_from_canonical_sha256": "aae173e4fed75e92886dbc4f83d1bc16ec349adad97b189f254c7c903711701d"
+      }
+    }
+  },
+  "runs": [
+    {
+      "run": "smoke_pbmc_S1_C1_seed0",
+      "commit": "89c4b9e2576435d3b11abd6265314de83d166509",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 0,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "max_epochs": 3,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "max_epochs": 3
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "patience",
+            "72"
+          ],
+          [
+            "reduce_lr_patience",
+            "36"
+          ],
+          [
+            "graph_batch_size",
+            "14504"
+          ],
+          [
+            "align_burnin",
+            "143"
+          ],
+          [
+            "patience",
+            "72"
+          ],
+          [
+            "reduce_lr_patience",
+            "36"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 0,
+          "finetune": 0
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 3,
+          "final_lr": 0.002,
+          "best_val_vae_loss_epoch": 3
+        },
+        "fine-tune": {
+          "epochs_run": 3,
+          "final_lr": 0.002,
+          "best_val_vae_loss_epoch": 3
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.0,
+          "max": 8.135697418592367,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.6613555867963953,
+          "max": 2.1424291961640205,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": true
+    },
+    {
+      "run": "smoke_shareseq_S1_C1_seed0",
+      "commit": "89c4b9e2576435d3b11abd6265314de83d166509",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 0,
+          "message_passing": true
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 1.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 1.0,
+          "message_passing": true
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "max_epochs": 3,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "max_epochs": 3
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "patience",
+            "72"
+          ],
+          [
+            "reduce_lr_patience",
+            "36"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "143"
+          ],
+          [
+            "patience",
+            "72"
+          ],
+          [
+            "reduce_lr_patience",
+            "36"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 0,
+          "finetune": 0
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 3,
+          "final_lr": 0.002,
+          "best_val_vae_loss_epoch": 3
+        },
+        "fine-tune": {
+          "epochs_run": 3,
+          "final_lr": 0.002,
+          "best_val_vae_loss_epoch": 3
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.0,
+          "max": 3.072696374221482,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.14538972753653928,
+          "max": 2.241502007568176,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": true
+    },
+    {
+      "run": "smoke_shareseq_S2_C4_seed0",
+      "commit": "89c4b9e2576435d3b11abd6265314de83d166509",
+      "dirty": false,
+      "resolved_args": {
+        "procedure": "run_GLUE.py two-stage (pretrain -> balancing -> new model + adopt_pretrained_model -> fine-tune)",
+        "init_kws": {
+          "latent_dim": 50,
+          "h_depth": 2,
+          "h_dim": 256,
+          "dropout": 0.2,
+          "random_seed": 0,
+          "message_passing": false
+        },
+        "compile_kws": {
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lr": 0.002,
+          "graph_nll_weight": 0.0
+        },
+        "trainer": {
+          "lam_data": 1.0,
+          "lam_kl": 1.0,
+          "lam_graph": 0.02,
+          "lam_align": 0.05,
+          "lam_sup": 0.02,
+          "dsc_steps": 1,
+          "lr": 0.002,
+          "optim": "RMSprop",
+          "graph_nll_weight": 0.0,
+          "message_passing": false
+        },
+        "pretrain_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "max_epochs": 3,
+          "align_burnin": "inf",
+          "safe_burnin": false
+        },
+        "finetune_fit": {
+          "neg_samples": 10,
+          "val_split": 0.1,
+          "data_batch_size": 128,
+          "max_epochs": 3
+        },
+        "auto_resolved": [
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "patience",
+            "72"
+          ],
+          [
+            "reduce_lr_patience",
+            "36"
+          ],
+          [
+            "graph_batch_size",
+            "47701"
+          ],
+          [
+            "align_burnin",
+            "143"
+          ],
+          [
+            "patience",
+            "72"
+          ],
+          [
+            "reduce_lr_patience",
+            "36"
+          ]
+        ],
+        "balance_kws": {
+          "resolution": 1.0,
+          "cutoff": 0.5,
+          "power": 4.0
+        },
+        "random_seed": {
+          "pretrain": 0,
+          "finetune": 0
+        },
+        "dataset_config": {
+          "rna": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_pca",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          },
+          "atac": {
+            "prob_model": "NB",
+            "use_highly_variable": true,
+            "use_rep": "X_lsi",
+            "rep_dim": 100,
+            "use_batch": null,
+            "use_cell_type": null,
+            "use_dsc_weight": "balancing_weight",
+            "use_obs_names": false
+          }
+        }
+      },
+      "stages": {
+        "pretrain": {
+          "epochs_run": 3,
+          "final_lr": 0.002,
+          "best_val_vae_loss_epoch": 3
+        },
+        "fine-tune": {
+          "epochs_run": 3,
+          "final_lr": 0.002,
+          "best_val_vae_loss_epoch": 3
+        }
+      },
+      "balancing_weight": {
+        "rna": {
+          "min": 0.0,
+          "max": 3.2965145950567147,
+          "n_nonfinite": 0
+        },
+        "atac": {
+          "min": 0.19566361720319086,
+          "max": 34.321744153076,
+          "n_nonfinite": 0
+        }
+      },
+      "both_stages_ran": true,
+      "balancing_ran": true,
+      "smoke": true
+    }
+  ],
+  "intentional_deviations": {
+    "message_passing": "task flag (C2, C4, C6: False)",
+    "graph_nll_weight": "task flag (C3, C4: 0.0)",
+    "graph": "task condition (C5, C6: degree-preserving rewiring of the canonical graph, seed 0)",
+    "setting": "task setting S2: RNA from training half A, ATAC from half B"
+  },
+  "procedural_notes": [
+    "run_GLUE.py passes fit(edge_weight='weight', edge_sign='sign'); scglue 0.4.1 SCGLUEModel.fit has no such parameters (TypeError). GraphDataset.graph2triplet always reads the 'weight'/'sign' attributes, so omitting them is equivalent.",
+    "run_GLUE.py reloads the pretrained model from final.dill before adopt_pretrained_model; train.py does the same (scglue.models.load_model).",
+    "PCA uses sklearn PCA(svd_solver='arpack', random_state=0) fitted on training cells instead of sc.tl.pca(svd_solver='auto') on all cells, so the basis can be fitted on training cells only.",
+    "PBMC: the canonical guidance.graphml.gz is the full prior (136,289 vertices); the modelled graph is its subgraph induced on the 2,000 HVGs + linked peaks (15,205 vertices), verified identical to the thesis pipeline's sub.graphml.gz. This is the graph run_GLUE.py receives in the benchmark."
+  ]
+}
