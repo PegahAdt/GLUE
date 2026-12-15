@@ -1,5 +1,5 @@
 graph,model,mean_average_precision_mean,mean_average_precision_std,normalized_mutual_info_mean,normalized_mutual_info_std,avg_silhouette_width_mean,avg_silhouette_width_std,graph_connectivity_mean,graph_connectivity_std,seurat_alignment_score_mean,seurat_alignment_score_std,avg_silhouette_width_batch_mean,avg_silhouette_width_batch_std,neighbor_conservation_mean,neighbor_conservation_std,foscttm_mean,foscttm_std
-corrupted,fold,0.8849,0.005,0.7867,0.007,0.6098,0.0065,0.9707,0.0155,0.257,0.0266,0.7797,0.0302,0.3653,0.0038,0.0411,0.0036
-corrupted,full,0.8881,,0.7848,,0.6229,,0.9714,,0.2756,,0.8006,,0.3615,,0.0347,
+corrupted,fold,0.8884,0.0047,0.7954,0.0179,0.6159,0.0066,0.9792,0.0115,0.2769,0.0285,0.795,0.0225,0.3655,0.0045,0.0397,0.0034
+corrupted,full,0.8886,0.0012,0.7842,0.0017,0.6179,0.0068,0.972,0.0126,0.2931,0.0232,0.8018,0.0273,0.3645,0.0044,0.0415,0.0096
 original,fold,0.89,0.0027,0.7872,0.0104,0.6177,0.0045,0.9815,0.0087,0.2824,0.0192,0.8042,0.0127,0.3654,0.0055,0.0404,0.0053
 original,full,0.8892,0.0029,0.786,0.0129,0.613,0.0068,0.9842,0.0007,0.2772,0.022,0.7961,0.0151,0.3673,0.0032,0.0384,0.0012

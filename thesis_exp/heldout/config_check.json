@@ -81,6 +81,20 @@
     "1": 42191
    }
   },
+  "step4_corrupted (derived)": {
+   "vertices": 18182,
+   "unique_pairs": 13493,
+   "directed_nonself_edges": 26986,
+   "self_loops": 18182,
+   "weight_min_median_max": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sign_counts": {
+    "1": 45168
+   }
+  },
   "expected_by_spec": {
    "vertices": 15205,
    "unique_pairs": 13493,
@@ -195,7 +209,7 @@
  "compliant": true,
  "intentional_deviations_required_by_task": [
   "Fold models: graph = canonical (HVF-restricted) minus one of 5 relationship folds (both directions); vertices and self-loops kept",
-  "Step 4: corrupted graph = canonical (HVF-restricted) with 25% of relationships replaced by distance-matched decoys from all ATAC peaks (3,026 decoy peaks become new vertices/modelled features); seed 0 only",
+  "Step 4: corrupted graph = canonical (HVF-restricted) with 25% of relationships replaced by distance-matched decoys from all ATAC peaks (3,026 decoy peaks become new vertices/modelled features); one decoy draw, model seeds 0-2; all decoy weights 1",
   "Feature embeddings for S_heldout are encoded with the graph each model was trained on"
  ],
  "other_notes": [
@@ -203,8 +217,9 @@
   "ATAC rows of the training object are shuffled to break row-order pairing (no effect on GLUE's unpaired objective)"
  ],
  "all_finished_runs": {
-  "n": 24,
+  "n": 36,
   "same_hyper_in_all": true,
+  "no_epoch_or_cell_cap_in_any": true,
   "stage_files_present_in_all": true
  }
 }

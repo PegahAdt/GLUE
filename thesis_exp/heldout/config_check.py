@@ -64,6 +64,7 @@ def main():
     # ---- graphs
     gc = nx.read_graphml(CANON["graph"])
     gl = nx.read_graphml(used["graph"])
+    gk = nx.read_graphml(common.OUT / "step4" / "corrupt.graphml.gz")
     rna_c = ad.read_h5ad(CANON["rna"])
     atac_c = ad.read_h5ad(CANON["atac"])
     hvf = set(rna_c.var_names[rna_c.var["highly_variable"]]) | set(atac_c.var_names[atac_c.var["highly_variable"]])
@@ -72,6 +73,7 @@ def main():
         "canonical_file_as_stored": gstats(gc),
         "canonical_restricted_to_model_features": gstats(gr),
         "loaded_and_trained_on": gstats(gl),
+        "step4_corrupted (derived)": gstats(gk),
         "expected_by_spec": EXPECTED,
         "loaded_edge_set_identical_to_canonical_restricted": {(u, v) for u, v in gl.edges()} == {(u, v) for u, v in gr.edges()},
         "loaded_matches_expected": all(gstats(gl)[k] == v for k, v in EXPECTED.items()),
@@ -146,7 +148,7 @@ def main():
     out["intentional_deviations_required_by_task"] = [
         "Fold models: graph = canonical (HVF-restricted) minus one of 5 relationship folds (both directions); vertices and self-loops kept",
         "Step 4: corrupted graph = canonical (HVF-restricted) with 25% of relationships replaced by distance-matched decoys "
-        "from all ATAC peaks (3,026 decoy peaks become new vertices/modelled features); seed 0 only",
+        "from all ATAC peaks (3,026 decoy peaks become new vertices/modelled features); one decoy draw, model seeds 0-2; all decoy weights 1",
         "Feature embeddings for S_heldout are encoded with the graph each model was trained on",
     ]
     out["other_notes"] = [
@@ -159,9 +161,13 @@ def main():
         "n": len(list((common.OUT / "runs").glob("pbmc*/receipt.json"))),
         "same_hyper_in_all": len({json.dumps(json.load(open(p))["hyper"], sort_keys=True)
                                   for p in (common.OUT / "runs").glob("pbmc*/resolved_config.json")}) == 1,
+        "no_epoch_or_cell_cap_in_any": all(not c.get("max_epochs") and not c.get("max_train_cells") for c in
+                                           (json.load(open(p)) for p in (common.OUT / "runs").glob("pbmc*/resolved_config.json"))),
         "stage_files_present_in_all": all((p / "pretrain" / "final.dill").exists() and (p / "model.dill").exists()
                                           for p in (common.OUT / "runs").glob("pbmc*") if p.is_dir()),
     }
+    out["compliant"] = bool(out["compliant"] and all(v for v in out["all_finished_runs"].values())
+                            and out["graph"]["step4_corrupted (derived)"]["weight_min_median_max"] == [1.0, 1.0, 1.0])
     with open(common.HERE / "config_check.json", "w") as f:
         json.dump(out, f, indent=1, default=str)
     print(json.dumps({k: out[k] for k in ("compliant", "all_finished_runs")}, indent=1))
