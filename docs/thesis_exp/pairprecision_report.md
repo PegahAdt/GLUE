@@ -116,6 +116,18 @@ All 45 fits completed on commit `cce4d95` with a clean tree. Every receipt was c
 ![S1](pairprecision_figures/S1_foscttm_map_by_resolution.png)
 ![S2](pairprecision_figures/S2_foscttm_map_by_resolution.png)
 
+**P-type's MAP is circular.** P-type pairs cells by the same cell-type labels that MAP evaluates, so its MAP (0.790, level with P-exact) is not evidence of better integration. The same applies to its NMI and cell-type ASW. Judge P-type by FOSCTTM, which uses no labels.
+
+## How the Leiden pseudo-pairs were built
+
+1. **Embedding clustered:** the joint cell embedding of the finished (fine-tuned) **U model of the same setting and seed**. It consists of the 50-dimensional posterior means `u` from `encode_data` for RNA and ATAC, stacked without further scaling or batch correction. It is not the PCA/LSI input, the pretrain-stage embedding, or an embedding from any paired model.
+2. **Cells included: training cells only.** S1 uses 26,107 RNA + 26,107 ATAC profiles; S2 uses 13,053 RNA (half A) + 13,054 ATAC (half B). **No validation or test cell was clustered or paired.** Verified on the saved files: every ID in the six U training embeddings and in all 18 Leiden `pairs.csv.gz` lists belongs to the training partition.
+3. **Graph and clusters:** scanpy `neighbors(n_neighbors=15, random_state=seed)` on that embedding (Euclidean), then `leiden(flavor="igraph", n_iterations=2, directed=False, random_state=seed)` at resolution 0.5, 1 or 2.
+4. **Pairs:** in each cluster, min(n_RNA, n_ATAC) RNA and ATAC cells are drawn at random without replacement and matched one-to-one; the rest stay unpaired. Neither labels nor true pairs are used. In S1 a cell can meet its true partner by chance (about 0.1% of pairs).
+5. **Use:** a new paired model is trained from scratch on these pairs. U's weights are not reused, and clusters are not updated during training.
+
+U itself was trained on training cells only; its internal 10% early-stopping split also comes from them. See Limits for the one indirect route by which held-out cells had influence.
+
 ## Verdicts on the pre-registered predictions
 
 | Prediction | Verdict | Evidence |
@@ -134,7 +146,8 @@ Resolution 1 was the pre-declared primary arm. Resolutions 0.5 and 2 are sensiti
 - **The k arms are oracles.** Groups are formed on RNA, but partners come from the same cells' true ATAC profiles. They show what precision is needed, not what can be achieved without pairs.
 - **Leiden pseudo-pairs do not improve everything.** Mean neighbor conservation is below U (S1 0.372 vs 0.387; S2 0.362 vs 0.388), and graph connectivity is slightly lower.
 - **The paired loss alone does not explain the Leiden gain:** P-random uses the same loss and hurts. No arm compares against other self-training schemes, such as mutual nearest neighbours.
-- **P-type uses the same labels that score MAP, NMI and cell-type ASW,** so those metrics favour it. FOSCTTM does not use labels.
+- **P-type's MAP, NMI and cell-type ASW are circular:** it pairs by the labels those metrics evaluate. FOSCTTM does not use labels.
+- **Held-out cells influenced feature selection, in every arm.** No validation or test cells entered the Leiden clustering, pairing, PCA/LSI fits or training. However, the 2,000 highly variable genes were selected upstream on **all** cells, before any split (`data/collect/Ma-2020.ipynb`, `highly_variable_genes(n_top_genes=2000, flavor="seurat_v3")`). They also determine the canonical graph and its 45,464 peaks. This is unsupervised and identical for all arms, so it should not favour one arm, but absolute scores are not fully held-out.
 - **Training length:** paired arms have a smaller data view, but upstream scales epochs accordingly. Mean fine-tune iterations are similar within a setting (S1: about 10,300–11,500; S2: about 9,100–10,600).
 - **Scope:** one dataset, one data split, one S2 halving, 3 model seeds and validation cells only. No p-values. S2 halves come from one experiment, so there is no batch or donor shift; "realistic unpaired" holds only in that sense.
 
@@ -145,7 +158,7 @@ Resolution 1 was the pre-declared primary arm. Resolutions 0.5 and 2 are sensiti
 ## Compute and status
 
 - GPU use: **30.5 h of H100 1g.10gb MIG slices** (22.7 canonical grid, 6.8 non-canonical, 0.9 smoke), counted conservatively as full GPU-hours against the budget of 60.
-- The optional λ = 0.1 check was not run (the brief says to ask first). Configs are ready in `configs/manifest_S1_lam.csv`.
-- Non-canonical arrays 10684569 and 10684570 still have held tasks that never started.
+- The optional λ = 0.1 check was approved by Pegah on 2026-12-15 and launched (6 fits, `configs/manifest_S1_lam.csv`).
+- Non-canonical arrays 10684569 and 10684570: the remaining held tasks were cancelled on 2026-12-15 with Pegah's approval, after checking that all 45 canonical fits belong to arrays 10707870–10707873. No outputs were deleted.
 - Commits are local only: no GitHub credentials in this session. Nothing was copied to `/project`.
 
